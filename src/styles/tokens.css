@@ -1,0 +1,34 @@
+/* Design tokens (docs/15): deep navy + parchment + gold + teal. Dark theme only (Phase 1). */
+:root {
+  --color-bg: #0b1426;
+  --color-surface: #13203a;
+  --color-surface-raised: #1a2a4a;
+  --color-parchment: #efe6d2;
+  --color-ink: #2a2117;
+  --color-gold: #c9a44c;
+  --color-gold-soft: #8c7434;
+  --color-teal: #3fb8a6;
+  --color-text: #ece6d8;
+  --color-text-muted: #a9b1c2;
+  --color-placeholder: #e0b25b;
+
+  --font-heading: 'Hiragino Mincho ProN', 'Yu Mincho', 'YuMincho', 'Noto Serif JP', serif;
+  --font-body:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', 'Noto Sans JP',
+    system-ui, sans-serif;
+  --font-number: ui-monospace, 'SFMono-Regular', 'Consolas', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --border-gold: 1px solid var(--color-gold-soft);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+
+  --tap-min: 44px;
+  --nav-height: 64px;
+  --content-max: 480px;
+}
