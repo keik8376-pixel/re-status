@@ -49,7 +49,7 @@
   - 認証、DB、課金、AI API連携は未実装
   - 技術スタック（Next.js＋TypeScript案）は未承認
   - 正式名称、価格、ホスティングは未決定
-  - 10人検証はキット作成済み（docs/10_VALIDATION_KIT.md v0.4対応版）、
+  - 10人検証はキット作成済み（docs/18_VALIDATION_KIT.md v0.4対応版）、
     募集は未送信
 
 ## 4. 決定事項（変更する場合は理由を記録すること）
@@ -98,7 +98,7 @@
 | docs/14_RISK_COMPLIANCE_SECURITY.md | 法令・セキュリティ論点 | 必読 |
 | docs/08_ALGORITHM_AND_DATA.md | アルゴリズムとデータ戦略 | 重要 |
 | docs/10_BUSINESS_MODEL.md | 収益モデル | 重要 |
-| docs/10_VALIDATION_KIT.md | 10人検証キット | 重要 |
+| docs/18_VALIDATION_KIT.md | 10人検証キット | 重要 |
 | docs/01_PRD.md / 02_MVP_SPEC.md / 03_DATA_MODEL.md | 初期PRD・MVP・データモデル | 参考（古い記述は新しいdocs優先） |
 | docs/04_TECH_ARCHITECTURE.md | 技術構成案と決定ログ | 参考 |
 | docs/05_RESEARCH_NOTES.md | 調査メモと出典 | 参考 |
