@@ -1,0 +1,1300 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4",
+    "count": 38,
+    "byKind": {
+      "book": 16,
+      "credential": 11,
+      "course": 5,
+      "community": 6
+    },
+    "linkCheckedPeriod": "2026-12-10〜2026-12-11",
+    "linkPolicy": "出版社・実施団体・運営の公式概要ページを優先する。国立国会図書館サーチの書誌リンク2件は非公式として link.isOfficial=false で区別する。",
+    "excludedVolatileData": "価格・受験料・日程・開講時期・合格率は変動するため含めない。公式リンクで確認する。読了目安は推定。",
+    "affiliate": "アフィリエイトリンクは使わない。順位付けに収益条件を入れない。",
+    "evidenceLabel": "編集部選定（仮）"
+  },
+  "kinds": [
+    {
+      "id": "book",
+      "label": "書籍",
+      "blurb": "読んで終わりにせず、仕事に使う3点をメモして証拠にする。"
+    },
+    {
+      "id": "credential",
+      "label": "資格・検定",
+      "blurb": "取る前に「自分の仕事に直結するか」を公式概要で確かめる。直結しない資格は見送ってよい。"
+    },
+    {
+      "id": "course",
+      "label": "講座・制度",
+      "blurb": "体系的に学ぶ場と、費用負担を下げる公的制度。申込前に公式で要件を確認する。"
+    },
+    {
+      "id": "community",
+      "label": "コミュニティ・発信・市場テスト",
+      "blurb": "社外の弱いつながりと、小さく出して反応を見る場。副業利用は就業規則・契約の確認が前提。"
+    }
+  ],
+  "items": [
+    {
+      "id": "book-issue",
+      "kind": "book",
+      "name": "イシューからはじめよ［改訂版］──知的生産の「シンプルな本質」",
+      "by": "安宅和人／英治出版",
+      "summary": "解く前に「本当に答えを出すべき問い」を見極める課題設定と、仮説・ストーリーラインの組み立て方を学べる、知的生産の定番書。",
+      "skillIds": [
+        "problem-solving",
+        "expertise"
+      ],
+      "routeIds": [
+        "deepen",
+        "expand"
+      ],
+      "occupations": [
+        "consultant",
+        "corporate",
+        "manager"
+      ],
+      "level": "実践",
+      "effort": "読了目安3〜5時間",
+      "heavy": false,
+      "firstStep": "目次と第1章を読み、いまの仕事で「解く前に見極めるべき問い」を1つ書き出す",
+      "link": {
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000011041228",
+        "label": "国立国会図書館サーチ（書誌）",
+        "isOfficial": false,
+        "linkType": "非公式（国立国会図書館サーチの書誌情報。出版社公式ページではない）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-drucker",
+      "kind": "book",
+      "name": "マネジメント 基本と原則［エッセンシャル版］",
+      "by": "P.F.ドラッカー著・上田惇生編訳／ダイヤモンド社",
+      "summary": "マネジメントの使命・役割・責任の基本原則を学べる定番。個人の成果からチームの成果へ広げる時期の土台になる。",
+      "skillIds": [
+        "management"
+      ],
+      "routeIds": [
+        "expand"
+      ],
+      "occupations": [
+        "manager",
+        "corporate"
+      ],
+      "level": "実践",
+      "effort": "読了目安5〜8時間",
+      "heavy": false,
+      "firstStep": "自分の役割の「成果は何か」を1文で書き、来週の会議で1つ試す",
+      "link": {
+        "url": "https://ndlsearch.ndl.go.jp/books/R100000002-I000003054293",
+        "label": "国立国会図書館サーチ（書誌）",
+        "isOfficial": false,
+        "linkType": "非公式（国立国会図書館サーチの書誌情報。出版社公式ページではない）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-carnegie",
+      "kind": "book",
+      "name": "人を動かす 改訂新装版",
+      "by": "D・カーネギー／創元社",
+      "summary": "相手の立場に立つ、誠実な関心を寄せる等、人間関係と説得の30原則を実例で学べる。職種を問わない対人の土台。",
+      "skillIds": [
+        "people",
+        "customer"
+      ],
+      "routeIds": [
+        "expand",
+        "cross"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "読了目安6〜9時間",
+      "heavy": false,
+      "firstStep": "原則を1つ選び、今週の面談・商談で意図して使って結果を記録する",
+      "link": {
+        "url": "https://www.sogensha.co.jp/productlist/detail?id=4704",
+        "label": "創元社 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-influence",
+      "kind": "book",
+      "name": "影響力の武器［新版］ 人を動かす七つの原理",
+      "by": "ロバート・B・チャルディーニ／誠信書房",
+      "summary": "返報性・社会的証明・希少性など、人が「イエス」と言う心理原理と、その防衛法を学べる。営業・交渉・発信の読み解きに効く。",
+      "skillIds": [
+        "people",
+        "customer"
+      ],
+      "routeIds": [
+        "expand",
+        "cross"
+      ],
+      "occupations": [
+        "sales",
+        "creative"
+      ],
+      "level": "実践〜専門",
+      "effort": "読了目安10時間以上（拾い読み可）",
+      "heavy": false,
+      "firstStep": "自分の提案資料を1つ見直し、原理が効いている／効いていない箇所をメモする",
+      "link": {
+        "url": "https://www.seishinshobo.co.jp/book/b10033616.html",
+        "label": "誠信書房 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-jobs",
+      "kind": "book",
+      "name": "ジョブ理論 イノベーションを予測可能にする消費のメカニズム",
+      "by": "クレイトン・クリステンセン他／ハーパーコリンズ・ジャパン",
+      "summary": "顧客が「片付けたいジョブ（用事）」から潜在ニーズを発見する視点を学べる。顧客理解を一段深める一冊。",
+      "skillIds": [
+        "customer",
+        "problem-solving"
+      ],
+      "routeIds": [
+        "expand",
+        "deepen"
+      ],
+      "occupations": [
+        "sales",
+        "corporate",
+        "manager",
+        "creative"
+      ],
+      "level": "実践",
+      "effort": "読了目安6〜9時間",
+      "heavy": false,
+      "firstStep": "直近の顧客・利用者1人について「片付けたいジョブ」を仮説として書き出す",
+      "link": {
+        "url": "https://www.harpercollins.co.jp/job/",
+        "label": "ハーパーコリンズ・ジャパン 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-statistics",
+      "kind": "book",
+      "name": "統計学が最強の学問である［ビジネス編］",
+      "by": "西内啓／ダイヤモンド社",
+      "summary": "戦略・人事・マーケティング・オペレーションでのリサーチデザインと統計の活用法を学べる。数字で判断する土台づくりに。",
+      "skillIds": [
+        "data",
+        "numbers"
+      ],
+      "routeIds": [
+        "multiply",
+        "expand"
+      ],
+      "occupations": [],
+      "level": "実践〜専門",
+      "effort": "読了目安8〜12時間",
+      "heavy": false,
+      "firstStep": "身近な業務データ1つについて「何と何を比べれば判断できるか」を書き出す",
+      "link": {
+        "url": "https://www.diamond.co.jp/book/9784478100769.html",
+        "label": "ダイヤモンド社 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-financial3",
+      "kind": "book",
+      "name": "新版 財務3表一体理解法",
+      "by": "國貞克則／朝日新聞出版",
+      "summary": "ドリル形式で損益計算書・貸借対照表・キャッシュフロー計算書のつながりを学べる。会社の数字を読む入門として定番。",
+      "skillIds": [
+        "numbers"
+      ],
+      "routeIds": [
+        "expand",
+        "sustain"
+      ],
+      "occupations": [
+        "corporate",
+        "sales",
+        "manager"
+      ],
+      "level": "入門〜実践",
+      "effort": "読了目安4〜6時間",
+      "heavy": false,
+      "firstStep": "自社または気になる会社の決算短信を1つ開き、3表の数字のつながりを追う",
+      "link": {
+        "url": "https://publications.asahi.com/product/22700.html",
+        "label": "朝日新聞出版 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-prompt",
+      "kind": "book",
+      "name": "ChatGPTを使い尽くす！ 深津式プロンプト読本",
+      "by": "深津貴之・岩元直久／日経BP",
+      "summary": "業務シナリオ別のプロンプトのパターンとリスク管理を学べる。ツールの仕様は変わるため、指示の考え方を中心に読むのがおすすめ。",
+      "skillIds": [
+        "ai",
+        "digital"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "読了目安3〜5時間",
+      "heavy": false,
+      "firstStep": "毎週の定型作業1つに本書のパターンを当てはめ、削減時間を測って記録する",
+      "link": {
+        "url": "https://bookplus.nikkei.com/atcl/catalog/24/07/25/01504/",
+        "label": "日経BP 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-matsuo-ai",
+      "kind": "book",
+      "name": "人工知能は人間を超えるか ディープラーニングの先にあるもの",
+      "by": "松尾豊／KADOKAWA",
+      "summary": "ディープラーニングの仕組みとAIの歴史・展望を体系的に学べる。AIを「使う」前に全体像を掴むための一冊。",
+      "skillIds": [
+        "ai",
+        "expertise"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "読了目安4〜6時間",
+      "heavy": false,
+      "firstStep": "自分の専門領域でAIが変えそうな作業を3つ挙げ、根拠と一緒にメモする",
+      "link": {
+        "url": "https://www.kadokawa.co.jp/product/321410000316/",
+        "label": "KADOKAWA 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-eigo-shunkan",
+      "kind": "book",
+      "name": "［音声DL付改訂版］どんどん話すための瞬間英作文トレーニング",
+      "by": "森沢洋介／ベレ出版",
+      "summary": "基本文型を瞬時に声に出して作る反復で、スピーキングの土台を鍛えられる。読む英語から話す英語への橋渡しに。",
+      "skillIds": [
+        "english"
+      ],
+      "routeIds": [
+        "cross"
+      ],
+      "occupations": [],
+      "level": "入門",
+      "effort": "通読2〜3時間（反復練習が前提）",
+      "heavy": false,
+      "firstStep": "1日10文、声に出して練習する時間をカレンダーに固定する（if-then計画）",
+      "link": {
+        "url": "https://www.beret.co.jp/book/48138",
+        "label": "ベレ出版 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-writing",
+      "kind": "book",
+      "name": "新しい文章力の教室 苦手を得意に変えるナタリー式トレーニング",
+      "by": "唐木元／インプレス",
+      "summary": "主眼と骨子の立て方から推敲まで、最後まで読まれる文章の作り方を学べる。発信・資料・提案文の質を上げる実務書。",
+      "skillIds": [
+        "expression"
+      ],
+      "routeIds": [
+        "cross",
+        "deepen"
+      ],
+      "occupations": [
+        "creative",
+        "education"
+      ],
+      "level": "入門〜実践",
+      "effort": "読了目安3〜4時間",
+      "heavy": false,
+      "firstStep": "自分の専門テーマで300字の紹介文を書き、主眼が1つに絞れているか点検する",
+      "link": {
+        "url": "https://book.impress.co.jp/books/1114101132.php",
+        "label": "インプレス 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-dokugaku",
+      "kind": "book",
+      "name": "独学大全",
+      "by": "読書猿／ダイヤモンド社",
+      "summary": "目標設定・資料探索・読解・記憶など独学の技法を網羅した道具箱型の一冊。専門を深める学び方の設計に使える。",
+      "skillIds": [
+        "learning",
+        "expertise"
+      ],
+      "routeIds": [
+        "deepen",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "実践〜専門",
+      "effort": "辞書的な拾い読み推奨",
+      "heavy": false,
+      "firstStep": "いま学びたいテーマについて、資料の探し方と読む順番を1枚に設計する",
+      "link": {
+        "url": "https://www.diamond.co.jp/book/9784478108536.html",
+        "label": "ダイヤモンド社 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-study-science",
+      "kind": "book",
+      "name": "科学的根拠に基づく最高の勉強法",
+      "by": "安川康介／KADOKAWA",
+      "summary": "アクティブリコール（思い出す練習）や分散学習など、研究で検証された勉強法を学べる。資格・語学の学習設計に。",
+      "skillIds": [
+        "learning"
+      ],
+      "routeIds": [
+        "deepen",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "読了目安3〜5時間",
+      "heavy": false,
+      "firstStep": "いまの学習を「読むだけ」から「思い出す練習＋間隔を空ける」に1つ変える",
+      "link": {
+        "url": "https://kadokawa.co.jp/product/322310000993/",
+        "label": "KADOKAWA 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-life-shift",
+      "kind": "book",
+      "name": "LIFE SHIFT（ライフ・シフト）100年時代の人生戦略",
+      "by": "リンダ・グラットン、アンドリュー・スコット／東洋経済新報社",
+      "summary": "長寿化時代の働き方・学び方と、スキル・仲間・健康などの「無形資産」の考え方を学べる。次の章の設計図づくりに。",
+      "skillIds": [
+        "learning"
+      ],
+      "routeIds": [
+        "sustain",
+        "cross"
+      ],
+      "occupations": [],
+      "level": "実践",
+      "effort": "読了目安8〜12時間",
+      "heavy": false,
+      "firstStep": "自分の無形資産（スキル・人脈・健康）を棚卸しし、増やしたいものを1つ決める",
+      "link": {
+        "url": "https://str.toyokeizai.net/books/9784492533871/",
+        "label": "東洋経済新報社 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-essential",
+      "kind": "book",
+      "name": "エッセンシャル思考 最少の時間で成果を最大にする",
+      "by": "グレッグ・マキューン／かんき出版",
+      "summary": "本当に重要なことを見極め、それ以外を捨てる選択・拒否・仕組み化を学べる。暮らしを守りながら進むための一冊。",
+      "skillIds": [
+        "management",
+        "learning"
+      ],
+      "routeIds": [
+        "sustain",
+        "expand"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "読了目安5〜7時間",
+      "heavy": false,
+      "firstStep": "今週の仕事を棚卸しし、「やめる・減らす・任せる」候補を1つ決める",
+      "link": {
+        "url": "https://kanki-pub.co.jp/pub/book/details/9784761270438",
+        "label": "かんき出版 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "book-startup-science",
+      "kind": "book",
+      "name": "起業の科学 スタートアップサイエンス",
+      "by": "田所雅之／日経BP",
+      "summary": "アイデア検証からプロダクト・マーケット・フィットまでの検証ステップを学べる。副業・独立の小さな市場テスト設計に。",
+      "skillIds": [
+        "customer",
+        "problem-solving"
+      ],
+      "routeIds": [
+        "cross",
+        "expand"
+      ],
+      "occupations": [
+        "manager",
+        "creative"
+      ],
+      "level": "実践〜専門",
+      "effort": "読了目安6〜9時間",
+      "heavy": false,
+      "firstStep": "自分のスキルで助けられる相手と困りごとを1組書き、検証方法を決める",
+      "link": {
+        "url": "https://bookplus.nikkei.com/atcl/catalog/17/263720/",
+        "label": "日経BP 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-it-passport",
+      "kind": "credential",
+      "name": "ITパスポート試験",
+      "by": "独立行政法人情報処理推進機構（IPA）",
+      "summary": "ITを利活用する社会人が備えるべき共通的な基礎知識（経営・マネジメント・テクノロジ）を証明する国家試験。",
+      "skillIds": [
+        "digital",
+        "data"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門",
+      "effort": "学習目安は公式シラバスで確認",
+      "heavy": false,
+      "firstStep": "公式概要とシラバスを見て、自分の仕事に関係する分野がどれだけあるか確かめる",
+      "link": {
+        "url": "https://www.ipa.go.jp/shiken/kubun/ip.html",
+        "label": "IPA 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-fe",
+      "kind": "credential",
+      "name": "基本情報技術者試験",
+      "by": "独立行政法人情報処理推進機構（IPA）",
+      "summary": "ITを活用したサービス・システム・ソフトウェアを作る人材に必要な基本的知識・技能と実践的な活用能力を問う国家試験。",
+      "skillIds": [
+        "digital",
+        "data"
+      ],
+      "routeIds": [
+        "multiply",
+        "deepen"
+      ],
+      "occupations": [
+        "engineer"
+      ],
+      "level": "実践寄り",
+      "effort": "学習目安は公式シラバスで確認",
+      "heavy": true,
+      "firstStep": "公式概要で出題範囲を確認し、実務経験で代替できる部分と学ぶ部分を切り分ける",
+      "link": {
+        "url": "https://www.ipa.go.jp/shiken/kubun/fe.html",
+        "label": "IPA 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-g-kentei",
+      "kind": "credential",
+      "name": "G検定（JDLA Deep Learning for GENERAL）",
+      "by": "一般社団法人日本ディープラーニング協会（JDLA）",
+      "summary": "AI・ディープラーニングの基礎知識と、事業活用・法律倫理の知識を問う検定。専門×AIの掛け算の証明づくりに。",
+      "skillIds": [
+        "ai",
+        "data"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "学習目安は公式シラバスで確認",
+      "heavy": false,
+      "firstStep": "公式シラバスを見て、知らない項目の割合を測り、受験するか決める",
+      "link": {
+        "url": "https://jdla.org/certificate/general/",
+        "label": "JDLA 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-toukei",
+      "kind": "credential",
+      "name": "統計検定",
+      "by": "日本統計学会認定（実施：一般財団法人統計質保証推進協会）",
+      "summary": "統計学の知識・技能と活用能力を評価・認定する検定。級ごとに水準が分かれ、データ活用の証明になる。",
+      "skillIds": [
+        "data",
+        "numbers"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "級により入門〜専門",
+      "effort": "学習目安は公式で確認",
+      "heavy": false,
+      "firstStep": "公式概要で級ごとの水準を見て、自分の仕事に必要な級を1つに絞る",
+      "link": {
+        "url": "https://www.toukei-kentei.jp/about/toukei-kentei",
+        "label": "統計検定 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-boki",
+      "kind": "credential",
+      "name": "日商簿記検定（簿記検定試験）",
+      "by": "日本商工会議所・各地商工会議所",
+      "summary": "企業の経営活動を記録・計算・整理する会計知識と実務処理能力の証明になる検定。数字を読む力の土台づくりに。",
+      "skillIds": [
+        "numbers"
+      ],
+      "routeIds": [
+        "expand",
+        "sustain"
+      ],
+      "occupations": [
+        "corporate",
+        "sales",
+        "manager",
+        "operations"
+      ],
+      "level": "級により入門〜専門",
+      "effort": "学習目安は公式出題区分表で確認",
+      "heavy": false,
+      "firstStep": "公式の出題区分表を見て、3級から始めるか2級を狙うか、仕事との関連で決める",
+      "link": {
+        "url": "https://kentei.ne.jp/bookkeeping/exam-list",
+        "label": "商工会議所検定 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-fp",
+      "kind": "credential",
+      "name": "ファイナンシャル・プランニング技能検定（FP技能検定）",
+      "by": "日本FP協会（厚生労働大臣指定試験機関）",
+      "summary": "ライフプランニングや資産設計の提案に関する知識・技能を問う国家検定。自分の暮らしの設計にも使える。",
+      "skillIds": [
+        "numbers",
+        "customer"
+      ],
+      "routeIds": [
+        "sustain",
+        "cross"
+      ],
+      "occupations": [
+        "sales",
+        "service"
+      ],
+      "level": "級により入門〜専門",
+      "effort": "学習目安は公式試験要綱で確認",
+      "heavy": false,
+      "firstStep": "公式の試験要綱を見て、仕事・暮らしのどちらに効くかを確認して級を決める",
+      "link": {
+        "url": "https://www.jafp.or.jp/exam/outline/3fp.shtml",
+        "label": "日本FP協会 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-toeic",
+      "kind": "credential",
+      "name": "TOEIC Listening & Reading Test",
+      "by": "一般財団法人国際ビジネスコミュニケーション協会（IIBC）",
+      "summary": "日常生活やグローバルビジネスにおける英語の聞く・読む力をスコアで示すテスト。越境・外貨案件の入口の証明に。",
+      "skillIds": [
+        "english"
+      ],
+      "routeIds": [
+        "cross"
+      ],
+      "occupations": [],
+      "level": "スコアにより段階的",
+      "effort": "目標スコアと学習計画は公式で確認",
+      "heavy": false,
+      "firstStep": "公式概要でテスト形式を確認し、目標スコアと受験時期の仮置きを決める",
+      "link": {
+        "url": "https://www.iibc-global.org/toeic/toeic_program.html",
+        "label": "IIBC 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-pmp",
+      "kind": "credential",
+      "name": "PMP（プロジェクトマネジメント・プロフェッショナル）",
+      "by": "PMI認定／PMI日本支部が案内",
+      "summary": "プロジェクトマネジメントの経験・教育・知識を測る国際資格。受験要件と継続教育による更新がある。",
+      "skillIds": [
+        "management",
+        "people"
+      ],
+      "routeIds": [
+        "expand"
+      ],
+      "occupations": [
+        "engineer",
+        "consultant",
+        "manager",
+        "corporate"
+      ],
+      "level": "実践〜専門（要件あり）",
+      "effort": "要件・更新条件は公式で確認",
+      "heavy": true,
+      "firstStep": "公式で受験要件（経験・教育）を確認し、いま満たしているか棚卸しする",
+      "link": {
+        "url": "https://www.pmi-japan.org/pmp_license/pmp/",
+        "label": "PMI日本支部 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-shindanshi",
+      "kind": "credential",
+      "name": "中小企業診断士",
+      "by": "一般社団法人日本中小企業診断士協会連合会（指定試験機関）",
+      "summary": "中小企業の経営支援に関する幅広い知識（経営・財務・マーケティング等）を問う国家試験。独立・副業の専門証明にもなる。",
+      "skillIds": [
+        "management",
+        "customer",
+        "numbers"
+      ],
+      "routeIds": [
+        "expand",
+        "cross"
+      ],
+      "occupations": [
+        "consultant",
+        "corporate",
+        "manager"
+      ],
+      "level": "専門",
+      "effort": "学習量は大きい。公式概要で確認",
+      "heavy": true,
+      "firstStep": "公式概要で試験科目を確認し、自分の経験でカバーできる科目と学ぶ科目を分ける",
+      "link": {
+        "url": "https://jf-cmca.jp/contents/007_shiken.html",
+        "label": "中小企業診断士協会連合会 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-career-consultant",
+      "kind": "credential",
+      "name": "キャリアコンサルタント",
+      "by": "厚生労働省制度（登録試験機関2団体が実施）",
+      "summary": "キャリア相談支援の理論と実務を問う国家資格。受験資格・登録・更新の要件がある。人を支える仕事への掛け算に。",
+      "skillIds": [
+        "people"
+      ],
+      "routeIds": [
+        "sustain",
+        "cross"
+      ],
+      "occupations": [
+        "medical",
+        "education",
+        "public",
+        "service"
+      ],
+      "level": "実践〜専門（要件あり）",
+      "effort": "要件・養成講習は公式で確認",
+      "heavy": true,
+      "firstStep": "公式ページで受験資格と登録・更新の要件を確認し、維持コストも含めて判断する",
+      "link": {
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/career_consultant01.html",
+        "label": "厚生労働省 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "cred-aws-ccp",
+      "kind": "credential",
+      "name": "AWS Certified Cloud Practitioner",
+      "by": "Amazon Web Services（AWS）",
+      "summary": "AWSクラウドの基礎理解を検証する認定。日本語受験に対応し、デジタル活用の入口の証明になる。",
+      "skillIds": [
+        "digital",
+        "ai"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [
+        "engineer",
+        "corporate"
+      ],
+      "level": "入門",
+      "effort": "学習目安は公式で確認",
+      "heavy": false,
+      "firstStep": "公式概要で出題範囲を確認し、自分の業務で触れるクラウドサービスと結びつける",
+      "link": {
+        "url": "https://aws.amazon.com/jp/certification/certified-cloud-practitioner/",
+        "label": "AWS 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "course-manabi-dx",
+      "kind": "course",
+      "name": "マナビDX（デラックス）",
+      "by": "経済産業省・IPA",
+      "summary": "デジタルスキル標準等に沿って審査された講座を探せるポータル。AI・データ・デジタルの学び直しの入口に。",
+      "skillIds": [
+        "digital",
+        "ai",
+        "data"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "講座により異なる",
+      "heavy": false,
+      "firstStep": "自分の職種・レベルで講座を絞り込み、候補を3つまで挙げて比較する",
+      "link": {
+        "url": "https://manabi-dx.ipa.go.jp/what",
+        "label": "マナビDX 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "course-kyouiku-kyufu",
+      "kind": "course",
+      "name": "教育訓練給付金（教育訓練給付制度）",
+      "by": "厚生労働省",
+      "summary": "要件を満たし指定教育訓練を修了した場合に、受講費用の一部が支給される制度。資格・講座の費用負担を下げられる場合がある。",
+      "skillIds": [
+        "learning"
+      ],
+      "routeIds": [
+        "deepen",
+        "cross",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "制度利用",
+      "effort": "要件確認から",
+      "heavy": false,
+      "firstStep": "公式ページで受給要件と対象講座の探し方を確認し、自分が対象か確かめる",
+      "link": {
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/jinzaikaihatsu/kyouiku.html",
+        "label": "厚生労働省 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "course-manapass",
+      "kind": "course",
+      "name": "マナパス",
+      "by": "文部科学省",
+      "summary": "大学・専門学校等の社会人向けプログラムを探せる学び直しポータル。専門を深める体系学習の候補探しに。",
+      "skillIds": [
+        "learning",
+        "expertise"
+      ],
+      "routeIds": [
+        "deepen",
+        "cross"
+      ],
+      "occupations": [],
+      "level": "入門〜専門",
+      "effort": "プログラムにより異なる",
+      "heavy": false,
+      "firstStep": "自分の専門テーマでプログラムを検索し、候補を3つ保存する",
+      "link": {
+        "url": "https://manapass.mext.go.jp/",
+        "label": "マナパス 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "course-ouj",
+      "kind": "course",
+      "name": "放送大学",
+      "by": "放送大学学園",
+      "summary": "放送・オンライン・面接授業で幅広い分野を学べる正規の通信制大学。科目履修から始められ、暮らしと両立しやすい。",
+      "skillIds": [
+        "expertise",
+        "learning"
+      ],
+      "routeIds": [
+        "deepen",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "入門〜専門",
+      "effort": "科目により異なる",
+      "heavy": false,
+      "firstStep": "気になる科目を1つ選び、シラバスと学習量を確認して履修するか決める",
+      "link": {
+        "url": "https://tobe.ouj.ac.jp/",
+        "label": "放送大学 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "course-gacco-data",
+      "kind": "course",
+      "name": "社会人のためのデータサイエンス入門（gacco）",
+      "by": "総務省統計局提供／gacco開講",
+      "summary": "統計分析の基本と公的統計データの使い方を学べるオンライン講座。開講時期は公式ページで確認が必要。",
+      "skillIds": [
+        "data",
+        "numbers"
+      ],
+      "routeIds": [
+        "multiply"
+      ],
+      "occupations": [],
+      "level": "入門",
+      "effort": "講座ページで確認",
+      "heavy": false,
+      "firstStep": "公式ページで開講時期と内容を確認し、受講する週の時間を先に確保する",
+      "link": {
+        "url": "https://lms.gacco.org/courses/course-v1:gacco+ga031+2026_10/about",
+        "label": "gacco 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-connpass",
+      "kind": "community",
+      "name": "connpass",
+      "by": "株式会社ビープラウド",
+      "summary": "IT勉強会・イベントの検索・参加・開催ができるプラットフォーム。社外の弱いつながりづくりの入口に。",
+      "skillIds": [
+        "digital",
+        "people",
+        "expression"
+      ],
+      "routeIds": [
+        "multiply",
+        "cross"
+      ],
+      "occupations": [
+        "engineer",
+        "creative"
+      ],
+      "level": "入門〜実践",
+      "effort": "月1回・各2時間程度",
+      "heavy": false,
+      "firstStep": "自分の専門・関心テーマの勉強会を1つ見つけ、参加申込まで済ませる",
+      "link": {
+        "url": "https://connpass.com/",
+        "label": "connpass 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-note",
+      "kind": "community",
+      "name": "note",
+      "by": "note株式会社",
+      "summary": "文章等を投稿して読者に届け、反応を確認できる発信プラットフォーム。専門テーマの発信資産づくりに。",
+      "skillIds": [
+        "expression"
+      ],
+      "routeIds": [
+        "cross",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "週1本・各1〜2時間程度",
+      "heavy": false,
+      "firstStep": "自分の専門テーマで300〜800字の記事を1本公開し、反応を記録する",
+      "link": {
+        "url": "https://note.com/",
+        "label": "note 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-zenn",
+      "kind": "community",
+      "name": "Zenn",
+      "by": "クラスメソッド株式会社",
+      "summary": "エンジニア向けの技術記事・本の投稿・共有ができるプラットフォーム。技術×専門の事例公開に。",
+      "skillIds": [
+        "digital",
+        "expression"
+      ],
+      "routeIds": [
+        "multiply",
+        "deepen"
+      ],
+      "occupations": [
+        "engineer"
+      ],
+      "level": "入門〜実践",
+      "effort": "月1本程度から",
+      "heavy": false,
+      "firstStep": "業務で解決した小さな技術課題を1本の記事にまとめて公開する",
+      "link": {
+        "url": "https://zenn.dev/",
+        "label": "Zenn 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-linkedin",
+      "kind": "community",
+      "name": "LinkedIn",
+      "by": "LinkedIn Corporation",
+      "summary": "経歴・専門性を示し、国内外のビジネスパーソンとつながれる職業SNS。越境・外貨案件の接点づくりに。",
+      "skillIds": [
+        "people",
+        "expression",
+        "english"
+      ],
+      "routeIds": [
+        "cross"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "プロフィール整備から",
+      "heavy": false,
+      "firstStep": "プロフィールの見出しと概要を、専門と実績が伝わる形に書き直す",
+      "link": {
+        "url": "https://www.linkedin.com/",
+        "label": "LinkedIn 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-wantedly",
+      "kind": "community",
+      "name": "Wantedly",
+      "by": "ウォンテッドリー株式会社",
+      "summary": "仕事観・キャリア記録を発信し、共感でつながれるビジネスSNS。社外の機会と自分の言語化に。",
+      "skillIds": [
+        "people",
+        "expression"
+      ],
+      "routeIds": [
+        "cross"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "プロフィール整備から",
+      "heavy": false,
+      "firstStep": "これまでの仕事で誇れる成果を1つ、数字と一緒にプロフィールに書く",
+      "link": {
+        "url": "https://wantedly.com/",
+        "label": "Wantedly 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    },
+    {
+      "id": "comm-coconala",
+      "kind": "community",
+      "name": "ココナラ",
+      "by": "株式会社ココナラ",
+      "summary": "スキル・サービスを出品し、需要を小さく試せるスキルマーケット。副業・独立の市場テストに（就業規則の確認が前提）。",
+      "skillIds": [
+        "customer",
+        "expression",
+        "expertise"
+      ],
+      "routeIds": [
+        "cross",
+        "sustain"
+      ],
+      "occupations": [],
+      "level": "入門〜実践",
+      "effort": "出品準備から",
+      "heavy": false,
+      "firstStep": "就業規則を確認したうえで、自分のスキルで出せるサービス案を1つ書き出す",
+      "link": {
+        "url": "https://coconala.com/",
+        "label": "ココナラ 公式",
+        "isOfficial": true,
+        "linkType": "公式（出版社・実施団体・運営等の公式ページ）",
+        "checkedAt": "2026-12-10〜2026-12-11"
+      }
+    }
+  ],
+  "linkCheckedAtNote": "カタログ全体を2026-12-10〜11に公式ページを開いて確認した期間。個別項目ごとの確認日は記録されていないため、全件に同じ期間を記載する。価格・受験料・日程・開講時期は変動するためデータに含めず、公式リンクで確認する。",
+  "scoring": {
+    "isPlaceholder": true,
+    "note": "鑑定回答×目指すルート×投資優先度上位スキルで決まる決定論的スコア。理由は加点項目から得点順に最大3件を提示する。",
+    "baseScore": 10,
+    "targetRoute": {
+      "inRoute": 30,
+      "fallbackFitThreshold": 65,
+      "fallbackBonus": 10,
+      "rule": "対象ルート（選択中ルート、なければ適合度1位）の routeIds に含まれれば+30。含まれない場合は、対応ルートの適合度の最大が65以上なら+10。"
+    },
+    "goalRoute": {
+      "bonus": 8,
+      "rule": "希望する方向（goal）が対象ルートと異なり、routeIds に含まれれば+8。"
+    },
+    "perSkill": {
+      "topRankBase": 26,
+      "topRankStep": 5,
+      "gapThreshold": 15,
+      "gapMultiplier": 0.4,
+      "gapMax": 14,
+      "priorityMultiplier": 0.12,
+      "rules": [
+        "投資優先度上位3スキルに含まれる場合、順位r（1〜3）について +(26−r×5)（1位+21、2位+16、3位+11）",
+        "対象ルートの目標との不足gapが15以上の場合、+min(14, gap×0.4)",
+        "そのスキルの投資優先度×0.12（四捨五入）を加算"
+      ]
+    },
+    "occupationAffinity": {
+      "bonus": 10,
+      "rule": "occupations に現在の職種が含まれれば+10。"
+    },
+    "values": {
+      "bonus": 6,
+      "pairs": [
+        {
+          "value": "freedom",
+          "routeId": "cross"
+        },
+        {
+          "value": "peace",
+          "routeId": "sustain"
+        },
+        {
+          "value": "stability",
+          "kind": "credential"
+        },
+        {
+          "value": "income",
+          "routeId": "multiply"
+        }
+      ],
+      "rules": [
+        "価値観「自由」かつ cross 対応で+6",
+        "価値観「平穏」かつ sustain 対応で+6",
+        "価値観「安定」かつ資格・検定で+6",
+        "価値観「収入」かつ multiply 対応で+6"
+      ]
+    },
+    "english": {
+      "bonusAnswers": [
+        "read",
+        "work"
+      ],
+      "bonus": 8,
+      "penaltyAnswers": [
+        "fluent"
+      ],
+      "penalty": -6,
+      "rule": "english スキル対応の場合、英語が read/work なら+8、fluent なら−6。"
+    },
+    "tech": {
+      "skillIds": [
+        "ai",
+        "data",
+        "digital"
+      ],
+      "bonusAnswers": [
+        "use",
+        "automate"
+      ],
+      "bonus": 7,
+      "penaltyAnswers": [
+        "avoid"
+      ],
+      "penaltyLevelKeyword": "専門",
+      "penalty": -8,
+      "rule": "ai/data/digital 対応の場合、テクノロジーが use/automate なら+7。avoid かつ level に「専門」を含む場合は−8。"
+    },
+    "lifeLoad": {
+      "lifeStages": [
+        "family",
+        "caregiving",
+        "health"
+      ],
+      "heavyPenalty": -16,
+      "sustainBonus": 8,
+      "rule": "ライフステージが family/caregiving/health の場合、heavy（長期・高負荷）は−16、sustain 対応は+8。"
+    },
+    "lowTime": {
+      "answers": [
+        "h1",
+        ""
+      ],
+      "heavyPenalty": -10,
+      "rule": "学習時間が h1 または未回答で heavy の場合は−10。"
+    },
+    "risk": {
+      "answers": [
+        "side",
+        "independent"
+      ],
+      "kind": "community",
+      "bonus": 7,
+      "rule": "踏み出し方が side/independent でコミュニティ種別の場合は+7。"
+    },
+    "energy": {
+      "threshold": 40,
+      "heavyPenalty": -10,
+      "rule": "HP（energy）が40未満で heavy の場合は−10。"
+    },
+    "finalScore": {
+      "min": 1,
+      "rule": "max(1, round(score))。同点は名称の日本語順。"
+    },
+    "relativeScore": "画面表示は最高スコアを100とした相対値（最低1）。",
+    "fallbackReason": "加点理由がない場合は「汎用スキルを底上げする定番の選択肢です」。",
+    "reasonsMax": 3
+  },
+  "presentation": {
+    "libraryTopPicks": "書籍・資格・講座・コミュニティの各1位に、残りの最上位1件を加えたTOP5（スコア順）。",
+    "diagnosisPicks": "鑑定結果画面では書籍・資格・コミュニティの各1位を提示する。"
+  },
+  "questConversion": {
+    "note": "おすすめをクエストボードへ追加するときの変換ルール（questFromRec）。",
+    "titleByKind": {
+      "book": "『{name}』を読了し、仕事に使う3点をメモする",
+      "credential": "{name}の要否を公式概要で調べ、「取る／取らない」を根拠つきで決める",
+      "course": "{name}で候補を比較し、受講・利用の計画を立てる",
+      "community": "{name}で最初の一歩を実行し、反応を記録する"
+    },
+    "dueByKind": {
+      "book": {
+        "horizon": "monthly",
+        "dueInDays": 30
+      },
+      "credential": {
+        "horizon": "monthly",
+        "dueInDays": 30
+      },
+      "course": {
+        "horizon": "weekly",
+        "dueInDays": 14
+      },
+      "community": {
+        "horizon": "weekly",
+        "dueInDays": 14
+      }
+    },
+    "dueRule": "書籍・資格は monthly／30日、講座・コミュニティは weekly／14日。",
+    "categoryByKind": {
+      "book": "learn",
+      "credential": "credential",
+      "course": "learn",
+      "community": "network"
+    },
+    "routeRule": "選択中ルートが routeIds に含まれればそれ、なければ routeIds の先頭。",
+    "steps": [
+      "公式概要を確認する（{urlLabel}）：{url}",
+      "{firstStep}",
+      "結果と証拠を記録する"
+    ],
+    "doneWhenByKind": {
+      "book": "読了し、「仕事に使う3点」のメモが残っている",
+      "credential": "公式概要を確認し、職務との関連度を根拠に受験するか決まっている（見送りも完了）",
+      "course": "候補を比較し、受講・利用するかと開始時期が決まっている",
+      "community": "最初の一歩を実行し、反応・学びの記録がある"
+    },
+    "evidenceByKind": {
+      "book": "読了記録と「使う3点」メモ",
+      "credential": "比較メモと決定内容",
+      "course": "候補比較と計画のメモ",
+      "community": "実行と反応の記録"
+    },
+    "sourceIdByKind": {
+      "credential": "credential",
+      "community": "weakTies",
+      "book": "ifThen",
+      "course": "ifThen"
+    }
+  }
+}

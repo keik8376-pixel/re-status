@@ -87,5 +87,13 @@ investmentPriority =
 
 ## シードデータ
 
-- `data/seed_kasai_profile.json`: モデルケース。数値はすべて仮置き・未検証であり、実在の評価ではない
+- 2026-12-11: `data/prototype_export.json` から v0.4 構成へ移植。ファイル構成と課題は `data/README.md`、スキーマは `src/data/schemas.ts` を正とする
+- `data/seed_model_cases.json`: 実在しないモデルケース5件（鑑定回答と期待値）。数値はすべて仮置き・未検証であり、実在の評価ではない
+- 旧 `data/seed_kasai_profile.json`（コンサル向け9スキル・旧4ルート）は移植後に削除した（記録は SESSION_LOG 2026-12-11）
+
+## v0.4での差分（2026-12-11）
+
+- スキルは汎用12スキル・6カテゴリ、職種は12職種群、ルートは5原型（deepen / multiply / expand / cross / sustain）。旧 royal / rare / global / slow_life は `diagnosis.legacyGoalMapping` で対応付ける
+- 投資優先度はプロトタイプの式を正とする: `min(100, round(追い風 × 隣接性 × 好み × (100−現在値)/100 ÷ max(習得コスト, 0.1) × 100))`（各因子は/100）。上記「スコアリング」の希少性因子は現時点で使わない
+- クエストのhorizonに monthly を追加。status は todo / doing / done / dismissed（見送り）とし、ユーザー記録として端末内に保存する
 - 実ユーザーのデータをシードに混ぜない

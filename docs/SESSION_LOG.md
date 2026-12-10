@@ -106,3 +106,12 @@ Claude Code／Muse の各セッション末に追記する。
 - 確認: typecheck・lint・format:check・test（2件）・build すべて成功。画面は骨組みのみのため実機・ブラウザ確認は未実施
 - 未完了: docs/17_PHASE0_ANSWERS.md がリポジトリに未着（チャットの要点で進めた）、GitHubへのpush（gh CLI未導入・リモート未作成）、data/prototype_export.json の受領
 - 次の一手: prototype_export.json 受領 → 作業1（v0.4シード移植＋Zodスキーマ）→ 作業2（src/domain）
+
+## 2026-12-11 / Claude Code Phase 1 作業1（データ移植）
+- docs/17 を受領（別フォルダ re-status-handoff (1) に届いていたためリポジトリへ統合）。docs/04決定ログと照合し、Tailwindの扱い・検証キット番号・リスク回答の記録を補正。docs/10_VALIDATION_KIT.md を docs/18 へ git mv し参照を更新。GitHub（プライベート）へpush
+- data/prototype_export.json（受領ファイル名 re-status-prototype-data-2026-12-11.json を改名）を scripts/migrate-prototype-export.mjs で v0.4 データ12ファイルへ移植。名称・URL・数値はすべて書き出しから複写し、新規作成していない。表示用の重複・色・アイコン名は削除
+- src/data/schemas.ts（Zod）と src/data/index.ts・dev.ts（読み込み時検証）、src/data/data.test.ts（件数一致、id重複、参照整合、クエスト周期、URL捏造検知、収入レンジ数値なし、isPlaceholder、非公式リンク表示、「やり直し」表現の検査）を追加。捏造URLを入れるとテストが落ちることを確認済み
+- 旧 seed_kasai_profile.json の移行記録（削除前）: 中身はコンサル向け9スキル（サステナ開示・経営企画・管理会計・ITコンサル・ESGデータ・AI自動化・保証対応・英語・越境発信）、旧4ルート（royal / rare / global / slow_life）、クエスト5件、世界情勢1件（credenceresearch）。v0.4では汎用12スキル・5ルートへ置き換わり、旧ルートは diagnosis.legacyGoalMapping（royal→deepen, rare→multiply, global→cross, slow_life→sustain）で対応。世界情勢1件は world.json に同じURLで残る。個人を想起させるモデルケースは seed_model_cases.json の実在しない5件へ置換。以上を記録したうえで削除
+- 確認: typecheck・lint・format・test（47件）成功
+- 分かった課題: 世界情勢3件の出典が一次情報でない／リスク19件中8件に出典URLなし／リンク確認日が項目別でない／投資優先度の式がdocs/03・09と異なる（プロトタイプを正としdocs/03に記載）
+- 次の一手: 作業2（src/domain）。モデルケース5件の期待値をゴールデンテストにして、鑑定スコア・投資優先度・ルート適合度・推薦順位を再現する

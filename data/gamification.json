@@ -1,0 +1,168 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4"
+  },
+  "levelNote": "LvとEXPは冒険の記録（継続と証拠の積み上げ）であり、能力の格付けではない。スキル値は証拠で上がる。",
+  "checkinExpPerDay": 5,
+  "hp": {
+    "default": 80,
+    "choices": [
+      {
+        "value": 90,
+        "label": "絶好調"
+      },
+      {
+        "value": 60,
+        "label": "ふつう"
+      },
+      {
+        "value": 30,
+        "label": "つかれた"
+      }
+    ],
+    "displayThresholds": [
+      {
+        "min": 75,
+        "label": "絶好調"
+      },
+      {
+        "min": 45,
+        "label": "ふつう"
+      },
+      {
+        "min": 0,
+        "label": "つかれた"
+      }
+    ],
+    "restPriorityBelow": 40,
+    "rule": "HP75以上は「絶好調」、45以上は「ふつう」、45未満は「つかれた」として表示。HP40未満では今日のクエストに休養クエストを優先する。"
+  },
+  "streak": {
+    "graceDays": 1,
+    "graceRecoveryDays": 6,
+    "rules": [
+      "1日1回のチェックインで+5EXP（同じ日の重複は数えない）。",
+      "休養日を1日挟んでも連続記録は途切れない。猶予は6日連続で記録すると回復する（隔日記録では数え続けない）。",
+      "サボってもHP・レベル・連続記録を減らす罰はない。煽る通知もしない。"
+    ]
+  },
+  "levels": [
+    {
+      "level": 1,
+      "title": "次の章の開拓者",
+      "expThreshold": 0
+    },
+    {
+      "level": 2,
+      "title": "実績を積む挑戦者",
+      "expThreshold": 30
+    },
+    {
+      "level": 3,
+      "title": "証拠を持つ実務家",
+      "expThreshold": 80
+    },
+    {
+      "level": 4,
+      "title": "道を切り拓く者",
+      "expThreshold": 150
+    },
+    {
+      "level": 5,
+      "title": "掛け算を覚えた者",
+      "expThreshold": 250
+    },
+    {
+      "level": 6,
+      "title": "市場に認められし者",
+      "expThreshold": 400
+    },
+    {
+      "level": 7,
+      "title": "自由を設計する者",
+      "expThreshold": 600
+    },
+    {
+      "level": 8,
+      "title": "後進を導く者",
+      "expThreshold": 850
+    },
+    {
+      "level": 9,
+      "title": "領域を代表する者",
+      "expThreshold": 1150
+    },
+    {
+      "level": 10,
+      "title": "人生の設計者",
+      "expThreshold": 1500
+    }
+  ],
+  "badges": [
+    {
+      "name": "はじめの一歩",
+      "condition": "冒険を記録する",
+      "metric": "checkinTotal",
+      "threshold": 1
+    },
+    {
+      "name": "3日の炎",
+      "condition": "3日つづける",
+      "metric": "streak",
+      "threshold": 3
+    },
+    {
+      "name": "7日の約束",
+      "condition": "7日つづける",
+      "metric": "streak",
+      "threshold": 7
+    },
+    {
+      "name": "初クエスト",
+      "condition": "1件クリア",
+      "metric": "clearedCount",
+      "threshold": 1
+    },
+    {
+      "name": "冒険の証",
+      "condition": "5件クリア",
+      "metric": "clearedCount",
+      "threshold": 5
+    },
+    {
+      "name": "百戦錬磨",
+      "condition": "10件クリア",
+      "metric": "clearedCount",
+      "threshold": 10
+    },
+    {
+      "name": "道を定めし者",
+      "condition": "ルートを選ぶ",
+      "metric": "chosenRoute",
+      "threshold": 1
+    },
+    {
+      "name": "図鑑の蒐集家",
+      "condition": "おすすめを3件保存",
+      "metric": "savedCount",
+      "threshold": 3
+    }
+  ],
+  "badgeMetrics": {
+    "checkinTotal": "チェックインした日の累計（重複日は数えない）",
+    "streak": "連続記録日数（休養日を1日挟んでも途切れない。quests.rules ではなく gamification.streakRules 参照）",
+    "clearedCount": "クリア済みクエスト件数",
+    "chosenRoute": "目指すルートを選択しているか（1/0）",
+    "savedCount": "保存したおすすめ件数"
+  },
+  "rejectedMechanics": [
+    "サボるとHPやレベルが減る罰",
+    "「連続記録が消えます」と煽る通知",
+    "ガチャやランダム報酬",
+    "総合スコアでの格付け"
+  ]
+}

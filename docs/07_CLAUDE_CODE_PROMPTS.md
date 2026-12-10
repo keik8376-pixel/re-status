@@ -28,7 +28,7 @@ docs/16_HANDOFF_SUMMARY.md と docs/06_ROADMAP_TASKS.md が正です。
 認証・課金・外部API・AI連携は、承認なしに実装しません。
 
 条件:
-- data/seed_kasai_profile.json を正とし、数値をUIにハードコードしない
+- data/ のv0.4データ（data/README.md）を正とし、数値をUIにハードコードしない
 - 仮置き数値には注記を表示する
 - スコアリングは src/domain/ の純粋関数として実装し、ユニットテストを書く
 - ホーム「今日の冒険」、マップ、クエスト、図鑑、世界の5タブと、冒険の手帳（鑑定・収益・リスク）を実装する。UIはdocs/15の文字量予算を守る

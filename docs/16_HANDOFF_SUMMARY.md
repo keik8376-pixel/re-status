@@ -105,7 +105,7 @@
 | docs/06_ROADMAP_TASKS.md | フェーズ別タスク | 運用 |
 | docs/07_CLAUDE_CODE_PROMPTS.md | 渡すプロンプト集 | 運用 |
 | docs/SESSION_LOG.md | セッション記録 | 運用 |
-| data/seed_kasai_profile.json | モデルケース用シード（仮置き） | 参考 |
+| data/README.md | v0.4データの構成と課題（data/prototype_export.json から移植） | 必読 |
 
 ## 6. Claude Codeへの最初の依頼（推奨順序）
 1. 本書と必読docsを読み、理解と不明点を提示する（コードは書かない）

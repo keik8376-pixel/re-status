@@ -1,0 +1,680 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4",
+    "note": "汎用12スキル・6カテゴリ・12職種群。初期値と市場係数は仮置き・未検証。"
+  },
+  "skillCategories": [
+    {
+      "id": "domain",
+      "label": "専門性",
+      "radarLabel": "専門性"
+    },
+    {
+      "id": "business",
+      "label": "ビジネス",
+      "radarLabel": "ビジネス"
+    },
+    {
+      "id": "people",
+      "label": "対人・推進",
+      "radarLabel": "対人・推進"
+    },
+    {
+      "id": "tech",
+      "label": "テクノロジー",
+      "radarLabel": "技術"
+    },
+    {
+      "id": "language",
+      "label": "言語・発信",
+      "radarLabel": "言語・発信"
+    },
+    {
+      "id": "self",
+      "label": "適応力",
+      "radarLabel": "適応力"
+    }
+  ],
+  "skills": [
+    {
+      "id": "expertise",
+      "name": "専門知識・実務力",
+      "shortName": "専門知識",
+      "category": "domain",
+      "adjacentSkillIds": [
+        "problem-solving",
+        "expression"
+      ],
+      "treePosition": {
+        "x": 17,
+        "y": 9
+      }
+    },
+    {
+      "id": "problem-solving",
+      "name": "企画・課題解決",
+      "shortName": "課題解決",
+      "category": "business",
+      "adjacentSkillIds": [
+        "expertise",
+        "numbers"
+      ],
+      "treePosition": {
+        "x": 50,
+        "y": 7
+      }
+    },
+    {
+      "id": "numbers",
+      "name": "数字・分析力",
+      "shortName": "数字・分析",
+      "category": "business",
+      "adjacentSkillIds": [
+        "problem-solving",
+        "data"
+      ],
+      "treePosition": {
+        "x": 17,
+        "y": 30
+      }
+    },
+    {
+      "id": "management",
+      "name": "マネジメント・推進力",
+      "shortName": "推進力",
+      "category": "people",
+      "adjacentSkillIds": [
+        "people",
+        "problem-solving"
+      ],
+      "treePosition": {
+        "x": 50,
+        "y": 30
+      }
+    },
+    {
+      "id": "people",
+      "name": "対人・交渉・調整",
+      "shortName": "対人・交渉",
+      "category": "people",
+      "adjacentSkillIds": [
+        "customer",
+        "management"
+      ],
+      "treePosition": {
+        "x": 83,
+        "y": 9
+      }
+    },
+    {
+      "id": "customer",
+      "name": "顧客理解・価値提供",
+      "shortName": "顧客理解",
+      "category": "people",
+      "adjacentSkillIds": [
+        "people",
+        "expertise"
+      ],
+      "treePosition": {
+        "x": 83,
+        "y": 30
+      }
+    },
+    {
+      "id": "digital",
+      "name": "IT・デジタル活用",
+      "shortName": "デジタル",
+      "category": "tech",
+      "adjacentSkillIds": [
+        "data",
+        "ai"
+      ],
+      "treePosition": {
+        "x": 17,
+        "y": 52
+      }
+    },
+    {
+      "id": "data",
+      "name": "データ活用",
+      "shortName": "データ活用",
+      "category": "tech",
+      "adjacentSkillIds": [
+        "numbers",
+        "ai"
+      ],
+      "treePosition": {
+        "x": 50,
+        "y": 52
+      }
+    },
+    {
+      "id": "ai",
+      "name": "AI活用・業務自動化",
+      "shortName": "AI活用",
+      "category": "tech",
+      "adjacentSkillIds": [
+        "digital",
+        "data"
+      ],
+      "treePosition": {
+        "x": 33,
+        "y": 75
+      }
+    },
+    {
+      "id": "english",
+      "name": "英語（読み書き・会話）",
+      "shortName": "英語",
+      "category": "language",
+      "adjacentSkillIds": [
+        "expression"
+      ],
+      "treePosition": {
+        "x": 67,
+        "y": 75
+      }
+    },
+    {
+      "id": "expression",
+      "name": "発信・表現力",
+      "shortName": "発信・表現",
+      "category": "language",
+      "adjacentSkillIds": [
+        "expertise",
+        "english"
+      ],
+      "treePosition": {
+        "x": 83,
+        "y": 52
+      }
+    },
+    {
+      "id": "learning",
+      "name": "学習・適応力",
+      "shortName": "学習・適応",
+      "category": "self",
+      "adjacentSkillIds": [
+        "expertise",
+        "digital"
+      ],
+      "treePosition": {
+        "x": 50,
+        "y": 93
+      }
+    }
+  ],
+  "treeEdges": [
+    {
+      "from": "expertise",
+      "to": "problem-solving"
+    },
+    {
+      "from": "problem-solving",
+      "to": "numbers"
+    },
+    {
+      "from": "problem-solving",
+      "to": "management"
+    },
+    {
+      "from": "people",
+      "to": "management"
+    },
+    {
+      "from": "people",
+      "to": "customer"
+    },
+    {
+      "from": "customer",
+      "to": "expertise"
+    },
+    {
+      "from": "numbers",
+      "to": "data"
+    },
+    {
+      "from": "digital",
+      "to": "data"
+    },
+    {
+      "from": "data",
+      "to": "ai"
+    },
+    {
+      "from": "digital",
+      "to": "ai"
+    },
+    {
+      "from": "expertise",
+      "to": "expression"
+    },
+    {
+      "from": "expression",
+      "to": "english"
+    },
+    {
+      "from": "learning",
+      "to": "expertise"
+    },
+    {
+      "from": "learning",
+      "to": "digital"
+    },
+    {
+      "from": "learning",
+      "to": "ai"
+    }
+  ],
+  "evidenceLevels": [
+    {
+      "level": 0,
+      "label": "未申告"
+    },
+    {
+      "level": 1,
+      "label": "自己申告"
+    },
+    {
+      "level": 2,
+      "label": "成果物"
+    },
+    {
+      "level": 3,
+      "label": "第三者評価"
+    },
+    {
+      "level": 4,
+      "label": "市場結果"
+    }
+  ],
+  "rankThresholds": [
+    {
+      "rank": "S",
+      "minLevel": 80
+    },
+    {
+      "rank": "A",
+      "minLevel": 65
+    },
+    {
+      "rank": "B",
+      "minLevel": 50
+    },
+    {
+      "rank": "C",
+      "minLevel": 35
+    },
+    {
+      "rank": "D",
+      "minLevel": 0
+    }
+  ],
+  "skillDefaults": {
+    "isPlaceholder": true,
+    "sourceId": null,
+    "note": "職種テンプレートと鑑定回答からの推定（仮係数）",
+    "items": [
+      {
+        "skillId": "expertise",
+        "currentLevel": 55,
+        "evidenceStrength": 2,
+        "growthPotential": 65,
+        "growthConfidence": "low",
+        "learningCost": 55,
+        "marketTailwind": 65,
+        "preference": 60
+      },
+      {
+        "skillId": "problem-solving",
+        "currentLevel": 50,
+        "evidenceStrength": 2,
+        "growthPotential": 65,
+        "growthConfidence": "low",
+        "learningCost": 50,
+        "marketTailwind": 70,
+        "preference": 60
+      },
+      {
+        "skillId": "numbers",
+        "currentLevel": 45,
+        "evidenceStrength": 1,
+        "growthPotential": 60,
+        "growthConfidence": "low",
+        "learningCost": 50,
+        "marketTailwind": 70,
+        "preference": 55
+      },
+      {
+        "skillId": "management",
+        "currentLevel": 45,
+        "evidenceStrength": 1,
+        "growthPotential": 60,
+        "growthConfidence": "low",
+        "learningCost": 55,
+        "marketTailwind": 65,
+        "preference": 55
+      },
+      {
+        "skillId": "people",
+        "currentLevel": 55,
+        "evidenceStrength": 2,
+        "growthPotential": 60,
+        "growthConfidence": "low",
+        "learningCost": 45,
+        "marketTailwind": 60,
+        "preference": 60
+      },
+      {
+        "skillId": "customer",
+        "currentLevel": 55,
+        "evidenceStrength": 2,
+        "growthPotential": 60,
+        "growthConfidence": "low",
+        "learningCost": 45,
+        "marketTailwind": 65,
+        "preference": 60
+      },
+      {
+        "skillId": "digital",
+        "currentLevel": 45,
+        "evidenceStrength": 1,
+        "growthPotential": 70,
+        "growthConfidence": "low",
+        "learningCost": 50,
+        "marketTailwind": 75,
+        "preference": 55
+      },
+      {
+        "skillId": "data",
+        "currentLevel": 35,
+        "evidenceStrength": 1,
+        "growthPotential": 75,
+        "growthConfidence": "low",
+        "learningCost": 60,
+        "marketTailwind": 85,
+        "preference": 55
+      },
+      {
+        "skillId": "ai",
+        "currentLevel": 35,
+        "evidenceStrength": 1,
+        "growthPotential": 80,
+        "growthConfidence": "low",
+        "learningCost": 55,
+        "marketTailwind": 90,
+        "preference": 60
+      },
+      {
+        "skillId": "english",
+        "currentLevel": 40,
+        "evidenceStrength": 1,
+        "growthPotential": 60,
+        "growthConfidence": "low",
+        "learningCost": 70,
+        "marketTailwind": 70,
+        "preference": 50
+      },
+      {
+        "skillId": "expression",
+        "currentLevel": 50,
+        "evidenceStrength": 1,
+        "growthPotential": 65,
+        "growthConfidence": "low",
+        "learningCost": 50,
+        "marketTailwind": 70,
+        "preference": 55
+      },
+      {
+        "skillId": "learning",
+        "currentLevel": 55,
+        "evidenceStrength": 1,
+        "growthPotential": 70,
+        "growthConfidence": "low",
+        "learningCost": 40,
+        "marketTailwind": 75,
+        "preference": 60
+      }
+    ]
+  },
+  "occupations": [
+    {
+      "id": "consultant",
+      "label": "コンサルタント・専門職",
+      "desc": "士業・専門支援など",
+      "baseSkillLevels": {
+        "expertise": 65,
+        "problem-solving": 65,
+        "numbers": 60,
+        "management": 50,
+        "people": 55,
+        "customer": 55,
+        "digital": 50,
+        "data": 40,
+        "ai": 40,
+        "english": 40,
+        "expression": 50,
+        "learning": 60
+      }
+    },
+    {
+      "id": "corporate",
+      "label": "事業会社の企画・管理部門",
+      "desc": "経営企画・経理・人事・総務など",
+      "baseSkillLevels": {
+        "expertise": 55,
+        "problem-solving": 60,
+        "numbers": 60,
+        "management": 55,
+        "people": 55,
+        "customer": 45,
+        "digital": 45,
+        "data": 40,
+        "ai": 35,
+        "english": 40,
+        "expression": 45,
+        "learning": 55
+      }
+    },
+    {
+      "id": "sales",
+      "label": "営業・顧客対応・事業推進",
+      "desc": "人と交渉し、案件を動かす仕事",
+      "baseSkillLevels": {
+        "expertise": 50,
+        "problem-solving": 50,
+        "numbers": 45,
+        "management": 45,
+        "people": 70,
+        "customer": 75,
+        "digital": 40,
+        "data": 35,
+        "ai": 35,
+        "english": 45,
+        "expression": 60,
+        "learning": 55
+      }
+    },
+    {
+      "id": "engineer",
+      "label": "エンジニア・IT職",
+      "desc": "開発・データ・インフラなど",
+      "baseSkillLevels": {
+        "expertise": 65,
+        "problem-solving": 60,
+        "numbers": 55,
+        "management": 40,
+        "people": 40,
+        "customer": 40,
+        "digital": 80,
+        "data": 65,
+        "ai": 65,
+        "english": 50,
+        "expression": 40,
+        "learning": 65
+      }
+    },
+    {
+      "id": "creative",
+      "label": "クリエイティブ・制作",
+      "desc": "デザイン・編集・コンテンツなど",
+      "baseSkillLevels": {
+        "expertise": 65,
+        "problem-solving": 55,
+        "numbers": 35,
+        "management": 40,
+        "people": 50,
+        "customer": 55,
+        "digital": 60,
+        "data": 35,
+        "ai": 50,
+        "english": 40,
+        "expression": 75,
+        "learning": 60
+      }
+    },
+    {
+      "id": "medical",
+      "label": "医療・福祉・ケア",
+      "desc": "人を支える専門職",
+      "baseSkillLevels": {
+        "expertise": 70,
+        "problem-solving": 50,
+        "numbers": 40,
+        "management": 45,
+        "people": 70,
+        "customer": 65,
+        "digital": 35,
+        "data": 30,
+        "ai": 25,
+        "english": 30,
+        "expression": 45,
+        "learning": 55
+      }
+    },
+    {
+      "id": "education",
+      "label": "教育・研究",
+      "desc": "教える・調べる仕事",
+      "baseSkillLevels": {
+        "expertise": 70,
+        "problem-solving": 55,
+        "numbers": 45,
+        "management": 50,
+        "people": 65,
+        "customer": 60,
+        "digital": 40,
+        "data": 35,
+        "ai": 35,
+        "english": 45,
+        "expression": 70,
+        "learning": 65
+      }
+    },
+    {
+      "id": "public",
+      "label": "公務・公共・非営利",
+      "desc": "制度と社会を支える仕事",
+      "baseSkillLevels": {
+        "expertise": 60,
+        "problem-solving": 55,
+        "numbers": 50,
+        "management": 50,
+        "people": 55,
+        "customer": 50,
+        "digital": 40,
+        "data": 35,
+        "ai": 30,
+        "english": 35,
+        "expression": 50,
+        "learning": 55
+      }
+    },
+    {
+      "id": "operations",
+      "label": "製造・現場・技術職",
+      "desc": "ものづくり・設備・現場技術",
+      "baseSkillLevels": {
+        "expertise": 70,
+        "problem-solving": 55,
+        "numbers": 50,
+        "management": 50,
+        "people": 50,
+        "customer": 45,
+        "digital": 45,
+        "data": 40,
+        "ai": 35,
+        "english": 30,
+        "expression": 35,
+        "learning": 55
+      }
+    },
+    {
+      "id": "service",
+      "label": "サービス・接客・運輸",
+      "desc": "現場で価値を届ける仕事",
+      "baseSkillLevels": {
+        "expertise": 55,
+        "problem-solving": 45,
+        "numbers": 35,
+        "management": 45,
+        "people": 75,
+        "customer": 80,
+        "digital": 35,
+        "data": 30,
+        "ai": 30,
+        "english": 40,
+        "expression": 55,
+        "learning": 55
+      }
+    },
+    {
+      "id": "manager",
+      "label": "経営者・フリーランス",
+      "desc": "自分で事業を担う",
+      "baseSkillLevels": {
+        "expertise": 60,
+        "problem-solving": 70,
+        "numbers": 60,
+        "management": 70,
+        "people": 65,
+        "customer": 65,
+        "digital": 50,
+        "data": 45,
+        "ai": 45,
+        "english": 45,
+        "expression": 60,
+        "learning": 65
+      }
+    },
+    {
+      "id": "other",
+      "label": "その他・転機の途中",
+      "desc": "当てはまらない／これから決める",
+      "baseSkillLevels": {
+        "expertise": 45,
+        "problem-solving": 45,
+        "numbers": 40,
+        "management": 40,
+        "people": 50,
+        "customer": 50,
+        "digital": 40,
+        "data": 35,
+        "ai": 35,
+        "english": 40,
+        "expression": 45,
+        "learning": 55
+      }
+    }
+  ],
+  "occupationsNote": "baseSkillLevels は汎用12スキルへの初期値（仮置き）。鑑定の経験年数・強み・英語・テクノロジーで補正される。",
+  "formulas": {
+    "adjacency": "隣接スキル（adjacentSkillIds）の現在値の平均。隣接がない場合は0。",
+    "investmentPriority": "min(100, round( (marketTailwind/100) × (adjacency/100) × (preference/100) × ((100-currentLevel)/100) ÷ max(learningCost/100, 0.1) × 100 ))",
+    "growthPotential": "鑑定回答からの推定時: clamp(38 + adjacency×0.42 + studyBonus×0.8 − currentLevel×0.12, 15, 95)。clampは四捨五入して範囲内に収める。"
+  }
+}

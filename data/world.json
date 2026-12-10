@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4"
+  },
+  "items": [
+    {
+      "id": "w-2026-12-10-wef",
+      "date": "2026-12-10",
+      "title": "AIとビッグデータが最も速く重要性を増すスキルという分析（WEF Future of Jobs 2025）",
+      "summary": "WEFのFuture of Jobs 2025を解説した記事によれば、AIとビッグデータが最も速く重要性を増すスキルで、分析的思考も引き続き最重要クラスとされています。どの職種でも「専門性×AI・データ」の掛け算が効くという示唆になります。",
+      "sourceUrl": "https://www.jetlearn.com/blog/wef-future-of-jobs-2025-what-the-report-actually-says-about-your-childs-career",
+      "affectedSkillIds": [
+        "ai",
+        "data",
+        "numbers"
+      ],
+      "impact": "positive",
+      "note": "二次解説記事のため、原典確認後に数値へ反映する想定です。"
+    },
+    {
+      "id": "w-2026-12-10-1",
+      "date": "2026-12-10",
+      "title": "専門職の仕事の中心が、定型作業から保証・データ・実行支援へ移るという分析（サステナビリティ領域の事例）",
+      "summary": "サステナビリティ・コンサル市場では、初回報告の作成から、保証対応、サプライヤーデータ、脱炭素実行支援へ需要が移りつつあるという調査会社の分析。専門職一般でも「定型作業は自動化され、判断・信頼・実行支援の価値が上がる」構図の参考になります。",
+      "sourceUrl": "https://www.credenceresearch.com/report/sustainability-consulting-and-esg-advisory-services-market",
+      "affectedSkillIds": [
+        "expertise",
+        "data",
+        "ai"
+      ],
+      "impact": "positive",
+      "note": "特定領域の事例です。自分の職種への当てはまりは出典と日付を確認して判断してください。"
+    },
+    {
+      "id": "w-2026-12-10-esco",
+      "date": "2026-12-10",
+      "title": "スキル分類の土台としてESCO等の公開分類が利用できる",
+      "summary": "ESCOは約3,000職種・13,500以上のスキルを持つ公開分類とされます。本プロトタイプの汎用12スキルは、将来ESCO等と対応付けて職種ごとの詳細スキルへ展開する方針です。",
+      "sourceUrl": "https://github.com/ArjunFrancis/openhr-founder-ai/blob/HEAD/docs/research/skill-taxonomy.md",
+      "affectedSkillIds": [
+        "learning",
+        "expertise"
+      ],
+      "impact": "neutral",
+      "note": "分類体系の参考情報。需要予測そのものではありません。"
+    }
+  ],
+  "impactLabels": {
+    "positive": "追い風バフの可能性",
+    "neutral": "中立・参考"
+  },
+  "relevance": {
+    "topSkillWeight": 2,
+    "routeSkillWeight": 3,
+    "labels": [
+      {
+        "min": 5,
+        "label": "深い"
+      },
+      {
+        "min": 1,
+        "label": "ある"
+      },
+      {
+        "min": 0,
+        "label": "薄い"
+      }
+    ],
+    "filters": [
+      {
+        "key": "relevant",
+        "label": "自分の道に関係する順",
+        "rule": "スコア1以上のみ"
+      },
+      {
+        "key": "all",
+        "label": "すべて",
+        "rule": "全件"
+      },
+      {
+        "key": "buff",
+        "label": "追い風のみ",
+        "rule": "impact=positive のみ"
+      }
+    ],
+    "rule": "関係スコア = 投資優先度上位3スキルとの一致数×2 + 選択中ルートの必要スキルとの一致数×3",
+    "sortRule": "関係スコア降順、同点は日付降順",
+    "labelRule": "スコア5以上=深い、1以上=ある、0=薄い"
+  },
+  "notes": [
+    "一般ニュースではなく、目指すルートと鍛えるスキルへの関係度順に提示し、関係の理由を明示する。",
+    "出典URLと日付を併記する。二次解説の場合は原典確認後に数値へ反映する想定である旨を note に記す。"
+  ]
+}

@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4"
+  },
+  "categories": [
+    {
+      "id": "learn",
+      "label": "学ぶ",
+      "blurb": "書籍・講座・記事で知識を入れる。読むだけで終わらせず、要点と実務への使い方を残す。"
+    },
+    {
+      "id": "credential",
+      "label": "資格・証明",
+      "blurb": "資格や検定で第三者に示せる証明を作る。仕事に直接関係するものだけが市場で評価されやすい。"
+    },
+    {
+      "id": "practice",
+      "label": "実践・成果物",
+      "blurb": "少し背伸びした仕事や試作で、実際にできることを増やす。先人の成長の多くは挑戦的な仕事から生まれた。"
+    },
+    {
+      "id": "publish",
+      "label": "発信・可視化",
+      "blurb": "成果や学びを外から見える形にする。見えない実績は、機会につながりにくい。"
+    },
+    {
+      "id": "internal",
+      "label": "社内での推進",
+      "blurb": "昇進・役割拡大の準備。成果の言語化と、自分がいない場で名前を挙げてくれる人の存在が効く。"
+    },
+    {
+      "id": "network",
+      "label": "社外ネットワーク",
+      "blurb": "普段会わない人との弱いつながりが、新しい情報と機会を運んでくる。"
+    },
+    {
+      "id": "market",
+      "label": "市場テスト",
+      "blurb": "提案・応募・副業など、市場に小さく出して反応を見る。偶然の機会は行動の量から生まれる。"
+    },
+    {
+      "id": "rest",
+      "label": "回復・整える",
+      "blurb": "仕事から心理的に離れる時間は回復を支える。休むことも計画の一部。"
+    }
+  ],
+  "horizons": [
+    {
+      "id": "daily",
+      "label": "デイリー",
+      "exp": 10,
+      "difficultyStars": 1
+    },
+    {
+      "id": "weekly",
+      "label": "ウィークリー",
+      "exp": 30,
+      "difficultyStars": 2
+    },
+    {
+      "id": "monthly",
+      "label": "30日クエスト",
+      "exp": 50,
+      "difficultyStars": 3
+    },
+    {
+      "id": "quarterly90",
+      "label": "90日クエスト",
+      "exp": 100,
+      "difficultyStars": 3
+    },
+    {
+      "id": "boss",
+      "label": "ボス戦",
+      "exp": 150,
+      "difficultyStars": 5
+    },
+    {
+      "id": "rest",
+      "label": "休養クエスト",
+      "exp": 20,
+      "difficultyStars": 1
+    }
+  ],
+  "phases": [
+    {
+      "key": "week",
+      "label": "今週（〜7日）",
+      "maxDays": 7,
+      "maxDaysNote": null
+    },
+    {
+      "key": "month",
+      "label": "30日まで",
+      "maxDays": 30,
+      "maxDaysNote": null
+    },
+    {
+      "key": "quarter",
+      "label": "90日まで",
+      "maxDays": 90,
+      "maxDaysNote": null
+    },
+    {
+      "key": "half",
+      "label": "180日まで",
+      "maxDays": 180,
+      "maxDaysNote": null
+    },
+    {
+      "key": "year",
+      "label": "1年まで（ボス戦）",
+      "maxDays": 365,
+      "maxDaysNote": null
+    },
+    {
+      "key": "later",
+      "label": "それ以降・自作",
+      "maxDays": null,
+      "maxDaysNote": "上限なし（それ以降・自作）"
+    }
+  ],
+  "sources": [
+    {
+      "id": "weakTies",
+      "label": "弱いつながりの因果検証（Science 2022、LinkedIn約2,000万人）",
+      "url": "https://ide.mit.edu/insights/new-study-proves-that-weak-ties-have-strong-employment-value/",
+      "note": "普段あまり接点のない知人とのつながりが、転職・機会の獲得を実際に増やすことが大規模実験で示された。",
+      "strength": "強い（大規模実験）"
+    },
+    {
+      "id": "ifThen",
+      "label": "実行意図のメタ分析（Gollwitzer & Sheeran 2006、94件）",
+      "url": "https://kops.uni-konstanz.de/entities/publication/2e749bfb-8533-437c-8203-7e788c910c5f/full",
+      "note": "「いつ・どこで・何をするか」を事前に決める if-then 計画は、目標達成を中〜大程度押し上げる。",
+      "strength": "強い（メタ分析）"
+    },
+    {
+      "id": "practice",
+      "label": "意図的練習の再検証（Royal Society Open Science 2019）",
+      "url": "https://royalsocietypublishing.org/rsos/article/6/8/190327/68523/The-role-of-deliberate-practice-in-expert",
+      "note": "上達には目的を持った練習が効くが、量だけで決まるわけではない。フィードバックと課題設計が重要。",
+      "strength": "中程度（再現研究あり）"
+    },
+    {
+      "id": "happenstance",
+      "label": "計画的偶発性理論（Mitchell, Levin & Krumboltz 1999）",
+      "url": "https://tahatu.govt.nz/career-practice-hub/best-practice/career-theories-and-models/krumboltzs-theory-of-planned-happenstance",
+      "note": "キャリアの転機は偶然が多い。好奇心・粘り強さ・柔軟さで偶然を機会に変える行動が有効とされる。",
+      "strength": "理論・実務知"
+    },
+    {
+      "id": "ratio",
+      "label": "70:20:10モデルの批判的検討（Clardy 2018）",
+      "url": "https://journals.sagepub.com/doi/abs/10.1177/1534484318759399",
+      "note": "「仕事70・関係20・研修10」は成功した経営層の自己申告由来の目安で、科学的法則ではない。配分の参考としてのみ使う。",
+      "strength": "弱い（目安として使用）"
+    },
+    {
+      "id": "credential",
+      "label": "資格・修了証の市場価値（Brookings 2025、履歴書データ分析）",
+      "url": "https://www.brookings.edu/articles/the-market-value-of-non-degree-credentials/",
+      "note": "賃金への効果は、職務に直接関係する資格で大きく、無関係な資格の積み上げではほぼ得られない。",
+      "strength": "中〜強い（大規模観察）"
+    },
+    {
+      "id": "sponsor",
+      "label": "メンターとスポンサーの違い（組織研究レビュー）",
+      "url": "https://link.springer.com/article/10.1007/s10459-025-10459-y",
+      "note": "助言くれるメンターと、本人がいない場で推薦・擁護するスポンサーは役割が異なり、後者が昇進機会に直結しやすい。",
+      "strength": "中程度（レビュー）"
+    },
+    {
+      "id": "crafting",
+      "label": "ジョブ・クラフティングのメタ分析（Frontiers in Psychology）",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1856109/pdf",
+      "note": "仕事の資源や挑戦を自分で増やす行動は、仕事への没頭感と正の関連が繰り返し示されている。",
+      "strength": "中程度（メタ分析）"
+    },
+    {
+      "id": "recovery",
+      "label": "仕事からの心理的離脱のメタ分析（91標本・約3.8万人）",
+      "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2016.02072/full",
+      "note": "仕事から頭を離す時間は、疲労の低さや睡眠の良さと関連する。回復は計画に組み込む価値がある。",
+      "strength": "中〜強い（メタ分析）"
+    },
+    {
+      "id": "adaptability",
+      "label": "キャリア適応力の4要素（Savickas & Porfeli 2012、13か国）",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0001879114001456",
+      "note": "関心（先を見る）・統制（自分で決める）・好奇心（探る）・自信（試す）が、転機への適応を支える資源とされる。",
+      "strength": "中程度（尺度研究）"
+    },
+    {
+      "id": "recurrent",
+      "label": "社会人の学び直しの実態（文部科学省資料、厚労省調査引用）",
+      "url": "https://www.mext.go.jp/b_menu/shingi/chousa/koutou/089/gijiroku/__icsFiles/afieldfile/2018/04/24/1403765_8.pdf",
+      "note": "学び直しの最大の壁は時間のなさ。だからクエストは週の時間予算に収まる大きさに刻む。",
+      "strength": "公的調査"
+    }
+  ],
+  "chains": {
+    "deepen": [
+      {
+        "id": "deepen-7",
+        "routeId": "deepen",
+        "category": "learn",
+        "horizon": "weekly",
+        "dueInDays": 7,
+        "title": "専門領域の定番書を1冊選び、目次と第1章を読んで「今の仕事に使う3点」を書く",
+        "skillIds": [
+          "expertise",
+          "learning"
+        ],
+        "effort": "合計2〜3時間",
+        "doneWhen": "本を選び終え、使う3点のメモが残っている",
+        "steps": [
+          "先輩・専門家が勧める定番書を3冊候補に挙げる",
+          "1冊に決めて入手する",
+          "目次と第1章を読む",
+          "仕事に使う3点をメモする"
+        ],
+        "why": "専門深化の土台は体系的な知識。ただし読むだけでは定着しないため、使う場面とセットにする。",
+        "sourceId": "practice",
+        "evidenceRequired": "本のタイトルと「使う3点」メモ"
+      },
+      {
+        "id": "deepen-30a",
+        "routeId": "deepen",
+        "category": "learn",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "選んだ定番書を読了し、要点を1枚にまとめて同僚1人に説明する",
+        "skillIds": [
+          "expertise",
+          "expression"
+        ],
+        "effort": "週2時間 × 4週",
+        "doneWhen": "読了し、1枚まとめを誰かに説明した記録がある",
+        "steps": [
+          "週の読書時間をカレンダーに固定する（if-then計画）",
+          "読了する",
+          "要点を1枚にまとめる",
+          "同僚1人に10分で説明し、質問を記録する"
+        ],
+        "why": "人に説明する行為が理解の穴をあぶり出す。いつ読むかを先に決める実行意図が継続率を上げる。",
+        "sourceId": "ifThen",
+        "evidenceRequired": "1枚まとめと説明した相手・日付"
+      },
+      {
+        "id": "deepen-30b",
+        "routeId": "deepen",
+        "category": "credential",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "専門領域で評価される資格・検定を調べ、「取る／取らない」を根拠つきで決める",
+        "skillIds": [
+          "expertise"
+        ],
+        "effort": "合計3時間",
+        "doneWhen": "候補資格の比較表があり、受験するか決まっている",
+        "steps": [
+          "求人・社内基準で求められる資格を3つ調べる",
+          "費用・勉強時間・更新要件を比較する",
+          "職務との関連度で絞る",
+          "受験日または見送り理由を決める"
+        ],
+        "why": "資格は職務に直接関係するときだけ市場価値を持つ。無関係な資格の積み上げは時間の浪費になりやすい。",
+        "sourceId": "credential",
+        "evidenceRequired": "比較メモと決定内容"
+      },
+      {
+        "id": "deepen-90a",
+        "routeId": "deepen",
+        "category": "practice",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "少し背伸びした専門案件・役割を1つ引き受け、成果と学びを記録する",
+        "skillIds": [
+          "expertise",
+          "problem-solving"
+        ],
+        "effort": "通常業務の中で",
+        "doneWhen": "背伸び案件を完了し、成果・反省の記録がある",
+        "steps": [
+          "上司に「次は少し難しい案件を」と希望を伝える",
+          "案件を引き受け、進め方を相談する",
+          "途中でフィードバックをもらう",
+          "成果と学びを1枚に記録する"
+        ],
+        "why": "先人の成長の多くは挑戦的な仕事経験から生まれたとされる（70:20:10の目安）。背伸び＋振り返りが効く。",
+        "sourceId": "ratio",
+        "evidenceRequired": "案件の成果と学びの記録"
+      },
+      {
+        "id": "deepen-90b",
+        "routeId": "deepen",
+        "category": "network",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "社外の専門コミュニティ・勉強会に2回参加し、1人と継続的な接点を作る",
+        "skillIds": [
+          "people",
+          "expertise"
+        ],
+        "effort": "月1回・各2時間",
+        "doneWhen": "2回参加し、連絡を取り合える相手が1人いる",
+        "steps": [
+          "専門領域の勉強会・学会・コミュニティを探す",
+          "1回目に参加し、質問を1つする",
+          "気になった人に感想を送る",
+          "2回目に参加し、自分の事例を少し話す"
+        ],
+        "why": "普段会わない人との弱いつながりが、新しい情報と機会を運ぶことが大規模実験で示されている。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "参加記録と接点を持った相手"
+      },
+      {
+        "id": "deepen-180a",
+        "routeId": "deepen",
+        "category": "publish",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "専門テーマの解説記事・資料を公開し、反応を記録する",
+        "skillIds": [
+          "expression",
+          "expertise"
+        ],
+        "effort": "合計8〜12時間",
+        "doneWhen": "記事・資料が公開され、反応の記録がある",
+        "steps": [
+          "読者の困りごとを1つ選ぶ",
+          "構成を書き、事例を入れる",
+          "公開する",
+          "反応・質問を記録し、次回テーマを決める"
+        ],
+        "why": "発信は「この分野ならこの人」という認知を作る。見えない専門性は機会につながりにくい。",
+        "sourceId": "happenstance",
+        "evidenceRequired": "公開URLと反応の記録"
+      },
+      {
+        "id": "deepen-180b",
+        "routeId": "deepen",
+        "category": "internal",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "昇進・役割拡大の基準を確認し、自分の実績を基準に沿って1枚に整理して上司と話す",
+        "skillIds": [
+          "management",
+          "expression"
+        ],
+        "effort": "合計4時間",
+        "doneWhen": "実績シートを作り、上司と次の役割について話した記録がある",
+        "steps": [
+          "昇進・評価の基準を確認する",
+          "実績を数字と一緒に1枚に整理する",
+          "上司に次の役割への希望を伝える",
+          "不足している経験を聞き、次の一手を決める"
+        ],
+        "why": "昇進は成果だけでなく、本人がいない場で推薦する人の存在に左右される。まず基準と実績の言語化から。",
+        "sourceId": "sponsor",
+        "evidenceRequired": "実績シートと面談メモ"
+      },
+      {
+        "id": "deepen-365",
+        "routeId": "deepen",
+        "category": "credential",
+        "horizon": "boss",
+        "dueInDays": 365,
+        "title": "ボス戦：難易度の高い専門案件のリード、または決めた資格の取得を果たす",
+        "skillIds": [
+          "expertise",
+          "management"
+        ],
+        "effort": "半年〜1年の積み上げ",
+        "doneWhen": "リード案件の完了、または資格取得の証明がある",
+        "steps": [
+          "目標（案件リード／資格合格）を宣言する",
+          "月ごとの中間目標を置く",
+          "四半期ごとに進捗を振り返る",
+          "完了し、結果を記録・共有する"
+        ],
+        "why": "専門深化の到達点は、第三者が認める形（役割・資格）で示せて初めて次の選択肢を開く。",
+        "sourceId": "credential",
+        "evidenceRequired": "案件完了の記録または資格の証明"
+      }
+    ],
+    "multiply": [
+      {
+        "id": "multiply-7",
+        "routeId": "multiply",
+        "category": "practice",
+        "horizon": "weekly",
+        "dueInDays": 7,
+        "title": "毎週の定型作業を1つAI・デジタルで試し、かかった時間と結果を記録する",
+        "skillIds": [
+          "ai",
+          "digital"
+        ],
+        "effort": "合計2時間",
+        "doneWhen": "1つの作業をAIで試し、時間と結果の記録がある",
+        "steps": [
+          "繰り返し作業を3つ書き出す",
+          "1つ選んでAIツールで試す",
+          "手作業との時間差を測る",
+          "うまくいった指示文を保存する"
+        ],
+        "why": "掛け算は小さな実践から。まず自分の業務で効くかどうかを実測する。",
+        "sourceId": "crafting",
+        "evidenceRequired": "試した作業と削減時間の記録"
+      },
+      {
+        "id": "multiply-30a",
+        "routeId": "multiply",
+        "category": "learn",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "データ・AIの入門書または講座を1つ修了し、自分の業務への応用案を3つ書く",
+        "skillIds": [
+          "data",
+          "ai"
+        ],
+        "effort": "週2〜3時間 × 4週",
+        "doneWhen": "修了し、応用案3つのメモがある",
+        "steps": [
+          "入門書・講座を1つ選ぶ",
+          "学習時間をカレンダーに固定する",
+          "修了する",
+          "応用案を3つ書く"
+        ],
+        "why": "体系学習は実践の質を上げる。学び直しの最大の壁は時間なので、先に枠を確保する。",
+        "sourceId": "recurrent",
+        "evidenceRequired": "修了記録と応用案メモ"
+      },
+      {
+        "id": "multiply-30b",
+        "routeId": "multiply",
+        "category": "practice",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "定型作業1つを自動化・効率化して定常運用にし、月あたり削減時間を出す",
+        "skillIds": [
+          "ai",
+          "digital"
+        ],
+        "effort": "合計6〜8時間",
+        "doneWhen": "自動化が定常運用され、削減時間が数字で示せる",
+        "steps": [
+          "対象作業の手順を書き出す",
+          "自動化の仕組みを作る",
+          "1週間運用して不具合を直す",
+          "削減時間を月換算で記録する"
+        ],
+        "why": "成果物と数字があると、専門×技術の掛け算が「できること」として証明される。",
+        "sourceId": "practice",
+        "evidenceRequired": "仕組みの説明と削減時間"
+      },
+      {
+        "id": "multiply-90a",
+        "routeId": "multiply",
+        "category": "internal",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "自動化・改善の成果をチームに共有し、他者の業務にも1件展開する",
+        "skillIds": [
+          "management",
+          "people"
+        ],
+        "effort": "合計4時間",
+        "doneWhen": "共有の場を持ち、他者への展開が1件ある",
+        "steps": [
+          "成果を1枚にまとめる",
+          "チーム共有の場で発表する",
+          "使いたい人を1人見つける",
+          "その人の業務に合わせて展開する"
+        ],
+        "why": "社内での可視化は役割拡大の入口。自分がいない場で名前が挙がる材料になる。",
+        "sourceId": "sponsor",
+        "evidenceRequired": "発表資料と展開先の記録"
+      },
+      {
+        "id": "multiply-90b",
+        "routeId": "multiply",
+        "category": "credential",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "データ・AI系資格の要否を調べ、職務に関連するものだけ受験計画を立てる",
+        "skillIds": [
+          "data",
+          "ai"
+        ],
+        "effort": "合計3時間",
+        "doneWhen": "要否の判断と、取る場合の受験計画がある",
+        "steps": [
+          "求人・社内基準で求められる資格を調べる",
+          "実務経験で代替できるか検討する",
+          "取る資格を1つに絞るか見送る",
+          "受験日と勉強計画を決める"
+        ],
+        "why": "技術系資格も職務関連性が価値を決める。実績で示せるなら資格は後回しでよい。",
+        "sourceId": "credential",
+        "evidenceRequired": "判断メモと受験計画"
+      },
+      {
+        "id": "multiply-180a",
+        "routeId": "multiply",
+        "category": "publish",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "専門×技術の事例を記事・登壇・資料で公開し、社外の反応を得る",
+        "skillIds": [
+          "expression",
+          "ai"
+        ],
+        "effort": "合計8〜12時間",
+        "doneWhen": "事例が公開され、社外からの反応が1件以上ある",
+        "steps": [
+          "事例のBefore/Afterを数字で整理する",
+          "記事または登壇資料を作る",
+          "公開・発表する",
+          "反応を記録し、次に試すことを決める"
+        ],
+        "why": "複合職の希少性は、公開された事例で初めて市場に伝わる。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "公開URLと反応の記録"
+      },
+      {
+        "id": "multiply-180b",
+        "routeId": "multiply",
+        "category": "network",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "技術コミュニティや他職種の勉強会に3回参加し、相談できる相手を作る",
+        "skillIds": [
+          "people",
+          "digital"
+        ],
+        "effort": "月1回・各2時間",
+        "doneWhen": "3回参加し、技術の相談ができる相手がいる",
+        "steps": [
+          "参加する場を1つ決める",
+          "質問や小さな発表をする",
+          "気になった人と連絡先を交換する",
+          "自分の事例を持ち寄って相談する"
+        ],
+        "why": "異分野の弱いつながりは、掛け算のアイデアと機会の源泉になる。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "参加記録と接点の記録"
+      },
+      {
+        "id": "multiply-365",
+        "routeId": "multiply",
+        "category": "practice",
+        "horizon": "boss",
+        "dueInDays": 365,
+        "title": "ボス戦：専門×技術の仕組みを部門・顧客向けに本格導入し、成果を数字で示す",
+        "skillIds": [
+          "ai",
+          "data",
+          "expertise"
+        ],
+        "effort": "半年〜1年の積み上げ",
+        "doneWhen": "本格導入が完了し、成果が数字で記録されている",
+        "steps": [
+          "導入先と成功指標を決める",
+          "小さく試して効果を測る",
+          "関係者と合意して本格導入する",
+          "成果を数字でまとめ、共有する"
+        ],
+        "why": "複合職としての到達点は、組織の成果に結びついた導入実績で証明される。",
+        "sourceId": "crafting",
+        "evidenceRequired": "導入実績と成果の数字"
+      }
+    ],
+    "expand": [
+      {
+        "id": "expand-7",
+        "routeId": "expand",
+        "category": "learn",
+        "horizon": "weekly",
+        "dueInDays": 7,
+        "title": "マネジメント・推進の定番書を1冊選び、明日から試す行動を1つ決める",
+        "skillIds": [
+          "management",
+          "learning"
+        ],
+        "effort": "合計2時間",
+        "doneWhen": "本を選び、試す行動1つが決まっている",
+        "steps": [
+          "定番書を3冊候補に挙げる",
+          "1冊に決めて目次を読む",
+          "明日から試す行動を1つ書く",
+          "いつ試すか決める（if-then計画）"
+        ],
+        "why": "推進力は知識より行動の型。読む前に試す行動を決めると実践につながる。",
+        "sourceId": "ifThen",
+        "evidenceRequired": "本のタイトルと試す行動"
+      },
+      {
+        "id": "expand-30a",
+        "routeId": "expand",
+        "category": "practice",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "小さなプロジェクト・会議体の進行役を1つ引き受け、議事と決定を記録する",
+        "skillIds": [
+          "management",
+          "people"
+        ],
+        "effort": "通常業務の中で",
+        "doneWhen": "進行役を務め、決定事項の記録が残っている",
+        "steps": [
+          "進行役を任せてもらえる場を探す",
+          "目的とアジェンダを事前に共有する",
+          "進行し、決定と担当を記録する",
+          "参加者から感想を聞く"
+        ],
+        "why": "推進経験は場数で育つ。小さな場の進行が、大きな役割への階段になる。",
+        "sourceId": "ratio",
+        "evidenceRequired": "議事・決定の記録"
+      },
+      {
+        "id": "expand-30b",
+        "routeId": "expand",
+        "category": "learn",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "選んだ定番書を読了し、自分のチーム運営に使う3点をまとめる",
+        "skillIds": [
+          "management",
+          "expression"
+        ],
+        "effort": "週2時間 × 4週",
+        "doneWhen": "読了し、使う3点のメモがある",
+        "steps": [
+          "読書時間を固定する",
+          "読了する",
+          "使う3点をまとめる",
+          "1つを実際に試して結果を記録する"
+        ],
+        "why": "学びは試して初めて身につく。試行と記録のセットが意図的練習になる。",
+        "sourceId": "practice",
+        "evidenceRequired": "読了記録と使う3点"
+      },
+      {
+        "id": "expand-90a",
+        "routeId": "expand",
+        "category": "practice",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "チーム・部門の数字（売上・工数・品質など）を1つ選び、改善の打ち手を提案・実行する",
+        "skillIds": [
+          "numbers",
+          "problem-solving"
+        ],
+        "effort": "合計10時間",
+        "doneWhen": "打ち手を実行し、数字の変化を記録している",
+        "steps": [
+          "追う数字を1つ決める",
+          "現状を分解して仮説を立てる",
+          "関係者に提案して合意を得る",
+          "実行し、数字の変化を記録する"
+        ],
+        "why": "マネジメントへの信頼は、数字で成果を説明できることから生まれる。",
+        "sourceId": "crafting",
+        "evidenceRequired": "提案資料と数字の変化"
+      },
+      {
+        "id": "expand-90b",
+        "routeId": "expand",
+        "category": "internal",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "上司と「次の役割」について話し、不足している経験と機会の希望を伝える",
+        "skillIds": [
+          "people",
+          "management"
+        ],
+        "effort": "合計2時間",
+        "doneWhen": "面談を行い、次に得たい経験が共有されている",
+        "steps": [
+          "自分の実績を1枚に整理する",
+          "希望する役割と理由を言語化する",
+          "上司と面談する",
+          "合意した次の一手を記録する"
+        ],
+        "why": "機会は待つより希望を伝えた人に回りやすい。推薦する側も材料が必要。",
+        "sourceId": "sponsor",
+        "evidenceRequired": "面談メモと合意内容"
+      },
+      {
+        "id": "expand-180a",
+        "routeId": "expand",
+        "category": "practice",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "部門をまたぐ取り組みを1つリードし、関係者との合意形成を記録する",
+        "skillIds": [
+          "management",
+          "people",
+          "problem-solving"
+        ],
+        "effort": "数か月の推進",
+        "doneWhen": "越境案件をリードし、成果と合意形成の記録がある",
+        "steps": [
+          "部門をまたぐ課題を1つ選ぶ",
+          "関係者の利害を聞き取る",
+          "進め方を合意して推進する",
+          "成果と学びを記録する"
+        ],
+        "why": "影響範囲の拡大は、部門を越えた調整経験で証明される。",
+        "sourceId": "adaptability",
+        "evidenceRequired": "取り組みの記録と成果"
+      },
+      {
+        "id": "expand-180b",
+        "routeId": "expand",
+        "category": "network",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "社外のマネジャー・事業推進者と3人話し、運営の工夫を学ぶ",
+        "skillIds": [
+          "people",
+          "management"
+        ],
+        "effort": "月1回・各1時間",
+        "doneWhen": "3人と話し、学んだ工夫のメモがある",
+        "steps": [
+          "話を聞きたい相手を3人挙げる",
+          "紹介や勉強会経由で接点を作る",
+          "運営の工夫を聞き、メモする",
+          "1つを自分の場で試す"
+        ],
+        "why": "他社の型を知る弱いつながりが、自分の推進の幅を広げる。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "面談メモ3件"
+      },
+      {
+        "id": "expand-365",
+        "routeId": "expand",
+        "category": "internal",
+        "horizon": "boss",
+        "dueInDays": 365,
+        "title": "ボス戦：チーム・事業の責任ある役割（リーダー・マネジャー等）を担い、成果を出す",
+        "skillIds": [
+          "management",
+          "numbers",
+          "people"
+        ],
+        "effort": "1年の積み上げ",
+        "doneWhen": "役割を担い、チームの成果が数字・評価で示せる",
+        "steps": [
+          "役割の基準と自分の実績を照合する",
+          "推薦してくれる人と実績を共有する",
+          "役割を引き受け、目標を合意する",
+          "成果を振り返り、次期計画を作る"
+        ],
+        "why": "昇進は実績の言語化と推薦者の存在の両輪。1年かけて両方を揃える。",
+        "sourceId": "sponsor",
+        "evidenceRequired": "役割の記録と成果"
+      }
+    ],
+    "cross": [
+      {
+        "id": "cross-7",
+        "routeId": "cross",
+        "category": "publish",
+        "horizon": "weekly",
+        "dueInDays": 7,
+        "title": "自分の専門と実績を300字で紹介するプロフィール文を書き、公開できる形にする",
+        "skillIds": [
+          "expression",
+          "expertise"
+        ],
+        "effort": "合計2時間",
+        "doneWhen": "プロフィール文が完成し、公開先が決まっている",
+        "steps": [
+          "実績を数字と一緒に3つ書き出す",
+          "誰の何を助けるかを1文にする",
+          "300字にまとめる",
+          "公開先（SNS・ポートフォリオ等）を決める"
+        ],
+        "why": "組織の外では、肩書きではなく言語化された実績が信用になる。",
+        "sourceId": "happenstance",
+        "evidenceRequired": "プロフィール文"
+      },
+      {
+        "id": "cross-30a",
+        "routeId": "cross",
+        "category": "learn",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "英語（または発信）の学習を週3回・各30分、4週間続ける",
+        "skillIds": [
+          "english",
+          "learning"
+        ],
+        "effort": "週1.5時間 × 4週",
+        "doneWhen": "12回分の学習記録がある",
+        "steps": [
+          "教材・アプリを1つ決める",
+          "曜日と時間を固定する（if-then計画）",
+          "毎回記録をつける",
+          "4週目に到達度を振り返る"
+        ],
+        "why": "言語は量の積み上げが効く。いつやるかを先に決める実行意図が継続を支える。",
+        "sourceId": "ifThen",
+        "evidenceRequired": "学習記録12回分"
+      },
+      {
+        "id": "cross-30b",
+        "routeId": "cross",
+        "category": "network",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "社外の人3人に近況と関心を伝え、1回はオンラインで話す",
+        "skillIds": [
+          "people",
+          "expression"
+        ],
+        "effort": "合計3時間",
+        "doneWhen": "3人に連絡し、1回話した記録がある",
+        "steps": [
+          "昔の同僚・勉強会の知人を3人挙げる",
+          "近況と関心を短く送る",
+          "1人とオンラインで話す",
+          "相手の困りごとをメモする"
+        ],
+        "why": "弱いつながりは機会の入口。連絡の量が偶然の機会を増やす。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "連絡と面談の記録"
+      },
+      {
+        "id": "cross-90a",
+        "routeId": "cross",
+        "category": "publish",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "専門テーマの記事を3本公開し、反応のあったテーマを特定する",
+        "skillIds": [
+          "expression",
+          "expertise"
+        ],
+        "effort": "週2時間 × 12週",
+        "doneWhen": "記事3本が公開され、反応の記録がある",
+        "steps": [
+          "テーマ候補を5つ書き出す",
+          "1本目を公開する",
+          "反応を見て2・3本目を書く",
+          "反応の良いテーマと理由を記録する"
+        ],
+        "why": "発信の継続が「この人」という認知と、市場からの声かけを生む。",
+        "sourceId": "happenstance",
+        "evidenceRequired": "記事URL3本と反応記録"
+      },
+      {
+        "id": "cross-90b",
+        "routeId": "cross",
+        "category": "market",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "副業・社外案件・登壇など、組織外の機会に3件提案・応募する",
+        "skillIds": [
+          "people",
+          "expression"
+        ],
+        "effort": "合計6時間",
+        "doneWhen": "3件の提案・応募記録がある（結果は問わない）",
+        "steps": [
+          "応募先の候補を5件集める",
+          "プロフィールと実績を整える",
+          "3件に提案・応募する",
+          "反応と学びを記録する"
+        ],
+        "why": "市場テストは結果より試行回数。偶然の機会は行動量に比例して訪れる。",
+        "sourceId": "happenstance",
+        "evidenceRequired": "提案・応募の記録3件"
+      },
+      {
+        "id": "cross-180a",
+        "routeId": "cross",
+        "category": "credential",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "語学試験や専門資格など、越境に効く証明を1つ取得するか、受験を完了する",
+        "skillIds": [
+          "english",
+          "expertise"
+        ],
+        "effort": "週3時間 × 数か月",
+        "doneWhen": "証明の取得、または受験完了の記録がある",
+        "steps": [
+          "案件要件で求められる証明を調べる",
+          "目標スコア・級を決める",
+          "学習計画を立てて実行する",
+          "受験し、結果を記録する"
+        ],
+        "why": "組織外では第三者の証明が信用の代替になる。ただし案件要件に直結するものだけ。",
+        "sourceId": "credential",
+        "evidenceRequired": "スコア・合格の記録"
+      },
+      {
+        "id": "cross-180b",
+        "routeId": "cross",
+        "category": "market",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "有償の社外案件を1件受注し、納品と振り返りまで終える",
+        "skillIds": [
+          "expertise",
+          "people"
+        ],
+        "effort": "案件による",
+        "doneWhen": "受注・納品・入金確認と振り返りが済んでいる",
+        "steps": [
+          "提案を継続し、条件を交渉する",
+          "契約・守秘・就業規則を確認する",
+          "納品する",
+          "単価と負荷を振り返り、次回の条件を決める"
+        ],
+        "why": "初受注は越境ルートの実証。単価と負荷の実測が次の判断材料になる。",
+        "sourceId": "adaptability",
+        "evidenceRequired": "受注・納品の記録"
+      },
+      {
+        "id": "cross-365",
+        "routeId": "cross",
+        "category": "market",
+        "horizon": "boss",
+        "dueInDays": 365,
+        "title": "ボス戦：社外収入の柱を1つ作る（継続案件・定期登壇・商品販売など）",
+        "skillIds": [
+          "expression",
+          "expertise",
+          "people"
+        ],
+        "effort": "1年の積み上げ",
+        "doneWhen": "継続的な社外収入または定期的な機会がある",
+        "steps": [
+          "反応の良いテーマ・案件を特定する",
+          "継続提案のパッケージを作る",
+          "既存の接点に提案する",
+          "継続条件を合意し、運用を回す"
+        ],
+        "why": "収入源の分散は自由度の源泉。単発を継続に変える設計が到達点。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "継続案件・収入の記録"
+      }
+    ],
+    "sustain": [
+      {
+        "id": "sustain-7",
+        "routeId": "sustain",
+        "category": "rest",
+        "horizon": "rest",
+        "dueInDays": 7,
+        "title": "今週の仕事と暮らしを振り返り、「守りたい時間」をカレンダーに先に置く",
+        "skillIds": [
+          "learning"
+        ],
+        "effort": "合計1時間",
+        "doneWhen": "守りたい時間がカレンダーに入っている",
+        "steps": [
+          "今週の疲労の原因を3つ書く",
+          "守りたい時間を決める",
+          "カレンダーに先置きする",
+          "家族・関係者と共有する"
+        ],
+        "why": "仕事から頭を離す時間は回復を支える。先に置かないと仕事に侵食される。",
+        "sourceId": "recovery",
+        "evidenceRequired": "カレンダーの記録"
+      },
+      {
+        "id": "sustain-30a",
+        "routeId": "sustain",
+        "category": "practice",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "自分の強みと提供価値を1枚に言語化し、信頼できる1人に見せて意見をもらう",
+        "skillIds": [
+          "expertise",
+          "expression"
+        ],
+        "effort": "合計4時間",
+        "doneWhen": "価値の1枚があり、第三者の意見が記録されている",
+        "steps": [
+          "成果と感謝された場面を5つ書き出す",
+          "共通する強みを言葉にする",
+          "提供価値を1枚にまとめる",
+          "1人に見せて意見を記録する"
+        ],
+        "why": "単価と自由の再設計は、自分の価値の言語化から始まる。",
+        "sourceId": "adaptability",
+        "evidenceRequired": "価値の1枚と意見メモ"
+      },
+      {
+        "id": "sustain-30b",
+        "routeId": "sustain",
+        "category": "learn",
+        "horizon": "monthly",
+        "dueInDays": 30,
+        "title": "働き方・価格設計・専門性の本を1冊読了し、取り入れる工夫を2つ決める",
+        "skillIds": [
+          "learning",
+          "expertise"
+        ],
+        "effort": "週1.5時間 × 4週",
+        "doneWhen": "読了し、工夫2つが決まっている",
+        "steps": [
+          "本を1冊選ぶ",
+          "読書時間を固定する",
+          "読了する",
+          "取り入れる工夫を2つ書き、試す日を決める"
+        ],
+        "why": "先人の工夫を借りるのが近道。読むだけでなく試す日まで決める。",
+        "sourceId": "ifThen",
+        "evidenceRequired": "読了記録と工夫2つ"
+      },
+      {
+        "id": "sustain-90a",
+        "routeId": "sustain",
+        "category": "practice",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "低価値・定型の仕事を1つ減らす（自動化・委譲・やめる交渉）",
+        "skillIds": [
+          "digital",
+          "people"
+        ],
+        "effort": "合計6時間",
+        "doneWhen": "仕事が1つ減り、浮いた時間が記録されている",
+        "steps": [
+          "週の仕事を棚卸しする",
+          "減らす候補を1つ選ぶ",
+          "自動化・委譲・交渉を実行する",
+          "浮いた時間の使い方を決める"
+        ],
+        "why": "仕事の設計を自分で変えるジョブ・クラフティングは、没頭感や持続可能性と関連する。",
+        "sourceId": "crafting",
+        "evidenceRequired": "減らした仕事と浮いた時間"
+      },
+      {
+        "id": "sustain-90b",
+        "routeId": "sustain",
+        "category": "internal",
+        "horizon": "quarterly90",
+        "dueInDays": 90,
+        "title": "働き方の希望（時間・場所・役割）を上司と話し、試行期間を合意する",
+        "skillIds": [
+          "people",
+          "management"
+        ],
+        "effort": "合計2時間",
+        "doneWhen": "希望を伝え、試行の合意または次回検討日がある",
+        "steps": [
+          "希望と理由、仕事への影響を整理する",
+          "代替案を用意する",
+          "上司と話す",
+          "合意内容と見直し日を記録する"
+        ],
+        "why": "自由度は交渉で広がる。実績と代替案を持っていくと合意しやすい。",
+        "sourceId": "sponsor",
+        "evidenceRequired": "面談メモと合意内容"
+      },
+      {
+        "id": "sustain-180a",
+        "routeId": "sustain",
+        "category": "publish",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "専門性を小さな商品・サービス・発信の形にし、反応を1件得る",
+        "skillIds": [
+          "expression",
+          "expertise"
+        ],
+        "effort": "合計10時間",
+        "doneWhen": "形にしたものが公開され、反応が1件以上ある",
+        "steps": [
+          "誰の何を助けるか決める",
+          "最小の形（記事・相談枠・資料）を作る",
+          "公開・案内する",
+          "反応を記録し、改善点を決める"
+        ],
+        "why": "労働時間に比例しない収入の芽は、小さく出して反応を見ることから育つ。",
+        "sourceId": "happenstance",
+        "evidenceRequired": "公開物と反応の記録"
+      },
+      {
+        "id": "sustain-180b",
+        "routeId": "sustain",
+        "category": "network",
+        "horizon": "quarterly90",
+        "dueInDays": 180,
+        "title": "同じ働き方を目指す社外の人と3人話し、工夫と落とし穴を学ぶ",
+        "skillIds": [
+          "people"
+        ],
+        "effort": "月1回・各1時間",
+        "doneWhen": "3人と話し、学びのメモがある",
+        "steps": [
+          "話を聞きたい人を3人挙げる",
+          "接点を作って連絡する",
+          "工夫と落とし穴を聞く",
+          "自分の計画に反映する"
+        ],
+        "why": "先人の経験は、遠回りを避けるための地図になる。弱いつながり経由が集めやすい。",
+        "sourceId": "weakTies",
+        "evidenceRequired": "面談メモ3件"
+      },
+      {
+        "id": "sustain-365",
+        "routeId": "sustain",
+        "category": "market",
+        "horizon": "boss",
+        "dueInDays": 365,
+        "title": "ボス戦：時間あたりの価値が上がった状態を1つ実現する（単価・役割・働き方の再設計）",
+        "skillIds": [
+          "expertise",
+          "management"
+        ],
+        "effort": "1年の積み上げ",
+        "doneWhen": "単価・役割・働き方のいずれかが、数字で示せる形で改善している",
+        "steps": [
+          "目標（単価・時間・役割）を数字で決める",
+          "四半期ごとに進捗を測る",
+          "交渉・提案を実行する",
+          "結果を記録し、次の守り方を決める"
+        ],
+        "why": "整えるルートの到達点は、無理なく続けられる形で価値が上がっていること。",
+        "sourceId": "recovery",
+        "evidenceRequired": "改善前後の数字"
+      }
+    ],
+    "common": [
+      {
+        "id": "common-rest",
+        "routeId": null,
+        "category": "rest",
+        "horizon": "rest",
+        "dueInDays": 7,
+        "title": "休養クエスト：週に1日は学習・副業をしない日を作る",
+        "skillIds": [],
+        "effort": "週1日",
+        "doneWhen": "休む日を決め、実際に休んだ記録がある",
+        "steps": [
+          "休む曜日を決める",
+          "その日は学習・副業の予定を入れない",
+          "休んだことを記録する"
+        ],
+        "why": "心理的に仕事から離れる時間は、疲労の低さと睡眠の良さに関連する。回復も計画の一部。",
+        "sourceId": "recovery",
+        "evidenceRequired": "実施したことの記録のみでよい"
+      },
+      {
+        "id": "common-review",
+        "routeId": null,
+        "category": "practice",
+        "horizon": "weekly",
+        "dueInDays": 7,
+        "title": "週次レビュー：今週の証拠を1つ記録し、来週のクエストを1つ選ぶ",
+        "skillIds": [
+          "learning"
+        ],
+        "effort": "週15分",
+        "doneWhen": "今週の証拠と来週の1つが記録されている",
+        "steps": [
+          "今週できたことを1つ書く",
+          "証拠（成果物・反応・記録）を残す",
+          "来週やるクエストを1つ選ぶ",
+          "いつやるか決める（if-then計画）"
+        ],
+        "why": "小さな振り返りと次の一手の決定が、適応力（関心・統制・好奇心・自信）を育てる。",
+        "sourceId": "adaptability",
+        "evidenceRequired": "週次レビューのメモ"
+      }
+    ]
+  },
+  "rules": {
+    "chainRhythm": "各ルート8件: 7日（今週）→30日×2→90日×2→180日×2→365日（ボス戦）。共通クエスト2件（休養・週次レビュー）を加える。",
+    "deadline": "期限日 = 計画開始日 + dueInDays + 延長日数（dueShift）。計画開始日は利用者が変更できる。",
+    "extension": {
+      "days": 30,
+      "rule": "期限を過ぎたクエストは+30日ずつ延長できる。ペナルティなし。"
+    },
+    "progress": "手順チェックの割合（完了時は100%）。次の一手は未完了の最初の手順。",
+    "clearCondition": {
+      "evidenceExemptCategories": [
+        "rest"
+      ],
+      "rule": "休養クエスト以外は証拠メモ（evidenceRequired に対応する記録）が必須。チェックだけではEXPは上がらない。"
+    },
+    "exp": "クリア時に horizons の exp を加算。証拠のない完了（休養を除く）はEXPに数えない。",
+    "dismiss": "見送りはペナルティなしで、いつでも戻せる。",
+    "routeProgress": {
+      "nextActionsMax": 3,
+      "rule": "表示中ルートのクエスト進捗率の平均（四捨五入）とクリア件数。次にやることは期限が近い順に最大3件。"
+    },
+    "customQuest": {
+      "formDefaults": {
+        "category": "practice",
+        "dueInDays": 30,
+        "skillId": "ai"
+      },
+      "dueDayOptions": [
+        7,
+        30,
+        90,
+        180,
+        365
+      ],
+      "horizonByMaxDueDays": [
+        {
+          "maxDays": 7,
+          "horizon": "weekly"
+        },
+        {
+          "maxDays": 30,
+          "horizon": "monthly"
+        },
+        {
+          "maxDays": 180,
+          "horizon": "quarterly90"
+        },
+        {
+          "maxDays": null,
+          "horizon": "boss"
+        }
+      ],
+      "horizonRule": "7日以内=weekly、30日以内=monthly、180日以内=quarterly90、それ以上=boss",
+      "defaults": {
+        "evidenceRequired": "成果物・記録のメモ",
+        "effort": "自分で決めた目安",
+        "doneWhen": "証拠メモを残せたら完了（入力があればそちら）",
+        "steps": [
+          "最初の一歩を決める",
+          "実行する",
+          "証拠を記録する"
+        ],
+        "why": "自分で立てたクエスト。いつやるかを先に決める実行意図が達成を支えます。",
+        "sourceId": "ifThen"
+      }
+    },
+    "notes": [
+      "期限は週数時間の学習・実践を前提にした計画上の目安。昇進・収入増・合格の保証ではない。",
+      "資格クエストは「取るかどうかを根拠つきで決める」こと自体を完了条件にする。",
+      "70:20:10は法則ではなく配分の目安として使う（sources.ratio 参照）。"
+    ]
+  }
+}

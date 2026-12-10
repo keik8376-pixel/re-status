@@ -1,0 +1,1172 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4",
+    "isPlaceholder": true,
+    "note": "実在の人物ではないモデルケース。answers は鑑定13問への回答例。expected はプロトタイプの配点ルールで計算された値（仮置き係数）で、src/domain の再現テストの期待値として使う。実在の評価・年収予測ではない。"
+  },
+  "cases": [
+    {
+      "id": "sales",
+      "label": "営業・8年目",
+      "answers": {
+        "occupation": "sales",
+        "years": "y6",
+        "strengths": [
+          "people",
+          "content"
+        ],
+        "evidence": 2,
+        "dissatisfaction": [
+          "future",
+          "growth"
+        ],
+        "values": [
+          "income",
+          "growth"
+        ],
+        "lifeStage": "building",
+        "goal": "multiply",
+        "studyTime": "h3",
+        "english": "read",
+        "tech": "use",
+        "risk": "side",
+        "energy": 65
+      },
+      "expected": {
+        "className": "人と価値を結ぶ × 言葉で届ける者",
+        "epithet": "希少な複合職を狙う者",
+        "uniqueSkill": "対人・交渉 × 顧客理解を掛け合わせ、他者が真似しにくい価値を生む力",
+        "scarcityNotes": [
+          "対人・交渉と顧客理解の組み合わせは、単体スキルより模倣されにくい（仮説）",
+          "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
+        ],
+        "confidence": 62,
+        "confidenceLabel": "中",
+        "userSkills": [
+          {
+            "skillId": "expertise",
+            "currentLevel": 56,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 64,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "problem-solving",
+            "currentLevel": 56,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "numbers",
+            "currentLevel": 51,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 57,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "management",
+            "currentLevel": 51,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 67,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "people",
+            "currentLevel": 92,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 60,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "customer",
+            "currentLevel": 89,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 62,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 65,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "digital",
+            "currentLevel": 50,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 55,
+            "isPlaceholder": true,
+            "learningCost": 42,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "data",
+            "currentLevel": 45,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 57,
+            "isPlaceholder": true,
+            "learningCost": 52,
+            "marketTailwind": 85,
+            "preference": 75,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "ai",
+            "currentLevel": 47,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 56,
+            "isPlaceholder": true,
+            "learningCost": 47,
+            "marketTailwind": 90,
+            "preference": 75,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "english",
+            "currentLevel": 59,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 69,
+            "isPlaceholder": true,
+            "learningCost": 65,
+            "marketTailwind": 70,
+            "preference": 77,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "expression",
+            "currentLevel": 82,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 56,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "learning",
+            "currentLevel": 61,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 57,
+            "isPlaceholder": true,
+            "learningCost": 35,
+            "marketTailwind": 75,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          }
+        ],
+        "topSkillIds": [
+          "ai",
+          "data",
+          "english"
+        ],
+        "routeFits": [
+          {
+            "routeId": "multiply",
+            "score": 82,
+            "proximity": 72,
+            "valueAlign": 93,
+            "goalMatch": 100,
+            "feasibility": 55
+          },
+          {
+            "routeId": "cross",
+            "score": 72,
+            "proximity": 88,
+            "valueAlign": 83,
+            "goalMatch": 35,
+            "feasibility": 51
+          },
+          {
+            "routeId": "expand",
+            "score": 70,
+            "proximity": 83,
+            "valueAlign": 83,
+            "goalMatch": 35,
+            "feasibility": 46
+          },
+          {
+            "routeId": "deepen",
+            "score": 66,
+            "proximity": 83,
+            "valueAlign": 70,
+            "goalMatch": 35,
+            "feasibility": 52
+          },
+          {
+            "routeId": "sustain",
+            "score": 65,
+            "proximity": 87,
+            "valueAlign": 58,
+            "goalMatch": 35,
+            "feasibility": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "engineer",
+      "label": "エンジニア・5年目",
+      "answers": {
+        "occupation": "engineer",
+        "years": "y3",
+        "strengths": [
+          "data",
+          "ai"
+        ],
+        "evidence": 1,
+        "dissatisfaction": [
+          "freedom"
+        ],
+        "values": [
+          "freedom",
+          "income"
+        ],
+        "lifeStage": "early",
+        "goal": "cross",
+        "studyTime": "h7",
+        "english": "work",
+        "tech": "build",
+        "risk": "change",
+        "energy": 70
+      },
+      "expected": {
+        "className": "仕組みを作る × 専門を深める者",
+        "epithet": "越境と自由を求める者",
+        "uniqueSkill": "デジタル × データ活用を掛け合わせ、他者が真似しにくい価値を生む力",
+        "scarcityNotes": [
+          "デジタルとデータ活用の組み合わせは、単体スキルより模倣されにくい（仮説）",
+          "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
+        ],
+        "confidence": 53,
+        "confidenceLabel": "中",
+        "userSkills": [
+          {
+            "skillId": "expertise",
+            "currentLevel": 69,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 61,
+            "isPlaceholder": true,
+            "learningCost": 46,
+            "marketTailwind": 65,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "problem-solving",
+            "currentLevel": 64,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 64,
+            "isPlaceholder": true,
+            "learningCost": 41,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "numbers",
+            "currentLevel": 59,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 71,
+            "isPlaceholder": true,
+            "learningCost": 41,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "management",
+            "currentLevel": 44,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 63,
+            "isPlaceholder": true,
+            "learningCost": 46,
+            "marketTailwind": 65,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "people",
+            "currentLevel": 44,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 36,
+            "marketTailwind": 60,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "customer",
+            "currentLevel": 44,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 64,
+            "isPlaceholder": true,
+            "learningCost": 36,
+            "marketTailwind": 65,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "digital",
+            "currentLevel": 92,
+            "evidenceStrength": 2,
+            "growthConfidence": "low",
+            "growthPotential": 73,
+            "isPlaceholder": true,
+            "learningCost": 30,
+            "marketTailwind": 75,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "data",
+            "currentLevel": 92,
+            "evidenceStrength": 2,
+            "growthConfidence": "low",
+            "growthPotential": 66,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 85,
+            "preference": 77,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "ai",
+            "currentLevel": 92,
+            "evidenceStrength": 2,
+            "growthConfidence": "low",
+            "growthPotential": 73,
+            "isPlaceholder": true,
+            "learningCost": 35,
+            "marketTailwind": 90,
+            "preference": 77,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "english",
+            "currentLevel": 60,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 59,
+            "isPlaceholder": true,
+            "learningCost": 55,
+            "marketTailwind": 70,
+            "preference": 75,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "expression",
+            "currentLevel": 49,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 66,
+            "isPlaceholder": true,
+            "learningCost": 35,
+            "marketTailwind": 70,
+            "preference": 75,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "learning",
+            "currentLevel": 69,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 71,
+            "isPlaceholder": true,
+            "learningCost": 31,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          }
+        ],
+        "topSkillIds": [
+          "expression",
+          "learning",
+          "customer"
+        ],
+        "routeFits": [
+          {
+            "routeId": "cross",
+            "score": 87,
+            "proximity": 87,
+            "valueAlign": 88,
+            "goalMatch": 100,
+            "feasibility": 59
+          },
+          {
+            "routeId": "multiply",
+            "score": 77,
+            "proximity": 100,
+            "valueAlign": 78,
+            "goalMatch": 35,
+            "feasibility": 67
+          },
+          {
+            "routeId": "sustain",
+            "score": 75,
+            "proximity": 96,
+            "valueAlign": 80,
+            "goalMatch": 35,
+            "feasibility": 60
+          },
+          {
+            "routeId": "deepen",
+            "score": 62,
+            "proximity": 78,
+            "valueAlign": 58,
+            "goalMatch": 35,
+            "feasibility": 61
+          },
+          {
+            "routeId": "expand",
+            "score": 59,
+            "proximity": 71,
+            "valueAlign": 60,
+            "goalMatch": 35,
+            "feasibility": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "medical",
+      "label": "医療職・12年目／子育て中",
+      "answers": {
+        "occupation": "medical",
+        "years": "y11",
+        "strengths": [
+          "care",
+          "domain"
+        ],
+        "evidence": 2,
+        "dissatisfaction": [
+          "fatigue",
+          "income"
+        ],
+        "values": [
+          "peace",
+          "stability"
+        ],
+        "lifeStage": "family",
+        "goal": "sustain",
+        "studyTime": "h1",
+        "english": "none",
+        "tech": "use",
+        "risk": "stay",
+        "energy": 45
+      },
+      "expected": {
+        "className": "専門を深める × 人と価値を結ぶ者",
+        "epithet": "平穏と自由を設計する者",
+        "uniqueSkill": "専門知識 × 対人・交渉を掛け合わせ、他者が真似しにくい価値を生む力",
+        "scarcityNotes": [
+          "専門知識と対人・交渉の組み合わせは、単体スキルより模倣されにくい（仮説）",
+          "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
+        ],
+        "confidence": 62,
+        "confidenceLabel": "中",
+        "userSkills": [
+          {
+            "skillId": "expertise",
+            "currentLevel": 92,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 53,
+            "isPlaceholder": true,
+            "learningCost": 55,
+            "marketTailwind": 65,
+            "preference": 95,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "problem-solving",
+            "currentLevel": 60,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 61,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "numbers",
+            "currentLevel": 50,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 54,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "management",
+            "currentLevel": 55,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 63,
+            "isPlaceholder": true,
+            "learningCost": 55,
+            "marketTailwind": 65,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "people",
+            "currentLevel": 92,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 54,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 60,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "customer",
+            "currentLevel": 75,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 68,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 65,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "digital",
+            "currentLevel": 48,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 50,
+            "isPlaceholder": true,
+            "learningCost": 47,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "data",
+            "currentLevel": 43,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 52,
+            "isPlaceholder": true,
+            "learningCost": 57,
+            "marketTailwind": 85,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "ai",
+            "currentLevel": 41,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 52,
+            "isPlaceholder": true,
+            "learningCost": 52,
+            "marketTailwind": 90,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "english",
+            "currentLevel": 40,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 76,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "expression",
+            "currentLevel": 63,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 56,
+            "marketTailwind": 70,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "learning",
+            "currentLevel": 65,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 75,
+            "preference": 75,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          }
+        ],
+        "topSkillIds": [
+          "learning",
+          "management",
+          "ai"
+        ],
+        "routeFits": [
+          {
+            "routeId": "sustain",
+            "score": 89,
+            "proximity": 100,
+            "valueAlign": 78,
+            "goalMatch": 100,
+            "feasibility": 53
+          },
+          {
+            "routeId": "deepen",
+            "score": 71,
+            "proximity": 98,
+            "valueAlign": 73,
+            "goalMatch": 35,
+            "feasibility": 30
+          },
+          {
+            "routeId": "expand",
+            "score": 61,
+            "proximity": 86,
+            "valueAlign": 55,
+            "goalMatch": 35,
+            "feasibility": 26
+          },
+          {
+            "routeId": "cross",
+            "score": 58,
+            "proximity": 85,
+            "valueAlign": 48,
+            "goalMatch": 35,
+            "feasibility": 29
+          },
+          {
+            "routeId": "multiply",
+            "score": 55,
+            "proximity": 75,
+            "valueAlign": 48,
+            "goalMatch": 35,
+            "feasibility": 35
+          }
+        ]
+      }
+    },
+    {
+      "id": "corporate",
+      "label": "事業会社企画・10年目",
+      "answers": {
+        "occupation": "corporate",
+        "years": "y6",
+        "strengths": [
+          "strategy",
+          "numbers"
+        ],
+        "evidence": 2,
+        "dissatisfaction": [
+          "growth",
+          "meaning"
+        ],
+        "values": [
+          "growth",
+          "social"
+        ],
+        "lifeStage": "building",
+        "goal": "expand",
+        "studyTime": "h3",
+        "english": "read",
+        "tech": "automate",
+        "risk": "stay",
+        "energy": 60
+      },
+      "expected": {
+        "className": "課題を解く × 専門を深める者",
+        "epithet": "影響範囲を広げる者",
+        "uniqueSkill": "課題解決 × 数字・分析を掛け合わせ、他者が真似しにくい価値を生む力",
+        "scarcityNotes": [
+          "課題解決と数字・分析の組み合わせは、単体スキルより模倣されにくい（仮説）",
+          "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
+        ],
+        "confidence": 62,
+        "confidenceLabel": "中",
+        "userSkills": [
+          {
+            "skillId": "expertise",
+            "currentLevel": 61,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 63,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "problem-solving",
+            "currentLevel": 82,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 62,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "numbers",
+            "currentLevel": 82,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 63,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "management",
+            "currentLevel": 69,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 64,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 87,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "people",
+            "currentLevel": 61,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 60,
+            "preference": 65,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "customer",
+            "currentLevel": 51,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 62,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 65,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "digital",
+            "currentLevel": 60,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 38,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "data",
+            "currentLevel": 63,
+            "evidenceStrength": 3,
+            "growthConfidence": "low",
+            "growthPotential": 63,
+            "isPlaceholder": true,
+            "learningCost": 48,
+            "marketTailwind": 85,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "ai",
+            "currentLevel": 55,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 61,
+            "isPlaceholder": true,
+            "learningCost": 43,
+            "marketTailwind": 90,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "english",
+            "currentLevel": 46,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 65,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "expression",
+            "currentLevel": 51,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "learning",
+            "currentLevel": 61,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 60,
+            "isPlaceholder": true,
+            "learningCost": 35,
+            "marketTailwind": 75,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          }
+        ],
+        "topSkillIds": [
+          "ai",
+          "data",
+          "learning"
+        ],
+        "routeFits": [
+          {
+            "routeId": "expand",
+            "score": 84,
+            "proximity": 93,
+            "valueAlign": 78,
+            "goalMatch": 100,
+            "feasibility": 38
+          },
+          {
+            "routeId": "multiply",
+            "score": 71,
+            "proximity": 88,
+            "valueAlign": 80,
+            "goalMatch": 35,
+            "feasibility": 46
+          },
+          {
+            "routeId": "sustain",
+            "score": 65,
+            "proximity": 91,
+            "valueAlign": 55,
+            "goalMatch": 35,
+            "feasibility": 46
+          },
+          {
+            "routeId": "deepen",
+            "score": 64,
+            "proximity": 75,
+            "valueAlign": 75,
+            "goalMatch": 35,
+            "feasibility": 44
+          },
+          {
+            "routeId": "cross",
+            "score": 62,
+            "proximity": 77,
+            "valueAlign": 68,
+            "goalMatch": 35,
+            "feasibility": 42
+          }
+        ]
+      }
+    },
+    {
+      "id": "service",
+      "label": "サービス職・3年目",
+      "answers": {
+        "occupation": "service",
+        "years": "y3",
+        "strengths": [
+          "care",
+          "people"
+        ],
+        "evidence": 0,
+        "dissatisfaction": [
+          "income",
+          "future"
+        ],
+        "values": [
+          "income",
+          "stability"
+        ],
+        "lifeStage": "early",
+        "goal": "undecided",
+        "studyTime": "h3",
+        "english": "read",
+        "tech": "use",
+        "risk": "side",
+        "energy": 75
+      },
+      "expected": {
+        "className": "人と価値を結ぶ × 専門を深める者",
+        "epithet": "次の章を探す者",
+        "uniqueSkill": "対人・交渉 × 顧客理解を掛け合わせ、他者が真似しにくい価値を生む力",
+        "scarcityNotes": [
+          "対人・交渉と顧客理解の組み合わせは、単体スキルより模倣されにくい（仮説）",
+          "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
+        ],
+        "confidence": 44,
+        "confidenceLabel": "低〜中",
+        "userSkills": [
+          {
+            "skillId": "expertise",
+            "currentLevel": 67,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 57,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 77,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "problem-solving",
+            "currentLevel": 49,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "numbers",
+            "currentLevel": 39,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 55,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "management",
+            "currentLevel": 49,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 66,
+            "isPlaceholder": true,
+            "learningCost": 50,
+            "marketTailwind": 65,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "people",
+            "currentLevel": 92,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 61,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 60,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "customer",
+            "currentLevel": 92,
+            "evidenceStrength": 1,
+            "growthConfidence": "low",
+            "growthPotential": 64,
+            "isPlaceholder": true,
+            "learningCost": 40,
+            "marketTailwind": 65,
+            "preference": 67,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "digital",
+            "currentLevel": 42,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 53,
+            "isPlaceholder": true,
+            "learningCost": 42,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "data",
+            "currentLevel": 37,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 54,
+            "isPlaceholder": true,
+            "learningCost": 52,
+            "marketTailwind": 85,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "ai",
+            "currentLevel": 40,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 54,
+            "isPlaceholder": true,
+            "learningCost": 47,
+            "marketTailwind": 90,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "english",
+            "currentLevel": 44,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 62,
+            "isPlaceholder": true,
+            "learningCost": 65,
+            "marketTailwind": 70,
+            "preference": 55,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "expression",
+            "currentLevel": 59,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 45,
+            "marketTailwind": 70,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          },
+          {
+            "skillId": "learning",
+            "currentLevel": 59,
+            "evidenceStrength": 0,
+            "growthConfidence": "low",
+            "growthPotential": 58,
+            "isPlaceholder": true,
+            "learningCost": 35,
+            "marketTailwind": 75,
+            "preference": 45,
+            "rationale": "道のり鑑定の回答から推定（仮係数・要検証）"
+          }
+        ],
+        "topSkillIds": [
+          "management",
+          "ai",
+          "data"
+        ],
+        "routeFits": [
+          {
+            "routeId": "deepen",
+            "score": 75,
+            "proximity": 85,
+            "valueAlign": 78,
+            "goalMatch": 60,
+            "feasibility": 54
+          },
+          {
+            "routeId": "sustain",
+            "score": 74,
+            "proximity": 94,
+            "valueAlign": 63,
+            "goalMatch": 60,
+            "feasibility": 52
+          },
+          {
+            "routeId": "expand",
+            "score": 71,
+            "proximity": 78,
+            "valueAlign": 75,
+            "goalMatch": 60,
+            "feasibility": 48
+          },
+          {
+            "routeId": "cross",
+            "score": 68,
+            "proximity": 83,
+            "valueAlign": 60,
+            "goalMatch": 60,
+            "feasibility": 52
+          },
+          {
+            "routeId": "multiply",
+            "score": 67,
+            "proximity": 70,
+            "valueAlign": 70,
+            "goalMatch": 60,
+            "feasibility": 60
+          }
+        ]
+      }
+    }
+  ]
+}

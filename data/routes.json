@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4",
+    "note": "5ルート原型。収入レンジは未検証のため数値を持たない。"
+  },
+  "items": [
+    {
+      "id": "deepen",
+      "name": "深めるルート: 専門深化リーダー",
+      "shortName": "深めるルート",
+      "subtitle": "専門深化リーダー",
+      "description": "いまの専門領域をさらに深め、「この人（この職種）なら任せられる」と呼ばれる立場になる。これまでの経験がそのまま資産になる道です。",
+      "estimatedMonths": 24,
+      "freedomScore": 55,
+      "requiredSkills": [
+        {
+          "skillId": "expertise",
+          "targetLevel": 85
+        },
+        {
+          "skillId": "expression",
+          "targetLevel": 65
+        }
+      ],
+      "unlockConditions": [
+        "専門領域の成果を言語化して公開",
+        "難易度の高い案件・役割のリード経験"
+      ],
+      "risks": [
+        "専門領域の需要変化",
+        "定型部分はAI・自動化で代替されやすい"
+      ],
+      "gains": [
+        "「この領域ならあの人」と呼ばれる専門家の立場",
+        "難易度の高い仕事を任される信頼と単価の根拠",
+        "組織内でも外でも通用する肩書き"
+      ],
+      "incomeRange": {
+        "currency": "JPY",
+        "isPlaceholder": true,
+        "max": null,
+        "min": null,
+        "note": "未検証のため数値を入れない。市場データ取得後にレンジと出典を付ける"
+      },
+      "valueAlignmentByValue": {
+        "income": 70,
+        "freedom": 45,
+        "stability": 85,
+        "growth": 70,
+        "social": 80,
+        "peace": 60
+      },
+      "lifeStageAdjustments": {
+        "early": 6,
+        "senior": 10,
+        "building": 6
+      },
+      "isPlaceholder": true
+    },
+    {
+      "id": "multiply",
+      "name": "掛けるルート: 希少な複合職",
+      "shortName": "掛けるルート",
+      "subtitle": "希少な複合職",
+      "description": "専門性にデータ・AIなどの別領域を掛け算し、代わりの効かない複合職になる。職種を変えずに市場価値を上げる道です。",
+      "estimatedMonths": 18,
+      "freedomScore": 65,
+      "requiredSkills": [
+        {
+          "skillId": "expertise",
+          "targetLevel": 70
+        },
+        {
+          "skillId": "ai",
+          "targetLevel": 70
+        },
+        {
+          "skillId": "data",
+          "targetLevel": 65
+        }
+      ],
+      "unlockConditions": [
+        "専門×テクノロジーの成果物を公開",
+        "業務改善・自動化の実績"
+      ],
+      "risks": [
+        "技術変化が速い",
+        "両方中途半端になるリスク"
+      ],
+      "gains": [
+        "専門性×テクノロジーを一人で担える希少性",
+        "定型作業を自動化し、単価の根拠を自分で作れる力",
+        "現場とも経営層とも話せる翻訳者の位置"
+      ],
+      "incomeRange": {
+        "currency": "JPY",
+        "isPlaceholder": true,
+        "max": null,
+        "min": null,
+        "note": "未検証のため数値を入れない。市場データ取得後にレンジと出典を付ける"
+      },
+      "valueAlignmentByValue": {
+        "income": 90,
+        "freedom": 65,
+        "stability": 50,
+        "growth": 95,
+        "social": 65,
+        "peace": 45
+      },
+      "lifeStageAdjustments": {
+        "health": -4,
+        "early": 8,
+        "transition": 6,
+        "building": 4
+      },
+      "isPlaceholder": true
+    },
+    {
+      "id": "expand",
+      "name": "広げるルート: マネジメント・事業推進",
+      "shortName": "広げるルート",
+      "subtitle": "マネジメント・事業推進",
+      "description": "個人の成果から、チームや事業を動かす役割へ広げる。対人・推進・数字の力を束ねて影響範囲を大きくする道です。",
+      "estimatedMonths": 24,
+      "freedomScore": 50,
+      "requiredSkills": [
+        {
+          "skillId": "management",
+          "targetLevel": 75
+        },
+        {
+          "skillId": "problem-solving",
+          "targetLevel": 70
+        },
+        {
+          "skillId": "people",
+          "targetLevel": 70
+        }
+      ],
+      "unlockConditions": [
+        "チーム・プロジェクトのリード実績",
+        "数字で成果を説明できる記録"
+      ],
+      "risks": [
+        "会議・調整負荷の増加",
+        "現場の専門性から離れる感覚"
+      ],
+      "gains": [
+        "個人の成果を超える影響範囲と裁量",
+        "チーム・事業を動かした実績という持ち運べる証拠",
+        "次の役職・役割への選択肢"
+      ],
+      "incomeRange": {
+        "currency": "JPY",
+        "isPlaceholder": true,
+        "max": null,
+        "min": null,
+        "note": "未検証のため数値を入れない。市場データ取得後にレンジと出典を付ける"
+      },
+      "valueAlignmentByValue": {
+        "income": 80,
+        "freedom": 40,
+        "stability": 70,
+        "growth": 85,
+        "social": 70,
+        "peace": 40
+      },
+      "lifeStageAdjustments": {
+        "family": -4,
+        "caregiving": -6,
+        "health": -8,
+        "senior": 8
+      },
+      "isPlaceholder": true
+    },
+    {
+      "id": "cross",
+      "name": "越えるルート: 越境・独立・外貨",
+      "shortName": "越えるルート",
+      "subtitle": "越境・独立・外貨",
+      "description": "英語・発信・専門性を武器に、海外案件・副業・独立など組織の外へ選択肢を広げる。収入源と場所の自由を増やす道です。",
+      "estimatedMonths": 18,
+      "freedomScore": 80,
+      "requiredSkills": [
+        {
+          "skillId": "english",
+          "targetLevel": 70
+        },
+        {
+          "skillId": "expression",
+          "targetLevel": 65
+        },
+        {
+          "skillId": "expertise",
+          "targetLevel": 70
+        }
+      ],
+      "unlockConditions": [
+        "発信の継続と反応の記録",
+        "組織外の初受注・初提案"
+      ],
+      "risks": [
+        "収入のばらつき",
+        "営業・交渉を自分で担う負荷"
+      ],
+      "gains": [
+        "一つの組織・通貨への依存を下げる収入源の分散",
+        "場所に縛られない働き方の入口",
+        "自分の専門テーマを外へ届ける発信資産"
+      ],
+      "incomeRange": {
+        "currency": "JPY",
+        "isPlaceholder": true,
+        "max": null,
+        "min": null,
+        "note": "未検証のため数値を入れない。市場データ取得後にレンジと出典を付ける"
+      },
+      "valueAlignmentByValue": {
+        "income": 85,
+        "freedom": 90,
+        "stability": 35,
+        "growth": 80,
+        "social": 55,
+        "peace": 60
+      },
+      "lifeStageAdjustments": {
+        "family": -6,
+        "caregiving": -8,
+        "health": -10,
+        "senior": -4,
+        "transition": 6
+      },
+      "isPlaceholder": true
+    },
+    {
+      "id": "sustain",
+      "name": "整えるルート: 単価と自由の再設計",
+      "shortName": "整えるルート",
+      "subtitle": "単価と自由の再設計",
+      "description": "労働時間を増やさず、専門性と働き方の設計で収入と自由度を上げる。子育て・介護・健康など、いまの暮らしを守りながら進む道です。",
+      "estimatedMonths": 12,
+      "freedomScore": 90,
+      "requiredSkills": [
+        {
+          "skillId": "expertise",
+          "targetLevel": 75
+        },
+        {
+          "skillId": "learning",
+          "targetLevel": 60
+        }
+      ],
+      "unlockConditions": [
+        "自分の強みと提供価値の言語化",
+        "高単価・短時間の仕事の実績"
+      ],
+      "risks": [
+        "案件獲得の不安定さ",
+        "専門性の陳腐化"
+      ],
+      "gains": [
+        "労働時間を増やさずに収入を上げる単価の設計",
+        "休む日を自分で決められる自由度",
+        "暮らしを守りながら専門性が積み上がる働き方"
+      ],
+      "incomeRange": {
+        "currency": "JPY",
+        "isPlaceholder": true,
+        "max": null,
+        "min": null,
+        "note": "未検証のため数値を入れない。市場データ取得後にレンジと出典を付ける"
+      },
+      "valueAlignmentByValue": {
+        "income": 65,
+        "freedom": 95,
+        "stability": 60,
+        "growth": 50,
+        "social": 60,
+        "peace": 95
+      },
+      "lifeStageAdjustments": {
+        "family": 14,
+        "caregiving": 16,
+        "health": 18,
+        "early": -4
+      },
+      "isPlaceholder": true
+    }
+  ]
+}

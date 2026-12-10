@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "source": "data/prototype_export.json",
+    "exportedAt": "2026-12-10T16:23:50.489Z",
+    "exportSchemaVersion": 1,
+    "migratedAt": "2026-12-11",
+    "version": "0.4",
+    "audience": "developer"
+  },
+  "concept": "夜空に浮かぶ金縁ステータスウィンドウと羊皮紙クエスト札。開いて3秒で今日やることが1つ見える。説明は折りたたみへ退避する。",
+  "references": [
+    {
+      "name": "Habitica（GitHub公開のRPG習慣アプリ）",
+      "adopted": "アバターのLv・HP・EXP、クエスト報酬、称号コレクション。ただし「サボるとHPが減る」罰は採用しない",
+      "url": "https://moritzwachter.de/2020/habitica/"
+    },
+    {
+      "name": "Duolingo の習慣設計（UX分析）",
+      "adopted": "1画面1アクション、親指の届く下部ボタン、連続記録の可視化、メニューでなく「道」を進む導線。損失回避の煽りは使わない",
+      "url": "https://aachmanshukla.com/case-studies/duolingo/"
+    },
+    {
+      "name": "Finch（セルフケア×相棒育成）",
+      "adopted": "気分に寄り添うチェックイン、休んでも相棒が傷つかない優しさ、連続記録の修復可能性",
+      "url": "https://focusdog.app/ja/why-gamification-works-and-most-apps-get-it-wrong/"
+    },
+    {
+      "name": "Loop Habit Tracker（GitHub公開）",
+      "adopted": "1タップ記録の軽さ、数日休んでもゼロに戻らない進捗、週のスタンプ表示",
+      "url": "https://github.com/iSoron/uhabits"
+    },
+    {
+      "name": "RPGUI（GitHub公開のRPG風CSS）",
+      "adopted": "金縁の二重フレーム、羊皮紙の依頼書、押し心地のあるボタンなど、業務画面に見えない質感",
+      "url": "https://dev.to/khangnd/10-retro-css-frameworks-to-relive-your-childhood-nph"
+    },
+    {
+      "name": "なろう系ステータス画面の作法",
+      "adopted": "夜空に浮かぶステータスウィンドウ、固有スキルと称号。数値のインフレは避け、大きな数字は少しだけ",
+      "url": "https://dic.pixiv.net/a/%E3%82%B9%E3%83%86%E3%83%BC%E3%82%BF%E3%82%B9%E7%94%BB%E9%9D%A2"
+    }
+  ],
+  "adopted": [
+    "1画面1アクションと下部主ボタン",
+    "休んでも消えない連続記録と週スタンプ",
+    "1タップチェックイン（+5EXP）とHP3択申告",
+    "今日のクエストの次の一手をホームで進める導線と明日の予告",
+    "称号コレクション8種",
+    "下部ナビ5つ（ホーム/マップ/クエスト/図鑑/世界）に集約し、鑑定・収益・リスク・デザインは冒険の手帳へ退避"
+  ],
+  "rejected": [
+    "サボるとHP・レベルが減る罰",
+    "連続記録の消失を煽る通知",
+    "ガチャ等のランダム報酬",
+    "総合スコア格付け"
+  ]
+}

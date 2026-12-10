@@ -60,7 +60,7 @@
 | `docs/18_VALIDATION_KIT.md` | 10人検証キット（募集文・同意文・台本・判定基準。v0.4対応版） |
 | `docs/17_PHASE0_ANSWERS.md` | Claude Code Phase 0への回答と決定 |
 | `docs/16_HANDOFF_SUMMARY.md` | Claude Code引き継ぎサマリー（最初に読む統合版） |
-| `data/seed_kasai_profile.json` | モデルケース用シードデータ（仮置き・未検証） |
+| `data/README.md` | データ一覧（鑑定・スキル・ルート・クエスト・カタログ等。v0.4、仮置き係数を含む） |
 
 ## 開発（起動手順）
 
@@ -90,6 +90,6 @@ src/
 
 ## 現在のステータス
 
-- フェーズ: Phase 1 実装中（作業0: 土台 完了）
+- フェーズ: Phase 1 実装中（作業0: 土台、作業1: データ移植 完了）
 - 実装: Muse側でPhase 1プロトタイプ（space: re-status-phase-1purototaipu）を作成・改修済み。市場係数・価格は仮置きで、実統計データは未接続
-- 次のアクション: 笠井さんが最新プロトタイプを通しで確認 → 10人検証の募集判断（docs/18_VALIDATION_KIT.md）。Claude Code側は data/prototype_export.json の受け取り待ち（受領後に作業1: データ移植）
+- 次のアクション: 笠井さんが最新プロトタイプを通しで確認 → 10人検証の募集判断（docs/18_VALIDATION_KIT.md）。Claude Code側は作業2（src/domain のスコアリング）へ
