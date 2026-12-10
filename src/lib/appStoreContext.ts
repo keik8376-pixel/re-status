@@ -1,0 +1,17 @@
+import { createContext, useContext, useSyncExternalStore } from 'react';
+import type { AppState } from './appState.ts';
+import type { AppStore } from './store.ts';
+
+export const AppStoreContext = createContext<AppStore | null>(null);
+
+export function useAppStore(): AppStore {
+  const store = useContext(AppStoreContext);
+  if (!store) throw new Error('useAppStore must be used inside <AppStateProvider>');
+  return store;
+}
+
+/** Current AppState; re-renders on every update. */
+export function useAppState(): AppState {
+  const store = useAppStore();
+  return useSyncExternalStore(store.subscribe, store.getState, store.getState);
+}

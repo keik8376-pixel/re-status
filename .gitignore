@@ -12,3 +12,4 @@ CLAUDE.local.md
 # Vite / test
 coverage/
 *.tsbuildinfo
+.claude/settings.local.json
