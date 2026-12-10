@@ -199,6 +199,13 @@ export const diagnosisSchema = z.strictObject({
     className: z.strictObject({ topCategories: z.int().positive(), rule: text }),
     uniqueSkill: z.strictObject({ topSkills: z.int().positive(), rule: text }),
     scarcityNoteTemplates: z.array(text),
+    templates: z.strictObject({
+      className: text,
+      uniqueSkill: text,
+      userSkillRationale: text,
+      growthConfidence: z.enum(['low', 'medium', 'high']),
+      note: text,
+    }),
     topSkills: z.strictObject({ count: z.int().positive(), rule: text }),
     routeProgress: z.strictObject({ rule: text }),
     routeFit: z.strictObject({

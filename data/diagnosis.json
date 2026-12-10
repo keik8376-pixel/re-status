@@ -807,6 +807,13 @@
       "{現在値1位の短縮名}と{現在値2位の短縮名}の組み合わせは、単体スキルより模倣されにくい（仮説）",
       "これまでの職務経験そのものが、次の章でも持ち越せる資産です。消えるものはありません"
     ],
+    "templates": {
+      "className": "{a} × {b}者",
+      "uniqueSkill": "{a} × {b}を掛け合わせ、他者が真似しにくい価値を生む力",
+      "userSkillRationale": "道のり鑑定の回答から推定（仮係数・要検証）",
+      "growthConfidence": "low",
+      "note": "prototype_export.json の modelCases[].derived の出力文言から複写（2026-12-11）。配点ルールの文章には文言そのものが含まれていなかったため。"
+    },
     "topSkills": {
       "count": 3,
       "rule": "投資優先度の高い順に上位3スキル"

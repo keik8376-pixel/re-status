@@ -187,6 +187,14 @@ export function migrate(x) {
       className: { topCategories: 2, rule: sc.className },
       uniqueSkill: { topSkills: 2, rule: sc.uniqueSkill },
       scarcityNoteTemplates: sc.scarcityNoteTemplates,
+      // Output wording appears only in modelCases[].derived, not in the rule prose (added 2026-12-11).
+      templates: {
+        className: '{a} × {b}者',
+        uniqueSkill: '{a} × {b}を掛け合わせ、他者が真似しにくい価値を生む力',
+        userSkillRationale: x.modelCases[0].derived.userSkills[0].rationale,
+        growthConfidence: 'low',
+        note: 'prototype_export.json の modelCases[].derived の出力文言から複写（2026-12-11）。配点ルールの文章には文言そのものが含まれていなかったため。',
+      },
       topSkills: { count: 3, rule: sc.topSkills },
       routeProgress: { rule: sc.routeProgress },
       routeFit: {
