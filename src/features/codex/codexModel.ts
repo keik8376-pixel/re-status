@@ -13,7 +13,7 @@ import type {
   Routes,
   Taxonomy,
 } from '../../data/schemas.ts';
-import { appraise, priorities } from '../../domain/appraisal.ts';
+import { priorities } from '../../domain/appraisal.ts';
 import { daysBetween, type IsoDate } from '../../domain/date.ts';
 import { badges, normalizeCheckins, streak } from '../../domain/gamification.ts';
 import {
@@ -25,7 +25,8 @@ import {
   type RecommendationContext,
 } from '../../domain/recommendations.ts';
 import type { AppState } from '../../lib/appState.ts';
-import { shownAppraisal, skippedCount, skippedIn } from '../diagnosis/diagnosisModel.ts';
+import { shownAppraisal } from '../diagnosis/diagnosisModel.ts';
+import { grownAppraisal } from '../evolution/evolutionModel.ts';
 import { reasonLine, spreadLines, type ReasonLine } from './reasonCopy.ts';
 
 export interface CodexData {
@@ -60,7 +61,7 @@ export interface CodexModel {
 export function recommendationContext(state: AppState, data: CodexData): RecommendationContext {
   const shown = shownAppraisal(state);
   const answers = { ...(shown?.answers ?? state.diagnosis.answers), energy: state.hp };
-  const a = appraise(answers, data, shown ? skippedIn(shown) : skippedCount(state));
+  const a = grownAppraisal(state, data, answers);
   return {
     answers,
     userSkills: a.userSkills,

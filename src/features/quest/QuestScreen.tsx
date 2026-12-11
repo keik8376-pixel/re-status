@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { diagnosis, gamification, quests, routes, taxonomy } from '../../data/index.ts';
 import { Icon } from '../../components/Icon.tsx';
 import { useAppState, useAppStore } from '../../lib/appStoreContext.ts';
@@ -15,6 +15,9 @@ import {
   type QuestCard,
   type QuestData,
 } from './questBoardModel.ts';
+import { GoalCard, type Advance } from '../evolution/GoalCard.tsx';
+import { roadEvolution } from '../evolution/evolutionModel.ts';
+import type { AppState } from '../../lib/appState.ts';
 import styles from './Quest.module.css';
 
 const data: QuestData = { taxonomy, diagnosis, routes, quests, gamification };
@@ -44,7 +47,7 @@ function QuestItem({
   onToggle: () => void;
   today: string;
   justCleared: boolean;
-  onCleared: () => void;
+  onCleared: (before: AppState, after: AppState) => void;
 }) {
   const store = useAppStore();
   const { quest, record } = c;
@@ -68,6 +71,7 @@ function QuestItem({
           <span className={c.overdue ? styles.dueReview : styles.due}>{dueText(c)}</span>
         </span>
         <span className={styles.title}>{quest.title}</span>
+        {c.stepLine && <span className={styles.stepLine}>この一歩で: {c.stepLine}</span>}
         <span className={styles.foot}>
           <span className={styles.bar} aria-hidden="true">
             <span style={{ width: `${c.progress}%` }} />
@@ -156,10 +160,11 @@ function QuestItem({
                 disabled={!canClear}
                 aria-describedby={canClear ? undefined : `${bodyId}-hint`}
                 onClick={() => {
-                  const result = clearQuest(store.getState(), quest, rules, today);
+                  const before = store.getState();
+                  const result = clearQuest(before, quest, rules, today);
                   if (result.ok) {
                     store.replace(result.state);
-                    onCleared();
+                    onCleared(before, result.state);
                   }
                 }}
               >
@@ -210,6 +215,26 @@ function QuestItem({
   );
 }
 
+/** How far the clear moved the road's next stage (docs/21 §2: クリア時に進化ゲージが進む). */
+function advanceOf(
+  before: AppState,
+  after: AppState,
+  routeId: QuestCard['quest']['routeId'],
+): Advance | null {
+  if (!routeId) return null;
+  const a = roadEvolution(before, data, routeId);
+  const b = roadEvolution(after, data, routeId);
+  if (!a || !b || !a.next) return null;
+  const sameGate = b.gates[a.next.stage - 1];
+  const newly = b.reached > a.reached ? b.gates[b.reached - 1] : null;
+  return {
+    label: a.next.label,
+    from: a.next.progress,
+    to: sameGate?.progress ?? a.next.progress,
+    reached: newly ? { label: newly.label, nameEn: newly.nameEn, nameJa: newly.nameJa } : null,
+  };
+}
+
 export function QuestScreen({
   today,
   initialOpenId = null,
@@ -224,6 +249,8 @@ export function QuestScreen({
   const board = buildBoard(state, data, today);
   const [openId, setOpenId] = useState<string | null>(initialOpenId);
   const [justCleared, setJustCleared] = useState<string | null>(null);
+  const [advance, setAdvance] = useState<Advance | null>(null);
+  const goalRef = useRef<HTMLDivElement>(null);
 
   if (!board) {
     return (
@@ -248,12 +275,28 @@ export function QuestScreen({
       open={openId === c.quest.id}
       onToggle={() => setOpenId((id) => (id === c.quest.id ? null : c.quest.id))}
       justCleared={justCleared === c.quest.id}
-      onCleared={() => setJustCleared(c.quest.id)}
+      onCleared={(before, after) => {
+        setJustCleared(c.quest.id);
+        setAdvance(advanceOf(before, after, board.routeId));
+        // Bring the goal into view so the gauge is seen moving (the moment of the clear).
+        requestAnimationFrame(() => {
+          const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          goalRef.current?.scrollIntoView?.({
+            behavior: reduce ? 'auto' : 'smooth',
+            block: 'start',
+          });
+        });
+      }}
     />
   );
 
   return (
     <div className={styles.board}>
+      {board.evolution && (
+        <div ref={goalRef} className={styles.goalAnchor}>
+          <GoalCard status={board.evolution} advance={advance} />
+        </div>
+      )}
       <section className={styles.summary} aria-labelledby="quest-heading">
         <h2 id="quest-heading" className={styles.heading}>
           {board.routeName}のクエスト
@@ -280,9 +323,14 @@ export function QuestScreen({
       </section>
 
       {board.open.length > 0 ? (
-        <ul className={styles.list} aria-label="これからのクエスト">
-          {board.open.map(item)}
-        </ul>
+        board.sections.map((sec) => (
+          <section key={sec.key} className={styles.section} aria-labelledby={`quest-${sec.key}`}>
+            <h3 id={`quest-${sec.key}`} className={styles.sectionHeading}>
+              {sec.label}
+            </h3>
+            <ul className={styles.list}>{sec.cards.map(item)}</ul>
+          </section>
+        ))
       ) : (
         <p className={styles.sub}>いま開いているクエストはありません</p>
       )}

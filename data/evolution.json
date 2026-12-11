@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "source": "docs/21_PHASE1_FEEDBACK.md",
+    "createdAt": "2026-12-11",
+    "version": "0.1",
+    "isPlaceholder": true,
+    "note": "進化段階の名称は docs/21 の例（2026-12-11 笠井さん決定）。段階の条件とスキルの伸び方の係数は仮置きで、統計に基づくものではない。"
+  },
+  "framing": {
+    "finalLabel": "目指す姿",
+    "notice": "目指す姿は、進む方向を示す目印です。到達や収入・昇進を約束するものではありません。段階が進まない時期があっても、休むことや道を変えることも正解です。"
+  },
+  "gates": {
+    "baseline": 30,
+    "stages": [
+      {
+        "stage": 1,
+        "label": "第1進化",
+        "pathLabel": "第1進化への道",
+        "maxDueInDays": 30,
+        "clearsNeeded": 2,
+        "skillFraction": 0.34
+      },
+      {
+        "stage": 2,
+        "label": "第2進化",
+        "pathLabel": "第2進化への道",
+        "maxDueInDays": 180,
+        "clearsNeeded": 3,
+        "skillFraction": 0.67
+      },
+      {
+        "stage": 3,
+        "label": "最終真価",
+        "pathLabel": "最終真価への道",
+        "maxDueInDays": null,
+        "clearsNeeded": 1,
+        "skillFraction": 1
+      }
+    ],
+    "rule": "各段階は、(1) その段階の道のクエスト（期限の目安が maxDueInDays 以内、前の段階より後）を、証拠つき（休養は記録だけ）で clearsNeeded 件クリアし、(2) 道の必要スキルがそれぞれ 起点 + (目標値 − 起点) × skillFraction（四捨五入）以上のとき達成。段階は順に進む。"
+  },
+  "growth": {
+    "isPlaceholder": true,
+    "gainByHorizon": {
+      "weekly": 1,
+      "monthly": 2,
+      "quarterly90": 3,
+      "boss": 5,
+      "rest": 0
+    },
+    "perSkillCap": 30,
+    "ceiling": 85,
+    "rule": "証拠つきでクリアしたクエスト1件ごとに、そのクエストのスキルへ gainByHorizon の値を足す（休養は0）。スキルごとの上乗せは perSkillCap まで、値は ceiling まで。鑑定の値が ceiling 以上なら変えない。チェックだけ・証拠なしのクリアでは上がらない（原則3）。"
+  },
+  "routes": {
+    "deepen": {
+      "emblem": "crystal",
+      "stages": [
+        { "nameEn": "SPECIALIST", "nameJa": "専門家" },
+        { "nameEn": "MASTER", "nameJa": "匠" },
+        { "nameEn": "ABYSSAL SAGE", "nameJa": "深淵の賢者" }
+      ]
+    },
+    "multiply": {
+      "emblem": "flask",
+      "stages": [
+        { "nameEn": "HYBRID", "nameJa": "複合職" },
+        { "nameEn": "ALCHEMIST", "nameJa": "錬金術師" },
+        { "nameEn": "CHIMERA ARCHITECT", "nameJa": "合成の設計者" }
+      ]
+    },
+    "expand": {
+      "emblem": "banner",
+      "stages": [
+        { "nameEn": "CONNECTOR", "nameJa": "つなぐ者" },
+        { "nameEn": "COMMANDER", "nameJa": "指揮官" },
+        { "nameEn": "GRAND STRATEGIST", "nameJa": "大軍師" }
+      ]
+    },
+    "cross": {
+      "emblem": "compass",
+      "stages": [
+        { "nameEn": "WANDERER", "nameJa": "渡り人" },
+        { "nameEn": "VOYAGER", "nameJa": "航海者" },
+        { "nameEn": "WORLD WALKER", "nameJa": "世界を渡る者" }
+      ]
+    },
+    "sustain": {
+      "emblem": "tree",
+      "stages": [
+        { "nameEn": "KEEPER", "nameJa": "守り人" },
+        { "nameEn": "GUARDIAN", "nameJa": "守護者" },
+        { "nameEn": "ETERNAL SANCTUARY", "nameJa": "安らぎの聖域" }
+      ]
+    }
+  }
+}

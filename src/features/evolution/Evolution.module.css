@@ -1,0 +1,205 @@
+/* Evolution tree (docs/21): the far goal on top, where the user stands at the bottom. */
+.tree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The trunk joining the stages, behind the emblems. */
+.stages::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 12px;
+  left: 23px;
+  border-left: 1.5px dashed var(--color-gold-soft);
+}
+
+.stage,
+.stageNext,
+.stageReached,
+.stageFinal,
+.here,
+.hereCurrent {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.emblem {
+  justify-self: center;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+}
+
+.stageReached .emblem {
+  color: var(--color-gold);
+}
+
+.stageNext .emblem {
+  color: var(--color-teal);
+}
+
+.stageFinal .emblem {
+  color: var(--color-gold);
+}
+
+.stageText {
+  min-width: 0;
+}
+
+.stageLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.reachedMark {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-gold);
+}
+
+.stageName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-2);
+  margin: 0;
+}
+
+.en {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.ja {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.stageReached .en,
+.stageNext .en {
+  color: var(--color-text);
+}
+
+.stageFinal .en {
+  font-size: 1.05rem;
+  color: var(--color-gold);
+}
+
+.stageFinal .ja {
+  color: var(--color-parchment);
+}
+
+.gauge {
+  display: block;
+  height: 6px;
+  margin: 6px 0 4px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 3px;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.gauge > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2c8578, var(--color-teal));
+  transition: width 600ms ease-out;
+}
+
+.remaining {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-teal);
+}
+
+.hereDot {
+  justify-self: center;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-teal);
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.hereCurrent .hereDot {
+  background: var(--color-teal);
+}
+
+.hereName {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-min);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out;
+}
+
+.fold[open] summary::after {
+  transform: rotate(-135deg);
+}
+
+.fold p {
+  margin: 0 0 var(--space-2);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.muted {
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge > span,
+  .fold summary::after {
+    transition: none;
+  }
+}

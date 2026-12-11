@@ -1,0 +1,140 @@
+/* 目指す姿 card (docs/21 §2): the far goal first, then the next gate and its gauge. */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.goal {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.emblem {
+  color: var(--color-gold);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+}
+
+.finalEn {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-gold);
+  overflow-wrap: anywhere;
+}
+
+.finalJa {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-parchment);
+}
+
+.now {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nextLabel {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.num {
+  font-family: var(--font-number);
+  color: var(--color-teal);
+}
+
+.gauge {
+  display: block;
+  height: 8px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 4px;
+  background: var(--color-bg);
+  overflow: hidden;
+}
+
+.gauge > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2c8578, var(--color-teal));
+  transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.remaining {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-teal);
+}
+
+.moved {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-gold);
+  animation: rise 500ms ease-out;
+}
+
+.evolved {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background: rgba(201, 164, 76, 0.12);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--color-gold);
+  animation: rise 600ms ease-out;
+}
+
+.notice {
+  margin: 0;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge > span {
+    transition: none;
+  }
+  .moved,
+  .evolved {
+    animation: none;
+  }
+}

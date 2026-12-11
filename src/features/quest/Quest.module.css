@@ -506,3 +506,31 @@
     transition: none;
   }
 }
+
+/* Quests grouped by the evolution stage they lead to (docs/21 §2). */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionHeading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-gold);
+}
+
+.stepLine {
+  display: block;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #2f6b62;
+}
+
+/* Leave room under the sticky header when the goal is scrolled into view. */
+.goalAnchor {
+  scroll-margin-top: 72px;
+}

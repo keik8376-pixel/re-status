@@ -168,3 +168,102 @@
   font-size: 1rem;
   color: var(--color-parchment);
 }
+
+/* 数字の出どころ: folded at the bottom, for those who want to check (docs/15 §4). */
+.ledger {
+  border-top: 1px solid rgba(201, 164, 76, 0.25);
+}
+
+.ledger > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--tap-min);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.ledger > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ledger > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out;
+}
+
+.ledger[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline p {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.pipeline .pipelineTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: 700;
+}
+
+.status {
+  padding: 0 6px;
+  border: 1px solid var(--color-gold-soft);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--color-gold);
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+
+.sources dt {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.sources dt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  color: var(--color-teal);
+}
+
+.sources dd {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.ledger > .muted {
+  margin-bottom: var(--space-2);
+}

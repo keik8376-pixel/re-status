@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { diagnosis, quests, routes, taxonomy } from '../../data/index.ts';
 import type { RouteId } from '../../data/schemas.ts';
+import { Emblem } from '../../components/Emblem.tsx';
 import { Icon } from '../../components/Icon.tsx';
+import { EvolutionTree } from '../evolution/EvolutionTree.tsx';
 import { useAppState, useAppStore } from '../../lib/appStoreContext.ts';
 import {
   buildMapModel,
@@ -53,7 +55,7 @@ function RouteMap({
 }) {
   return (
     <figure className={styles.mapFigure}>
-      <svg className={styles.map} viewBox="0 0 340 262" role="group" aria-label="5つの道の地図">
+      <svg className={styles.map} viewBox="0 -26 340 288" role="group" aria-label="5つの道の地図">
         {views.map((v, i) => {
           const d = roadPath(destination(i, views.length));
           return (
@@ -98,6 +100,20 @@ function RouteMap({
               {/* Generous invisible hit area (44px+). */}
               <circle cx={p.x} cy={p.y} r={26} className={styles.hit} />
               {isSelected && <circle cx={p.x} cy={p.y} r={23} className={styles.selectedRing} />}
+              {/* The far goal of the selected road, faint beyond its destination (docs/21 §4). */}
+              {isSelected && v.evolution && (
+                <g className={styles.farGoal} aria-hidden="true">
+                  <path d={`M${p.x} ${p.y - 36}V${p.y - 44}`} />
+                  <Emblem
+                    kind={v.evolution.emblem}
+                    tier={3}
+                    locked={v.evolution.reached < 3}
+                    size={30}
+                    x={p.x - 15}
+                    y={p.y - 75}
+                  />
+                </g>
+              )}
               <circle
                 cx={p.x}
                 cy={p.y}
@@ -130,7 +146,15 @@ function RouteMap({
   );
 }
 
-function RouteCard({ view, today }: { view: RouteView; today: string }) {
+function RouteCard({
+  view,
+  today,
+  hereLabel,
+}: {
+  view: RouteView;
+  today: string;
+  hereLabel: string;
+}) {
   const store = useAppStore();
   const [choosing, setChoosing] = useState(false);
   const [note, setNote] = useState('');
@@ -147,6 +171,8 @@ function RouteCard({ view, today }: { view: RouteView; today: string }) {
       <h2 id="route-heading" className={styles.routeName}>
         {route.name}
       </h2>
+
+      {view.evolution && <EvolutionTree status={view.evolution} hereLabel={hereLabel} />}
 
       <div className={styles.meterRow}>
         <span className={styles.meterLabel}>到達度</span>
@@ -296,7 +322,9 @@ function MapView({ today }: { today: string }) {
   return (
     <>
       <RouteMap views={model.routes} selected={selected} onSelect={setSelected} />
-      {view && <RouteCard key={view.route.id} view={view} today={today} />}
+      {view && (
+        <RouteCard key={view.route.id} view={view} today={today} hereLabel={model.hereLabel} />
+      )}
       {model.history.length > 0 && (
         <details className={styles.fold}>
           <summary>道の記録（{model.history.length}）</summary>

@@ -664,3 +664,16 @@
     transition: none;
   }
 }
+
+/* The selected road's far goal (最終真価), drawn faint above its destination. */
+.farGoal {
+  /* Deeper gold: the parchment needs more contrast than the night sky. */
+  color: #7a5f22;
+  pointer-events: none;
+}
+
+.farGoal path {
+  stroke: var(--color-gold-soft);
+  stroke-width: 1.2;
+  stroke-dasharray: 2 3;
+}

@@ -25,6 +25,8 @@ import {
 } from '../../domain/quests.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { activeRouteId, type HomeData } from '../home/homeModel.ts';
+import type { EvolutionStatus, StageNumber } from '../../domain/evolution.ts';
+import { roadEvolution, stepLine } from '../evolution/evolutionModel.ts';
 
 export type QuestData = HomeData;
 
@@ -41,6 +43,16 @@ export interface QuestCard {
   phaseLabel: string;
   needsEvidence: boolean;
   source: Quests['sources'][number] | null;
+  /** The evolution stage this chain quest leads to (docs/21), null for common and own quests. */
+  gateStage: StageNumber | null;
+  /** "この一歩で進むもの": the gate count and skills one clear with evidence moves. */
+  stepLine: string | null;
+}
+
+export interface BoardSection {
+  key: 'stage1' | 'stage2' | 'stage3' | 'other';
+  label: string;
+  cards: QuestCard[];
 }
 
 export interface BoardModel {
@@ -53,6 +65,10 @@ export interface BoardModel {
   chain: QuestCard[];
   /** Open quests (chain + common + own), nearest due first. */
   open: QuestCard[];
+  /** The same open quests grouped by the evolution stage they lead to (empty groups left out). */
+  sections: BoardSection[];
+  /** Where the user stands on this road's evolution tree. */
+  evolution: EvolutionStatus | null;
   done: QuestCard[];
   dismissed: QuestCard[];
 }
@@ -60,7 +76,14 @@ export interface BoardModel {
 const recordOf = (state: AppState, id: string): QuestRecord =>
   state.questRecords[id] ?? emptyRecord();
 
-function card(quest: Quest, state: AppState, data: QuestData, planStart: IsoDate, today: IsoDate) {
+function card(
+  quest: Quest,
+  state: AppState,
+  data: QuestData,
+  planStart: IsoDate,
+  today: IsoDate,
+  status: EvolutionStatus | null,
+) {
   const q = data.quests;
   const record = recordOf(state, quest.id);
   const days = daysLeft(quest, record, planStart, today);
@@ -79,6 +102,8 @@ function card(quest: Quest, state: AppState, data: QuestData, planStart: IsoDate
     phaseLabel: phase?.label ?? '',
     needsEvidence: requiresEvidence(quest, q.rules),
     source: q.sources.find((s) => s.id === quest.sourceId) ?? null,
+    gateStage: status?.gates.find((g) => g.questIds.includes(quest.id))?.stage ?? null,
+    stepLine: record.status === 'done' ? null : stepLine(quest, status, state, data),
   } satisfies QuestCard;
 }
 
@@ -90,20 +115,38 @@ export function buildBoard(state: AppState, data: QuestData, today: IsoDate): Bo
   // The user's own quests (e.g. from the 図鑑) show whatever route they were made for.
   const own = state.customQuests;
   const quests = [...questsForRoute(routeId, data.quests), ...own];
-  const cards = quests.map((q) => card(q, state, data, planStart, today));
+  const status = roadEvolution(state, data, routeId);
+  const cards = quests.map((q) => card(q, state, data, planStart, today, status));
   const byDue = (a: QuestCard, b: QuestCard) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0);
+  const open = cards.filter((c) => isOpen(c.record)).sort(byDue);
 
   return {
     routeId,
     routeName: data.routes.items.find((r) => r.id === routeId)?.shortName ?? '',
     planStart,
     planStarted: state.questPlanStart !== null,
-    chain: data.quests.chains[routeId].map((q) => card(q, state, data, planStart, today)),
+    chain: data.quests.chains[routeId].map((q) => card(q, state, data, planStart, today, status)),
     // Array.prototype.sort is stable, so equal dates keep the chain order.
-    open: cards.filter((c) => isOpen(c.record)).sort(byDue),
+    open,
+    sections: sectionsOf(open, status),
+    evolution: status,
     done: cards.filter((c) => c.record.status === 'done'),
     dismissed: cards.filter((c) => c.record.status === 'dismissed'),
   };
+}
+
+function sectionsOf(open: QuestCard[], status: EvolutionStatus | null): BoardSection[] {
+  const sections: BoardSection[] = [1, 2, 3].map((stage) => ({
+    key: `stage${stage}` as BoardSection['key'],
+    label: status?.gates[stage - 1]?.pathLabel ?? '',
+    cards: open.filter((c) => c.gateStage === stage),
+  }));
+  sections.push({
+    key: 'other',
+    label: '休養・ふりかえり・自分のクエスト',
+    cards: open.filter((c) => c.gateStage === null),
+  });
+  return sections.filter((s) => s.cards.length > 0);
 }
 
 // ---------- actions ----------

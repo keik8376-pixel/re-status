@@ -573,6 +573,15 @@ export function migrate(x) {
     collectionPolicy,
     pipeline: x.diagnosis.algorithm.pipeline.map((p) => {
       const out = pick(p, ['title', 'body', 'status']);
+      // The export called this "implemented (Bayesian update, shrinkage)"; neither exists. What
+      // runs is the placeholder evidence rule of data/evolution.json (docs/21, 2026-12-11).
+      if (out.title.startsWith('4.')) {
+        return {
+          title: '4. 証拠によるスキル値の更新（仮置きの規則）',
+          body: '証拠つきでクリアしたクエストのスキルに、期限の長さに応じた値を足します（週1・月2・90日3・1年5、スキルごとに+30まで、値は85まで）。チェックだけや証拠なしのクリアでは上がりません。係数は仮置きで、ベイズ更新・縮小推定はまだ実装していません。',
+          status: '仮置きの規則で稼働',
+        };
+      }
       if (!out.body.includes('公開プロフィール')) return out;
       return {
         ...out,
@@ -585,6 +594,9 @@ export function migrate(x) {
           ...s,
           population: '本人の同意を得て収集した経歴データと、利用規約で許可された統計データ',
         };
+      }
+      if (s.name === '本人の証拠データ') {
+        return { ...s, method: '証拠つきクリアによる加点（仮置きの係数、上限あり）' };
       }
       if (s.name.startsWith('スキル分類')) {
         return {

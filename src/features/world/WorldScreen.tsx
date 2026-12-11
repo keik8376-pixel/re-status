@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { diagnosis, quests, routes, taxonomy } from '../../data/index.ts';
+import { ledger } from '../../data/ledger.ts';
 import { world } from '../../data/world.ts';
 import type { WorldFilter } from '../../domain/world.ts';
 import { Icon } from '../../components/Icon.tsx';
@@ -39,6 +40,52 @@ function Card({ c }: { c: WorldCard }) {
   );
 }
 
+/** 数字の出どころ (data/ledger.json): how each number is made and what is not connected yet. */
+function Ledger() {
+  return (
+    <details className={styles.ledger}>
+      <summary>数字の出どころ</summary>
+      <ol className={styles.pipeline}>
+        {ledger.pipeline.map((p) => (
+          <li key={p.title}>
+            <p className={styles.pipelineTitle}>
+              {p.title}
+              <span className={styles.status}>{p.status}</span>
+            </p>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ol>
+      <dl className={styles.sources}>
+        {ledger.sources.map((s) => (
+          <div key={s.name}>
+            <dt>
+              {s.sourceUrl ? (
+                <a href={s.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {s.name}
+                </a>
+              ) : (
+                s.name
+              )}
+            </dt>
+            <dd>
+              母集団: {s.population} ・ 標本数: {s.sampleSize}
+            </dd>
+            <dd>
+              算出方法: {s.method} ・ 更新日: {s.updatedAt}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {ledger.notes.map((n) => (
+        <p key={n} className={styles.muted}>
+          {n}
+        </p>
+      ))}
+    </details>
+  );
+}
+
 export function WorldScreen() {
   const state = useAppState();
   const [filter, setFilter] = useState<WorldFilter>('relevant');
@@ -65,7 +112,7 @@ export function WorldScreen() {
       )}
 
       {model.cards.length > 0 ? (
-        <ul className={styles.cards}>
+        <ul className={styles.cards} aria-label="掲示中の知らせ">
           {model.cards.map((c) => (
             <Card key={c.id} c={c} />
           ))}
@@ -83,6 +130,8 @@ export function WorldScreen() {
           </p>
         </section>
       )}
+
+      <Ledger />
     </div>
   );
 }

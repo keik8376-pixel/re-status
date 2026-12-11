@@ -600,6 +600,49 @@ export const modelCasesSchema = z.strictObject({
   ),
 });
 
+// ---------- evolution (docs/21) ----------
+export const EMBLEMS = ['crystal', 'flask', 'banner', 'compass', 'tree'] as const;
+const stageName = z.strictObject({ nameEn: text, nameJa: text });
+export const evolutionSchema = z.strictObject({
+  meta: z.strictObject({
+    source: text,
+    createdAt: isoDate,
+    version: text,
+    isPlaceholder: z.literal(true),
+    note: text,
+  }),
+  framing: z.strictObject({ finalLabel: text, notice: text }),
+  gates: z.strictObject({
+    /** Skill thresholds start from here (same idea as the map's display baseline). */
+    baseline: z.number(),
+    stages: z
+      .array(
+        z.strictObject({
+          stage: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+          label: text,
+          pathLabel: text,
+          /** Chain quests whose dueInDays is at most this (and above the previous stage's) belong here. */
+          maxDueInDays: z.int().positive().nullable(),
+          clearsNeeded: z.int().positive(),
+          skillFraction: z.number().gt(0).max(1),
+        }),
+      )
+      .length(3),
+    rule: text,
+  }),
+  growth: z.strictObject({
+    isPlaceholder: z.literal(true),
+    gainByHorizon: z.partialRecord(horizonId, z.number().nonnegative()),
+    perSkillCap: z.number().nonnegative(),
+    ceiling: z.number().max(100),
+    rule: text,
+  }),
+  routes: z.record(
+    routeId,
+    z.strictObject({ emblem: z.enum(EMBLEMS), stages: z.tuple([stageName, stageName, stageName]) }),
+  ),
+});
+
 // ---------- data source ledger ----------
 export const ledgerSchema = z.strictObject({
   meta: meta(),
@@ -691,5 +734,6 @@ export type World = z.infer<typeof worldSchema>;
 export type Gamification = z.infer<typeof gamificationSchema>;
 export type ModelCases = z.infer<typeof modelCasesSchema>;
 export type Ledger = z.infer<typeof ledgerSchema>;
+export type Evolution = z.infer<typeof evolutionSchema>;
 export type DevBusiness = z.infer<typeof devBusinessSchema>;
 export type DevRisks = z.infer<typeof devRisksSchema>;

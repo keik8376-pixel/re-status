@@ -35,6 +35,26 @@ export interface RouteFit {
   feasibility: number;
 }
 
+/**
+ * Skill growth from evidence (docs/21, principle 3): raw gains per skill from quests cleared with
+ * evidence, and the placeholder limits (data/evolution.json growth).
+ */
+export interface EvidenceGrowth {
+  gains: ReadonlyMap<string, number>;
+  perSkillCap: number;
+  ceiling: number;
+}
+
+/** A level after evidence: + min(gain, cap), never above the ceiling, never below the appraisal. */
+export function grownLevel(
+  level: number,
+  gain: number,
+  growth: Omit<EvidenceGrowth, 'gains'>,
+): number {
+  if (gain <= 0 || level >= growth.ceiling) return level;
+  return Math.min(growth.ceiling, level + Math.min(gain, growth.perSkillCap));
+}
+
 export interface Appraisal {
   className: string;
   epithet: string;
@@ -140,15 +160,19 @@ export function investmentPriority(
   return Math.min(rule.max, roundHalfUp(value * 100));
 }
 
-export function appraiseSkills(answers: Answers, data: AppraisalData): UserSkill[] {
+export function appraiseSkills(
+  answers: Answers,
+  data: AppraisalData,
+  growth?: EvidenceGrowth,
+): UserSkill[] {
   const { taxonomy, diagnosis } = data;
   const sc = diagnosis.scoring;
   const raw = rawCurrentLevels(answers, data);
   const levels = new Map(
-    [...raw].map(([id, v]) => [
-      id,
-      clamp(roundHalfUp(v), sc.currentLevelClamp.min, sc.currentLevelClamp.max),
-    ]),
+    [...raw].map(([id, v]) => {
+      const level = clamp(roundHalfUp(v), sc.currentLevelClamp.min, sc.currentLevelClamp.max);
+      return [id, growth ? grownLevel(level, growth.gains.get(id) ?? 0, growth) : level];
+    }),
   );
 
   const strengthSkills = mappedSkills(diagnosis.mappings.strengthSkills, answers.strengths);
@@ -351,15 +375,26 @@ function byCurrentLevel(userSkills: readonly UserSkill[]): UserSkill[] {
   return [...userSkills].sort((a, b) => b.currentLevel - a.currentLevel);
 }
 
-export function appraise(answers: Answers, data: AppraisalData, skippedCount = 0): Appraisal {
+/**
+ * With `growth`, skill values include what evidence added (status, priorities, top skills). The
+ * class name and route fits stay on the appraisal as answered, so the best-fit road (which the
+ * home follows until a road is chosen) does not shift as quests are cleared.
+ */
+export function appraise(
+  answers: Answers,
+  data: AppraisalData,
+  skippedCount = 0,
+  growth?: EvidenceGrowth,
+): Appraisal {
   const { taxonomy, diagnosis } = data;
   const sc = diagnosis.scoring;
-  const userSkills = appraiseSkills(answers, data);
+  const appraised = appraiseSkills(answers, data);
+  const userSkills = growth ? appraiseSkills(answers, data, growth) : appraised;
 
   const categoryAverages = taxonomy.skillCategories.map((c) => ({
     id: c.id,
     value: average(
-      userSkills
+      appraised
         .filter((s) => taxonomy.skills.find((k) => k.id === s.skillId)?.category === c.id)
         .map((s) => s.currentLevel),
     ),
@@ -370,7 +405,7 @@ export function appraise(answers: Answers, data: AppraisalData, skippedCount = 0
 
   const shortName = (s: UserSkill | undefined) =>
     taxonomy.skills.find((k) => k.id === s?.skillId)?.shortName ?? '';
-  const [top1, top2] = byCurrentLevel(userSkills);
+  const [top1, top2] = byCurrentLevel(appraised);
   const a = shortName(top1);
   const b = shortName(top2);
 
@@ -388,6 +423,6 @@ export function appraise(answers: Answers, data: AppraisalData, skippedCount = 0
     confidenceLabel: confidence.label,
     userSkills,
     topSkillIds: topSkillIds(userSkills, data),
-    routeFits: routeFits(answers, userSkills, data),
+    routeFits: routeFits(answers, appraised, data),
   };
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { diagnosis, gamification, quests, routes, taxonomy } from './index.ts';
 import { catalog } from './catalog.ts';
 import { ledger } from './ledger.ts';
+import { evolution } from './index.ts';
 import { world } from './world.ts';
 import { modelCases } from './modelCases.ts';
 import { devBusiness, devDesign, devRisks } from './dev.ts';
@@ -31,6 +32,7 @@ const USER_FACING_FILES = [
   'gamification.json',
   'seed_model_cases.json',
   'ledger.json',
+  'evolution.json',
 ];
 const ALL_FILES = [...USER_FACING_FILES, 'dev/business.json', 'dev/risks.json', 'dev/design.json'];
 
@@ -234,6 +236,16 @@ describe('principle guards', () => {
       expect(checked, w.id).toContain(w.sourceUrl);
       expect(checked, w.id).toContain(w.title);
     }
+  });
+
+  it('the ledger describes the evidence rule that actually runs (data/evolution.json), not an unimplemented one', () => {
+    const item = ledger.pipeline.find((p) => p.title.startsWith('4.'));
+    const g = evolution.growth;
+    expect(item?.body).toContain(`週${g.gainByHorizon.weekly}・月${g.gainByHorizon.monthly}・90日${g.gainByHorizon.quarterly90}・1年${g.gainByHorizon.boss}`);
+    expect(item?.body).toContain(`+${g.perSkillCap}まで`);
+    expect(item?.body).toContain(`${g.ceiling}まで`);
+    expect(item?.body).toContain('まだ実装していません');
+    expect(item?.status).not.toMatch(/実装済み/);
   });
 
   it('the ledger uses the official ESCO figures and one wording for how career data is collected', () => {

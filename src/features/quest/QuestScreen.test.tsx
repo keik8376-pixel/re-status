@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { quests } from '../../data/index.ts';
+import { evolution, quests } from '../../data/index.ts';
 import { modelCases } from '../../data/modelCases.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
 import { renderWithStore } from '../../test/renderWithStore.tsx';
@@ -92,5 +92,32 @@ describe('QuestScreen', () => {
     await userEvent.click(screen.getByText('見送ったクエスト（1）'));
     await userEvent.click(screen.getByRole('button', { name: '掲示板に戻す' }));
     expect(store.getState().questRecords[first.id]?.status).toBe('todo');
+  });
+
+  it('shows 目指す姿 on top, the open quests grouped by the stage they lead to, and what each step moves', () => {
+    renderWithStore(<QuestScreen today={today} onStartDiagnosis={noop} />, onDeepen());
+    const goal = must(screen.getByText('目指す姿').closest('section'));
+    const [s1, , s3] = evolution.routes.deepen.stages;
+    expect(within(goal).getByText(s3.nameEn)).toBeVisible();
+    expect(within(goal).getByText(/到達を約束するものではありません/)).toBeVisible();
+    expect(within(goal).getByText(new RegExp(`次: 第1進化 ${s1.nameEn}`))).toBeVisible();
+    for (const h of ['第1進化への道', '第2進化への道', '最終真価への道']) {
+      expect(screen.getByRole('heading', { name: h })).toBeVisible();
+    }
+    expect(within(cardOf(first.title)).getByText(/この一歩で: 第1進化まで あと2件/)).toBeVisible();
+  });
+
+  it('clearing with evidence moves the gauge toward the next stage and says how far', async () => {
+    const { store } = renderWithStore(
+      <QuestScreen today={today} onStartDiagnosis={noop} />,
+      onDeepen(),
+    );
+    const card = cardOf(first.title);
+    await userEvent.click(within(card).getByRole('button', { expanded: false }));
+    await userEvent.type(within(card).getByRole('textbox'), '読書メモ');
+    await userEvent.click(within(card).getByRole('button', { name: /クリアする/ }));
+    expect(screen.getByText(/第1進化への進み \d+% → \d+%/)).toBeVisible();
+    expect(store.getState().questRecords[first.id]?.status).toBe('done');
+    expect(screen.getAllByText(/第1進化まで あと1件/).length).toBeGreaterThan(0);
   });
 });

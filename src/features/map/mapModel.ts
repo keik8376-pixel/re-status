@@ -7,7 +7,6 @@
  */
 import type { Diagnosis, Quests, RouteId, Routes, Taxonomy } from '../../data/schemas.ts';
 import {
-  appraise,
   priorities,
   routeProgress,
   type RouteFit,
@@ -17,7 +16,9 @@ import type { IsoDate } from '../../domain/date.ts';
 import { average, roundHalfUp } from '../../domain/math.ts';
 import { daysLeft, emptyRecord, nextActions } from '../../domain/quests.ts';
 import type { AppState, ChapterEntry } from '../../lib/appState.ts';
-import { shownAppraisal, skippedCount, skippedIn } from '../diagnosis/diagnosisModel.ts';
+import { shownAppraisal } from '../diagnosis/diagnosisModel.ts';
+import { evolution, grownAppraisal, levelsOf } from '../evolution/evolutionModel.ts';
+import { evolutionOf, type EvolutionStatus } from '../../domain/evolution.ts';
 
 export interface MapData {
   taxonomy: Taxonomy;
@@ -46,10 +47,14 @@ export interface RouteView {
   requiredSkills: RequiredSkillView[];
   /** The route's next open quest: its next checkpoint on the map. */
   nextCheckpoint: { title: string; daysLeft: number } | null;
+  /** Where the user stands on this road's evolution tree (docs/21). Null before the appraisal. */
+  evolution: EvolutionStatus | null;
 }
 
 export interface MapModel {
   routes: RouteView[];
+  /** The appraised class, shown at the bottom of the evolution tree as where the user stands. */
+  hereLabel: string;
   chosenRouteId: RouteId | null;
   /** Newest first. */
   history: (ChapterEntry & { routeName: string })[];
@@ -58,18 +63,16 @@ export interface MapModel {
 const skillName = (taxonomy: Taxonomy, id: string) =>
   taxonomy.skills.find((s) => s.id === id)?.name ?? id;
 
-function appraisalOf(state: AppState, data: MapData) {
-  const shown = shownAppraisal(state);
-  return shown
-    ? appraise(shown.answers, data, skippedIn(shown))
-    : appraise(state.diagnosis.answers, data, skippedCount(state));
-}
+/** Skill values include what evidence has added (docs/21, principle 3). */
+const appraisalOf = (state: AppState, data: MapData) => grownAppraisal(state, data);
 
 export function buildMapModel(state: AppState, data: MapData, today: IsoDate): MapModel {
   const a = appraisalOf(state, data);
   const bestId = a.routeFits[0]?.routeId;
   const level = (id: string) => a.userSkills.find((s) => s.skillId === id)?.currentLevel ?? 0;
   const planStart = state.questPlanStart ?? today;
+  const appraised = shownAppraisal(state) !== null;
+  const levels = levelsOf(a);
 
   // Keep the data's route order on the map so roads do not move when answers change.
   const routes = data.routes.items.flatMap((route): RouteView[] => {
@@ -104,6 +107,9 @@ export function buildMapModel(state: AppState, data: MapData, today: IsoDate): M
               daysLeft: daysLeft(next.quest, next.record, planStart, today),
             }
           : null,
+        evolution: appraised
+          ? evolutionOf(route, chain, levels, evolution, data.quests.rules)
+          : null,
       },
     ];
   });
@@ -112,6 +118,7 @@ export function buildMapModel(state: AppState, data: MapData, today: IsoDate): M
     data.routes.items.find((r) => r.id === id)?.shortName ?? '';
   return {
     routes,
+    hereLabel: a.className,
     chosenRouteId: state.chosenRouteId,
     history: [...state.chapterHistory]
       .reverse()

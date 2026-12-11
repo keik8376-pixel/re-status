@@ -3,7 +3,6 @@
  * Only primary sources are shown (world.displayRule); the rest are counted, never displayed.
  */
 import type { Routes, Taxonomy, World } from '../../data/schemas.ts';
-import { appraise } from '../../domain/appraisal.ts';
 import {
   filterWorld,
   rankWorld,
@@ -12,7 +11,8 @@ import {
   type WorldFilter,
 } from '../../domain/world.ts';
 import type { AppState } from '../../lib/appState.ts';
-import { shownAppraisal, skippedIn } from '../diagnosis/diagnosisModel.ts';
+import { shownAppraisal } from '../diagnosis/diagnosisModel.ts';
+import { grownAppraisal } from '../evolution/evolutionModel.ts';
 import type { Diagnosis, Quests } from '../../data/schemas.ts';
 
 export interface WorldData {
@@ -56,7 +56,7 @@ export interface WorldModel {
 function context(state: AppState, data: WorldData) {
   const shown = shownAppraisal(state);
   if (!shown) return { topSkillIds: [] as string[], routeSkillIds: [] as string[] };
-  const a = appraise(shown.answers, data, skippedIn(shown));
+  const a = grownAppraisal(state, data);
   const routeId = state.chosenRouteId ?? a.routeFits[0]?.routeId ?? null;
   const route = data.routes.items.find((r) => r.id === routeId);
   return {

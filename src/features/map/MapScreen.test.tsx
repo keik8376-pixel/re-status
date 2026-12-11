@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { routes } from '../../data/index.ts';
+import { evolution, routes } from '../../data/index.ts';
 import { modelCases } from '../../data/modelCases.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
 import { renderWithStore } from '../../test/renderWithStore.tsx';
@@ -76,5 +76,26 @@ describe('MapScreen', () => {
       expect(within(first).getByText(axis)).toBeVisible();
     }
     expect(within(first).getByText('仮置き・出典未接続')).toBeVisible();
+  });
+
+  it('the road card shows the whole evolution tree: 最終真価 named from the start, the next stage with what it needs, the one beyond veiled', async () => {
+    renderWithStore(<MapScreen today={today} onStartDiagnosis={noop} />, {
+      ...diagnosed(),
+      chosenRouteId: 'deepen',
+    });
+    const tree = screen.getByRole('list', { name: /進化の道/ });
+    const [s1, s2, s3] = evolution.routes.deepen.stages;
+    expect(within(tree).getByText(s3.nameEn)).toBeVisible();
+    expect(within(tree).getByText(s3.nameJa)).toBeVisible();
+    expect(within(tree).getByText(/最終真価 ・ 目指す姿/)).toBeVisible();
+    expect(within(tree).getByText(s1.nameEn)).toBeVisible();
+    expect(within(tree).getByText(/^あと: /)).toBeVisible();
+    // 第2進化 is beyond the next stage: only its first letters show
+    expect(within(tree).queryByText(s2.nameEn)).toBeNull();
+    expect(within(tree).queryByText(s2.nameJa)).toBeNull();
+    expect(within(tree).getByText(new RegExp(`^${s2.nameEn.slice(0, 2)}`))).toBeVisible();
+    expect(within(tree).getByText('現在地')).toBeVisible();
+    await userEvent.click(screen.getByText('進化の条件'));
+    expect(screen.getByText(/到達や収入・昇進を約束するものではありません/)).toBeVisible();
   });
 });
