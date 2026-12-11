@@ -10,7 +10,6 @@ import gamificationJson from '../../data/gamification.json';
 import ledgerJson from '../../data/ledger.json';
 import questsJson from '../../data/quests.json';
 import routesJson from '../../data/routes.json';
-import modelCasesJson from '../../data/seed_model_cases.json';
 import taxonomyJson from '../../data/taxonomy.json';
 import worldJson from '../../data/world.json';
 import {
@@ -18,7 +17,6 @@ import {
   diagnosisSchema,
   gamificationSchema,
   ledgerSchema,
-  modelCasesSchema,
   questsSchema,
   routesSchema,
   taxonomySchema,
@@ -32,7 +30,6 @@ export const quests = questsSchema.parse(questsJson);
 export const catalog = catalogSchema.parse(catalogJson);
 export const world = worldSchema.parse(worldJson);
 export const gamification = gamificationSchema.parse(gamificationJson);
-export const modelCases = modelCasesSchema.parse(modelCasesJson);
 export const ledger = ledgerSchema.parse(ledgerJson);
 
 export type * from './schemas.ts';

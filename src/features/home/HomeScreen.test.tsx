@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { gamification, modelCases } from '../../data/index.ts';
+import { gamification } from '../../data/index.ts';
+import { modelCases } from '../../data/modelCases.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
 import { renderWithStore } from '../../test/renderWithStore.tsx';
 import { must } from '../../test/must.ts';

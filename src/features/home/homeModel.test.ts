@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { diagnosis, gamification, modelCases, quests, routes, taxonomy } from '../../data/index.ts';
+import { diagnosis, gamification, quests, routes, taxonomy } from '../../data/index.ts';
+import { modelCases } from '../../data/modelCases.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
 import { appraise } from '../../domain/appraisal.ts';

@@ -1,17 +1,8 @@
 // @vitest-environment node
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  catalog,
-  diagnosis,
-  gamification,
-  ledger,
-  modelCases,
-  quests,
-  routes,
-  taxonomy,
-  world,
-} from './index.ts';
+import { catalog, diagnosis, gamification, ledger, quests, routes, taxonomy, world } from './index.ts';
+import { modelCases } from './modelCases.ts';
 import { devBusiness, devDesign, devRisks } from './dev.ts';
 import { ROUTE_IDS } from './schemas.ts';
 

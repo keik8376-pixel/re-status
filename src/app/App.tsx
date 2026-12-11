@@ -3,6 +3,7 @@ import { Icon } from '../components/Icon.tsx';
 import { toIsoDate } from '../domain/date.ts';
 import { DiagnosisScreen } from '../features/diagnosis/DiagnosisScreen.tsx';
 import { HomeScreen } from '../features/home/HomeScreen.tsx';
+import { MapScreen } from '../features/map/MapScreen.tsx';
 import { useAppStore } from '../lib/appStoreContext.ts';
 import styles from './App.module.css';
 import { TABS, type TabId } from './tabs.ts';
@@ -43,6 +44,8 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
             onStartDiagnosis={() => setOverlay('diagnosis')}
             onOpenQuest={() => setTab('quest')}
           />
+        ) : tab === 'map' ? (
+          <MapScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
         ) : (
           <section aria-labelledby="tab-heading">
             <h2 id="tab-heading">{current.label}</h2>
