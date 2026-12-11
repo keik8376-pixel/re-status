@@ -30,4 +30,17 @@ describe('App shell', () => {
     await userEvent.click(screen.getByRole('button', { name: '鑑定をはじめる' }));
     expect(await screen.findByRole('heading', { level: 2, name: /いまの職業/ })).toBeVisible();
   });
+
+  it('the notebook opens from the header; developer screens open from it in a dev build', async () => {
+    renderWithStore(<App today="2026-12-11" />);
+    await userEvent.click(screen.getByRole('button', { name: '手帳' }));
+    expect(await screen.findByRole('heading', { name: '冒険の手帳' })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'リスク' }));
+    expect(await screen.findByRole('heading', { name: /リスク/ })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: '手帳へ' }));
+    await userEvent.click(screen.getByRole('button', { name: '収益設計' }));
+    expect(await screen.findByText(/利害一致の平均/)).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'ホーム' }));
+    expect(screen.queryByRole('heading', { name: '冒険の手帳' })).toBeNull();
+  });
 });

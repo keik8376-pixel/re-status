@@ -606,18 +606,57 @@ export const ledgerSchema = z.strictObject({
 
 // ---------- developer-only ----------
 const devMeta = meta({ audience: z.literal('developer') });
+const titledBody = z.strictObject({ title: text, body: text });
+const fivePoint = z.number().int().min(1).max(5);
 export const devBusinessSchema = z.looseObject({
   meta: devMeta,
-  revenueOptions: z.array(z.looseObject({ id, name: text })),
+  framework: z.array(titledBody),
+  revenueOptions: z.array(
+    z.strictObject({
+      id,
+      name: text,
+      payer: text,
+      unit: text,
+      /** Hypotheses on a 5-point scale, not measurements. */
+      fit: fivePoint,
+      alignment: fivePoint,
+      fitLabel: text,
+      alignmentLabel: text,
+      phase: text,
+      verdict: text,
+      risk: text,
+    }),
+  ),
+  phases: z.array(z.strictObject({ phase: text, title: text, body: text, kpi: text })),
+  defaultSelectedIds: z.array(id),
+  portfolioRules: z.array(text),
+  principles: z.array(text),
 });
 export const devRisksSchema = z.looseObject({
   meta: devMeta,
   disclaimer: text,
+  categories: z.array(z.strictObject({ id, label: text })),
+  principles: z.array(titledBody),
   // 8 of 19 items have no source in the export (reported 2026-12-11); add sources, never invent them.
-  items: z.array(z.looseObject({ id, title: text, sourceUrl: url.optional() })),
-  gates: z.array(
-    z.looseObject({ phase: text, items: z.array(z.strictObject({ id, label: text })) }),
+  items: z.array(
+    z.strictObject({
+      id,
+      category: id,
+      title: text,
+      severity: z.enum(['高', '中', '低']),
+      timing: text,
+      issue: text,
+      impact: text,
+      measures: z.array(text),
+      residual: text.optional(),
+      sourceLabel: text.optional(),
+      sourceUrl: url.optional(),
+    }),
   ),
+  gates: z.array(
+    z.strictObject({ phase: text, title: text, items: z.array(z.strictObject({ id, label: text })) }),
+  ),
+  biggestIssues: z.array(text),
 });
 export const devDesignSchema = z.looseObject({
   meta: devMeta,
@@ -637,3 +676,5 @@ export type World = z.infer<typeof worldSchema>;
 export type Gamification = z.infer<typeof gamificationSchema>;
 export type ModelCases = z.infer<typeof modelCasesSchema>;
 export type Ledger = z.infer<typeof ledgerSchema>;
+export type DevBusiness = z.infer<typeof devBusinessSchema>;
+export type DevRisks = z.infer<typeof devRisksSchema>;

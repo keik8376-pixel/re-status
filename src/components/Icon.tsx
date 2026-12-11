@@ -13,6 +13,7 @@ const PATHS = {
   moon: 'M20 14A8 8 0 1110 4a6 6 0 0010 10z',
   chevron: 'M9 6l6 6-6 6',
   bookmark: 'M7 4h10v16l-5-4-5 4z',
+  notebook: 'M6 3h11a1 1 0 011 1v16a1 1 0 01-1 1H6zM6 3v18M9 7h6M9 11h6',
   external: 'M14 4h6v6M20 4l-9 9M18 14v6H4V6h6',
   plus: 'M12 5v14M5 12h14',
   medal:

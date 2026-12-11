@@ -3,13 +3,25 @@
  * subscribers (used by React through useSyncExternalStore in ./AppStateProvider.tsx).
  */
 import type { AppState } from './appState.ts';
-import { loadState, saveState, type KeyValueStore, type LoadResult } from './storage.ts';
+import {
+  deleteAllData,
+  loadState,
+  saveState,
+  type KeyValueStore,
+  type LoadResult,
+  type SaveResult,
+} from './storage.ts';
 
 export interface AppStore {
   getState(): AppState;
   update(updater: (state: AppState) => AppState): void;
   /** Replace everything (import, or after deleting all data). */
   replace(state: AppState): void;
+  /**
+   * Deletes everything this app stored on the device and starts over in memory. Nothing is
+   * written back until the next change.
+   */
+  deleteAll(): SaveResult;
   subscribe(listener: () => void): () => void;
   /** How the state was loaded at start-up. */
   readonly loadResult: LoadResult;
@@ -43,6 +55,15 @@ export function createAppStore(options: {
     getState: () => state,
     update: (updater) => commit(updater(state)),
     replace: (next) => commit(next),
+    deleteAll: () => {
+      const result = deleteAllData(options.store);
+      if (result.ok) {
+        state = options.fallback();
+        saveError = null;
+        listeners.forEach((l) => l());
+      }
+      return result;
+    },
     subscribe: (listener) => {
       listeners.add(listener);
       return () => listeners.delete(listener);

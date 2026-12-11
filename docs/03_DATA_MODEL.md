@@ -113,4 +113,6 @@ investmentPriority =
 - 型とスキーマ: `src/lib/appState.ts`。鑑定の回答と途中位置、問ごとの回答／とばしの記録（schemaVersion 2 で追加）、目指すルート、章の更新履歴（任意の理由メモ）、HP（数値の自己申告のみ）、計画開始日、クエストごとの記録（状態・手順チェック・証拠メモ・延長日数・完了日）、自作クエスト、保存したおすすめ、チェックイン日、開発者向け画面の選択
 - 保存: `src/lib/storage.ts`。localStorage の `re-status:state` に { schemaVersion, savedAt, state }。形式変更時は MIGRATIONS に変換関数を追加する。読めないデータは `re-status:state:unreadable-backup` に退避する
 - 書き出し／読み込み: `kind: re-status-user-data` のJSON。読み込みは検証のみ行い、置き換えは画面で確認してから行う
-- 全削除: 上記2キーを削除する
+- 全削除: 上記2キーを削除する。削除後は初期状態で表示し、次に何か記録するまで保存しない（store.deleteAll）
+- 鑑定のやり直し（2026-12-11、作業9）: diagnosis の currentStep を0、responses を空、completedAt を null に戻し、answers は前回のまま残す（最初の選択として表示）。ほかの記録は変えない
+- 開発者向け（dev.businessSelectedIds / riskGateIds）: 収益の選択が空なら business.defaultSelectedIds を表示に使う

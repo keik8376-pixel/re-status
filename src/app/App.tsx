@@ -5,8 +5,9 @@ import { HomeScreen } from '../features/home/HomeScreen.tsx';
 import { useAppStore } from '../lib/appStoreContext.ts';
 import styles from './App.module.css';
 import { TABS, type TabId } from './tabs.ts';
+import type { DevView } from '../features/notebook/NotebookScreen.tsx';
 
-type Overlay = 'diagnosis' | null;
+type Overlay = 'diagnosis' | 'notebook' | { dev: DevView } | null;
 
 // Home loads with the app; every other screen loads the first time it is opened (keeps the
 // first download small). Named exports are mapped to the default export React.lazy expects.
@@ -19,6 +20,16 @@ const MapScreen = lazy(() =>
 const CodexScreen = lazy(() =>
   import('../features/codex/CodexScreen.tsx').then((m) => ({ default: m.CodexScreen })),
 );
+const NotebookScreen = lazy(() =>
+  import('../features/notebook/NotebookScreen.tsx').then((m) => ({ default: m.NotebookScreen })),
+);
+/**
+ * 収益・リスク are developer-only (docs/17 §5): reachable only in a development build. In a
+ * production build import.meta.env.DEV is false, so this import is dropped from the bundle.
+ */
+const DevScreen = import.meta.env.DEV
+  ? lazy(() => import('../features/dev/DevScreen.tsx').then((m) => ({ default: m.DevScreen })))
+  : null;
 const QuestScreen = lazy(() =>
   import('../features/quest/QuestScreen.tsx').then((m) => ({ default: m.QuestScreen })),
 );
@@ -56,11 +67,29 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
     <div className={styles.shell}>
       <header className={styles.header}>
         <h1 className={styles.title}>RE:STATUS</h1>
+        <button
+          type="button"
+          className={styles.notebookButton}
+          aria-pressed={overlay !== null && overlay !== 'diagnosis'}
+          onClick={() => setOverlay('notebook')}
+        >
+          <Icon name="notebook" size={20} />
+          手帳
+        </button>
       </header>
       <main className={styles.main}>
         <StorageNotice />
         <Suspense fallback={<Loading />}>
-          {overlay === 'diagnosis' ? (
+          {overlay !== null && typeof overlay === 'object' && DevScreen ? (
+            <DevScreen view={overlay.dev} onBack={() => setOverlay('notebook')} />
+          ) : overlay === 'notebook' ? (
+            <NotebookScreen
+              today={today}
+              onClose={() => setOverlay(null)}
+              onStartDiagnosis={() => setOverlay('diagnosis')}
+              onOpenDev={DevScreen ? (view) => setOverlay({ dev: view }) : undefined}
+            />
+          ) : overlay === 'diagnosis' ? (
             <DiagnosisScreen
               today={today}
               onClose={() => setOverlay(null)}

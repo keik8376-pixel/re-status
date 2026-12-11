@@ -1,0 +1,164 @@
+/* 冒険の手帳: re-appraisal and the user's own data. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  color: var(--color-parchment);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.label {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+.text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.message {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: 3px solid var(--color-teal);
+  background: rgba(63, 184, 166, 0.08);
+  font-size: 0.85rem;
+}
+
+.summary {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: 0.85rem;
+}
+
+.summary dt {
+  color: var(--color-text-muted);
+}
+
+.summary dd {
+  margin: 0;
+  font-family: var(--font-number);
+  text-align: right;
+}
+
+.dataActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.file {
+  display: none;
+}
+
+.primary,
+.secondary,
+.danger {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.primary {
+  border: 0;
+  background: var(--color-gold);
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.secondary {
+  border: 1px solid var(--color-gold-soft);
+  background: transparent;
+  color: var(--color-text);
+}
+
+/* Deleting is irreversible: plain and clearly labelled, not alarming. */
+.danger {
+  border: 1px solid var(--color-parchment);
+  background: var(--color-parchment);
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.deleteLink {
+  grid-column: 1 / -1;
+  min-height: var(--tap-min);
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.deleteLink:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px dashed var(--color-gold-soft);
+  border-radius: var(--radius-md);
+}
+
+.confirmActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.primary:focus-visible,
+.secondary:focus-visible,
+.danger:focus-visible,
+.deleteLink:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+}
