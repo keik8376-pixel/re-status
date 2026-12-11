@@ -77,3 +77,10 @@
   font-size: 0.8rem;
   color: var(--color-placeholder);
 }
+
+.loading {
+  margin: var(--space-6) 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}

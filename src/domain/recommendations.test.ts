@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { catalog, diagnosis, quests, routes, taxonomy } from '../data/index.ts';
+import { diagnosis, quests, routes, taxonomy } from '../data/index.ts';
+import { catalog } from '../data/catalog.ts';
 import { modelCases } from '../data/modelCases.ts';
 import { appraise, priorities, type AppraisalData } from './appraisal.ts';
 import {

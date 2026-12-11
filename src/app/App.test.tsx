@@ -19,4 +19,15 @@ describe('App shell', () => {
     expect(screen.getByRole('button', { name: '世界' })).toHaveAttribute('aria-current', 'page');
     expect(screen.getByRole('heading', { level: 2, name: '世界' })).toBeInTheDocument();
   });
+
+  it('screens other than home load when first opened', async () => {
+    renderWithStore(<App today="2026-12-11" />);
+    await userEvent.click(screen.getByRole('button', { name: 'マップ' }));
+    expect(await screen.findByRole('heading', { name: '地図はまだ白紙です' })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'クエスト' }));
+    expect(await screen.findByRole('heading', { name: '掲示板はまだ空です' })).toBeVisible();
+    await userEvent.click(screen.getByRole('button', { name: 'ホーム' }));
+    await userEvent.click(screen.getByRole('button', { name: '鑑定をはじめる' }));
+    expect(await screen.findByRole('heading', { level: 2, name: /いまの職業/ })).toBeVisible();
+  });
 });

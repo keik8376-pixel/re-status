@@ -1,15 +1,32 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { Icon } from '../components/Icon.tsx';
 import { toIsoDate } from '../domain/date.ts';
-import { DiagnosisScreen } from '../features/diagnosis/DiagnosisScreen.tsx';
 import { HomeScreen } from '../features/home/HomeScreen.tsx';
-import { MapScreen } from '../features/map/MapScreen.tsx';
-import { QuestScreen } from '../features/quest/QuestScreen.tsx';
 import { useAppStore } from '../lib/appStoreContext.ts';
 import styles from './App.module.css';
 import { TABS, type TabId } from './tabs.ts';
 
 type Overlay = 'diagnosis' | null;
+
+// Home loads with the app; every other screen loads the first time it is opened (keeps the
+// first download small). Named exports are mapped to the default export React.lazy expects.
+const DiagnosisScreen = lazy(() =>
+  import('../features/diagnosis/DiagnosisScreen.tsx').then((m) => ({ default: m.DiagnosisScreen })),
+);
+const MapScreen = lazy(() =>
+  import('../features/map/MapScreen.tsx').then((m) => ({ default: m.MapScreen })),
+);
+const QuestScreen = lazy(() =>
+  import('../features/quest/QuestScreen.tsx').then((m) => ({ default: m.QuestScreen })),
+);
+
+function Loading() {
+  return (
+    <p className={styles.loading} role="status">
+      ひらいています…
+    </p>
+  );
+}
 
 function StorageNotice() {
   const store = useAppStore();
@@ -39,32 +56,34 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
       </header>
       <main className={styles.main}>
         <StorageNotice />
-        {overlay === 'diagnosis' ? (
-          <DiagnosisScreen today={today} onClose={() => setOverlay(null)} />
-        ) : tab === 'home' ? (
-          <HomeScreen
-            today={today}
-            onStartDiagnosis={() => setOverlay('diagnosis')}
-            onOpenQuest={(questId) => {
-              setOpenQuestId(questId);
-              setTab('quest');
-            }}
-          />
-        ) : tab === 'map' ? (
-          <MapScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
-        ) : tab === 'quest' ? (
-          <QuestScreen
-            key={openQuestId ?? 'board'}
-            today={today}
-            initialOpenId={openQuestId}
-            onStartDiagnosis={() => setOverlay('diagnosis')}
-          />
-        ) : (
-          <section aria-labelledby="tab-heading">
-            <h2 id="tab-heading">{current.label}</h2>
-            <p>準備中</p>
-          </section>
-        )}
+        <Suspense fallback={<Loading />}>
+          {overlay === 'diagnosis' ? (
+            <DiagnosisScreen today={today} onClose={() => setOverlay(null)} />
+          ) : tab === 'home' ? (
+            <HomeScreen
+              today={today}
+              onStartDiagnosis={() => setOverlay('diagnosis')}
+              onOpenQuest={(questId) => {
+                setOpenQuestId(questId);
+                setTab('quest');
+              }}
+            />
+          ) : tab === 'map' ? (
+            <MapScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
+          ) : tab === 'quest' ? (
+            <QuestScreen
+              key={openQuestId ?? 'board'}
+              today={today}
+              initialOpenId={openQuestId}
+              onStartDiagnosis={() => setOverlay('diagnosis')}
+            />
+          ) : (
+            <section aria-labelledby="tab-heading">
+              <h2 id="tab-heading">{current.label}</h2>
+              <p>準備中</p>
+            </section>
+          )}
+        </Suspense>
       </main>
       <nav className={styles.nav} aria-label="メインメニュー">
         <ul className={styles.navList}>

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { world } from '../data/index.ts';
+import { world } from '../data/world.ts';
 import { filterWorld, rankWorld } from './world.ts';
 
 describe('world relevance', () => {
