@@ -32,6 +32,11 @@ export const appStateSchema = z.strictObject({
     answers: answersSchema,
     /** Index of the question to resume from while the diagnosis is in progress. */
     currentStep: z.int().nonnegative(),
+    /**
+     * How each question was left, by question id: answered, or skipped (each skip lowers the
+     * confidence until answered). Absent = not reached yet.
+     */
+    responses: z.record(z.string(), z.enum(['answered', 'skipped'])),
     completedAt: isoDate.nullable(),
   }),
   chosenRouteId: routeId.nullable(),
@@ -61,7 +66,12 @@ export interface StateDefaults {
 
 export function initialState(defaults: StateDefaults): AppState {
   return {
-    diagnosis: { answers: { ...defaults.answers }, currentStep: 0, completedAt: null },
+    diagnosis: {
+      answers: { ...defaults.answers },
+      currentStep: 0,
+      responses: {},
+      completedAt: null,
+    },
     chosenRouteId: null,
     chapterHistory: [],
     hp: defaults.hp,

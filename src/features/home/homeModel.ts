@@ -13,6 +13,7 @@ import type {
 } from '../../data/schemas.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { appraise } from '../../domain/appraisal.ts';
+import { isInProgress } from '../diagnosis/diagnosisModel.ts';
 import type { IsoDate } from '../../domain/date.ts';
 import {
   checkinExp,
@@ -68,6 +69,8 @@ export interface HomeModel {
   /** Title of the quest that comes after today's, for 「明日の予告」. */
   tomorrowTitle: string | null;
   needsDiagnosis: boolean;
+  /** Question number to resume the diagnosis from, when it was started but not finished. */
+  diagnosisResumeAt: number | null;
 }
 
 export function allQuests(state: AppState, quests: Quests): Quest[] {
@@ -138,6 +141,7 @@ export function buildHomeModel(state: AppState, data: HomeData, today: IsoDate):
     today: todayQuest,
     tomorrowTitle,
     needsDiagnosis: !state.diagnosis.completedAt,
+    diagnosisResumeAt: isInProgress(state) ? state.diagnosis.currentStep + 1 : null,
   };
 }
 

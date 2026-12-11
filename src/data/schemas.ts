@@ -242,6 +242,12 @@ export const diagnosisSchema = z.strictObject({
       labels: z.array(z.strictObject({ min: z.number(), label: text })),
       rule: text,
       capNote: text,
+      skip: z.strictObject({
+        perSkipped: z.number().nonnegative(),
+        min: z.number(),
+        rule: text,
+        note: text,
+      }),
     }),
   }),
 });

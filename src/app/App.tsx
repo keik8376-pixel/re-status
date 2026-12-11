@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Icon } from '../components/Icon.tsx';
 import { toIsoDate } from '../domain/date.ts';
+import { DiagnosisScreen } from '../features/diagnosis/DiagnosisScreen.tsx';
 import { HomeScreen } from '../features/home/HomeScreen.tsx';
 import { useAppStore } from '../lib/appStoreContext.ts';
 import styles from './App.module.css';
@@ -35,13 +36,7 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
       <main className={styles.main}>
         <StorageNotice />
         {overlay === 'diagnosis' ? (
-          <section aria-labelledby="diagnosis-heading">
-            <h2 id="diagnosis-heading">これまでの道のり鑑定</h2>
-            <p>準備中</p>
-            <button type="button" className={styles.back} onClick={() => setOverlay(null)}>
-              もどる
-            </button>
-          </section>
+          <DiagnosisScreen today={today} onClose={() => setOverlay(null)} />
         ) : tab === 'home' ? (
           <HomeScreen
             today={today}

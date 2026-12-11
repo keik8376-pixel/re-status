@@ -229,6 +229,14 @@ export function migrate(x) {
         labels: sc.confidence.labels,
         rule: sc.confidence.formula,
         capNote: sc.confidence.capNote,
+        // Not in the export (added 2026-12-11, 作業5): docs/09 §2.1 asks that skipped questions
+        // lower the confidence. Placeholder coefficient, like every other one here.
+        skip: {
+          perSkipped: 3,
+          min: 0,
+          rule: 'max(0, 上記の値 − 飛ばした問の数×3)',
+          note: '飛ばした問の数だけ確からしさを下げる（仮置き、2026-12-11 追加）。証拠の問を飛ばした場合は証拠0（自己申告のみ）として計算する。',
+        },
       },
     },
   };

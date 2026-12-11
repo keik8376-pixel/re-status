@@ -92,11 +92,17 @@ export function HomeScreen({
         {model.needsDiagnosis && !model.today ? (
           <>
             <p className={styles.questTitle}>これまでの道のり鑑定</p>
-            <p className={styles.sub}>
-              {diagnosis.questions.length}問で、今の現在地と次の道を見ます
-            </p>
+            {model.diagnosisResumeAt === null ? (
+              <p className={styles.sub}>
+                {diagnosis.questions.length}問で、今の現在地と次の道を見ます
+              </p>
+            ) : (
+              <p className={styles.sub}>
+                {diagnosis.questions.length}問中 {model.diagnosisResumeAt}問目から再開できます
+              </p>
+            )}
             <button type="button" className={styles.primary} onClick={onStartDiagnosis}>
-              鑑定をはじめる
+              {model.diagnosisResumeAt === null ? '鑑定をはじめる' : 'つづきから'}
             </button>
           </>
         ) : model.today ? (

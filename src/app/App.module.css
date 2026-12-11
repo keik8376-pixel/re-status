@@ -77,12 +77,3 @@
   font-size: 0.8rem;
   color: var(--color-placeholder);
 }
-
-.back {
-  min-height: var(--tap-min);
-  padding: 0 var(--space-4);
-  border: var(--border-gold);
-  border-radius: var(--radius-sm);
-  background: transparent;
-  cursor: pointer;
-}

@@ -87,6 +87,15 @@ describe('principles', () => {
     expect(confidenceOf(maxed, diagnosis).value).toBe(74);
   });
 
+  it('each skipped question lowers the confidence, never below the floor', () => {
+    const c = diagnosis.scoring.confidence;
+    const full = confidenceOf(base, diagnosis).value;
+    expect(confidenceOf(base, diagnosis, 0).value).toBe(full);
+    expect(confidenceOf(base, diagnosis, 2).value).toBe(full - 2 * c.skip.perSkipped);
+    expect(confidenceOf(base, diagnosis, 100).value).toBe(c.skip.min);
+    expect(appraise(base, data, 2).confidence).toBe(full - 2 * c.skip.perSkipped);
+  });
+
   it('a low HP lowers feasibility rather than being ignored (rest is a valid answer)', () => {
     const skills = appraiseSkills(base, data);
     const tired = routeFits({ ...base, energy: 20 }, skills, data);

@@ -310,18 +310,24 @@ export function routeFits(
   return fits.sort((a, b) => b.score - a.score);
 }
 
+/**
+ * 確からしさ of the appraisal. Each skipped question lowers it (docs/09 §2.1); the skip
+ * coefficient is a placeholder like the rest. With nothing skipped this is the prototype formula.
+ */
 export function confidenceOf(
   answers: Answers,
   diagnosis: Diagnosis,
+  skippedCount = 0,
 ): { value: number; label: string } {
   const c = diagnosis.scoring.confidence;
-  const value = Math.min(
+  const full = Math.min(
     c.cap,
     c.base +
       answers.evidence * c.perEvidence +
       answers.strengths.length * c.perStrength +
       (answers.years ? c.yearsAnswered : 0),
   );
+  const value = Math.max(c.skip.min, full - skippedCount * c.skip.perSkipped);
   const label = c.labels.find((l) => value >= l.min)?.label ?? '';
   return { value, label };
 }
@@ -331,7 +337,7 @@ function byCurrentLevel(userSkills: readonly UserSkill[]): UserSkill[] {
   return [...userSkills].sort((a, b) => b.currentLevel - a.currentLevel);
 }
 
-export function appraise(answers: Answers, data: AppraisalData): Appraisal {
+export function appraise(answers: Answers, data: AppraisalData, skippedCount = 0): Appraisal {
   const { taxonomy, diagnosis } = data;
   const sc = diagnosis.scoring;
   const userSkills = appraiseSkills(answers, data);
@@ -355,7 +361,7 @@ export function appraise(answers: Answers, data: AppraisalData): Appraisal {
   const b = shortName(top2);
 
   const goal = answers.goal || 'undecided';
-  const confidence = confidenceOf(answers, diagnosis);
+  const confidence = confidenceOf(answers, diagnosis, skippedCount);
 
   return {
     className: fill(sc.templates.className, phrase(cat1?.id), phrase(cat2?.id)),

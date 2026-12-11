@@ -57,6 +57,15 @@ describe('save and load', () => {
     expect(result).toEqual({ status: 'loaded', state });
   });
 
+  it('migrates v1 data (before skipped questions were recorded) without losing records', () => {
+    const v1 = withRecords();
+    const diagnosisV1: Partial<AppState['diagnosis']> = { ...v1.diagnosis };
+    delete diagnosisV1.responses;
+    const text = JSON.stringify({ schemaVersion: 1, state: { ...v1, diagnosis: diagnosisV1 } });
+    const result = loadState(memoryStore({ [STORAGE_KEY]: text }), defaultState);
+    expect(result).toEqual({ status: 'loaded', state: v1 });
+  });
+
   it('stores a version and timestamp envelope', () => {
     const store = memoryStore();
     saveState(store, defaultState(), now);

@@ -24,7 +24,12 @@ function diagnosed(overrides: Partial<AppState> = {}): AppState {
   const s = defaultState();
   return {
     ...s,
-    diagnosis: { answers: sales.answers, currentStep: 13, completedAt: '2026-12-10' },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: '2026-12-10',
+    },
     hp: 60,
     ...overrides,
   };

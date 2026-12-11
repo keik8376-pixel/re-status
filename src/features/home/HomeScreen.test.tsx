@@ -13,7 +13,12 @@ const sales = must(modelCases.cases.find((c) => c.id === 'sales'));
 function diagnosedState() {
   return {
     ...defaultState(),
-    diagnosis: { answers: sales.answers, currentStep: 13, completedAt: '2026-12-10' },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: '2026-12-10',
+    },
     hp: 60,
   };
 }
@@ -33,6 +38,17 @@ describe('HomeScreen', () => {
     const card = screen.getByRole('region', { name: '今日やること' });
     await userEvent.click(within(card).getByRole('button', { name: '鑑定をはじめる' }));
     expect(onStart).toHaveBeenCalled();
+  });
+
+  it('a diagnosis left half-way is offered to resume from where it stopped', () => {
+    const s = defaultState();
+    renderWithStore(<HomeScreen today={today} onStartDiagnosis={noop} onOpenQuest={noop} />, {
+      ...s,
+      diagnosis: { ...s.diagnosis, currentStep: 4, responses: { occupation: 'answered' } },
+    });
+    const card = screen.getByRole('region', { name: '今日やること' });
+    expect(within(card).getByText(/5問目から再開できます/)).toBeVisible();
+    expect(within(card).getByRole('button', { name: 'つづきから' })).toBeVisible();
   });
 
   it('after the diagnosis, shows one quest and its next step; tapping advances it', async () => {

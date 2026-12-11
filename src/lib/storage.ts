@@ -9,7 +9,7 @@ import { appStateSchema, type AppState } from './appState.ts';
 
 export const STORAGE_KEY = 're-status:state';
 export const BACKUP_KEY = 're-status:state:unreadable-backup';
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 const EXPORT_KIND = 're-status-user-data';
 
 /** Minimal Storage interface, so tests and environments without localStorage can supply one. */
@@ -22,7 +22,14 @@ export interface KeyValueStore {
 /** Upgrades the stored `state` of version N to version N+1. Add one per schema change. */
 type Migration = (state: unknown) => unknown;
 const MIGRATIONS: Record<number, Migration> = {
-  // 1: (state) => ({ ...state, newField: default }),  // example for the v1 → v2 change
+  // v2 (2026-12-11): diagnosis.responses (answered / skipped per question). v1 had no diagnosis
+  // screen, so no question was answered or skipped through it.
+  1: (state) => {
+    if (!state || typeof state !== 'object') return state;
+    const s = state as { diagnosis?: unknown };
+    if (!s.diagnosis || typeof s.diagnosis !== 'object') return state;
+    return { ...s, diagnosis: { ...s.diagnosis, responses: {} } };
+  },
 };
 
 export type LoadResult =
