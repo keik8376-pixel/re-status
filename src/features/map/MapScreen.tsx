@@ -11,6 +11,7 @@ import {
   type RouteView,
   type SkillView,
 } from './mapModel.ts';
+import { shownAppraisal } from '../diagnosis/diagnosisModel.ts';
 import styles from './Map.module.css';
 
 const data: MapData = { taxonomy, diagnosis, routes, quests };
@@ -458,7 +459,7 @@ export function MapScreen({
   const state = useAppState();
   const [view, setView] = useState<'map' | 'status'>('map');
 
-  if (!state.diagnosis.completedAt) {
+  if (!shownAppraisal(state)) {
     return (
       <section className={styles.empty} aria-labelledby="map-empty-heading">
         <h2 id="map-empty-heading" className={styles.routeName}>

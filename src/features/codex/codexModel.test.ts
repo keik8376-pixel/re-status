@@ -26,7 +26,13 @@ const sales = must(modelCases.cases.find((c) => c.id === 'sales'));
 function diagnosed(overrides: Partial<AppState> = {}): AppState {
   return {
     ...defaultState(),
-    diagnosis: { answers: sales.answers, currentStep: 13, responses: {}, completedAt: today },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: today,
+      previous: null,
+    },
     hp: 60,
     ...overrides,
   };
@@ -115,7 +121,13 @@ describe('top picks spread their reason types', () => {
     const { reasonCandidates, reasonLine, SPREAD_CLOSE_POINTS } = await import('./reasonCopy.ts');
     for (const mc of modelCases.cases) {
       const s = diagnosed({
-        diagnosis: { answers: mc.answers, currentStep: 13, responses: {}, completedAt: today },
+        diagnosis: {
+          answers: mc.answers,
+          currentStep: 13,
+          responses: {},
+          completedAt: today,
+          previous: null,
+        },
       });
       const ctx = recommendationContext(s, data);
       const m = must(buildCodex(s, data));

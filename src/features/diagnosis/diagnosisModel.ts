@@ -73,11 +73,33 @@ export function flowProgress(state: AppState, diagnosis: Diagnosis): FlowProgres
 
 /** True while a diagnosis has been started but not finished (the home offers to resume it). */
 export function isInProgress(state: AppState): boolean {
+  const d = state.diagnosis;
   return (
-    state.diagnosis.completedAt === null &&
-    (state.diagnosis.currentStep > 0 || Object.keys(state.diagnosis.responses).length > 0)
+    d.completedAt === null &&
+    (d.currentStep > 0 || Object.keys(d.responses).length > 0 || d.previous !== null)
   );
 }
+
+export interface Appraisal {
+  answers: AppState['diagnosis']['answers'];
+  responses: AppState['diagnosis']['responses'];
+  completedAt: string;
+}
+
+/**
+ * The appraisal the screens show: the finished one, or during a re-appraisal the previous one
+ * until the new one is finished. Null before the first diagnosis is finished.
+ */
+export function shownAppraisal(state: AppState): Appraisal | null {
+  const d = state.diagnosis;
+  if (d.completedAt !== null) {
+    return { answers: d.answers, responses: d.responses, completedAt: d.completedAt };
+  }
+  return d.previous;
+}
+
+export const skippedIn = (a: Pick<Appraisal, 'responses'>) =>
+  Object.values(a.responses).filter((r) => r === 'skipped').length;
 
 // ---------- actions ----------
 
@@ -123,7 +145,13 @@ function advance(state: AppState, index: number, diagnosis: Diagnosis, today: Is
     const next = index + 1;
     return {
       ...state,
-      diagnosis: { ...d, currentStep: next, completedAt: next >= total ? today : null },
+      diagnosis: {
+        ...d,
+        currentStep: next,
+        completedAt: next >= total ? today : null,
+        // Once finished, the new appraisal replaces the one kept during the re-appraisal.
+        previous: next >= total ? null : d.previous,
+      },
     };
   }
   const nextSkipped = questions.findIndex((q, i) => i > index && d.responses[q.id] === 'skipped');

@@ -13,7 +13,13 @@ const noop = () => undefined;
 const mc = must(modelCases.cases[0]);
 const appraised: AppState = {
   ...defaultState(),
-  diagnosis: { answers: mc.answers, currentStep: 13, responses: {}, completedAt: '2026-12-01' },
+  diagnosis: {
+    answers: mc.answers,
+    currentStep: 13,
+    responses: {},
+    completedAt: '2026-12-01',
+    previous: null,
+  },
   checkins: ['2026-12-10'],
 };
 

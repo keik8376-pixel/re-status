@@ -20,6 +20,7 @@ function diagnosed(overrides: Partial<AppState> = {}): AppState {
       currentStep: 13,
       responses: {},
       completedAt: '2026-12-10',
+      previous: null,
     },
     ...overrides,
   };

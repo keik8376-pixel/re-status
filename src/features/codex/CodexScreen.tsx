@@ -12,6 +12,7 @@ import {
   type CodexItem,
 } from './codexModel.ts';
 import styles from './Codex.module.css';
+import { shownAppraisal } from '../diagnosis/diagnosisModel.ts';
 
 const data: CodexData = { taxonomy, diagnosis, routes, quests, catalog, gamification };
 
@@ -217,7 +218,7 @@ export function CodexScreen({
       </div>
       {view === 'titles' ? (
         <Titles today={today} />
-      ) : state.diagnosis.completedAt ? (
+      ) : shownAppraisal(state) ? (
         <Recommendations today={today} />
       ) : (
         <section className={styles.empty} aria-labelledby="codex-empty-heading">

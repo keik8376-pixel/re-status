@@ -31,7 +31,13 @@ function onDeepen(overrides: Partial<AppState> = {}): AppState {
   const s = defaultState();
   return {
     ...s,
-    diagnosis: { answers: sales.answers, currentStep: 13, responses: {}, completedAt: today },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: today,
+      previous: null,
+    },
     chosenRouteId: 'deepen',
     ...overrides,
   };

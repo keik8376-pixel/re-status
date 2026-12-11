@@ -25,7 +25,7 @@ import {
   type RecommendationContext,
 } from '../../domain/recommendations.ts';
 import type { AppState } from '../../lib/appState.ts';
-import { skippedCount } from '../diagnosis/diagnosisModel.ts';
+import { shownAppraisal, skippedCount, skippedIn } from '../diagnosis/diagnosisModel.ts';
 import { reasonLine, spreadLines, type ReasonLine } from './reasonCopy.ts';
 
 export interface CodexData {
@@ -58,8 +58,9 @@ export interface CodexModel {
  * move back while the user is tired now (docs/19 §4).
  */
 export function recommendationContext(state: AppState, data: CodexData): RecommendationContext {
-  const answers = { ...state.diagnosis.answers, energy: state.hp };
-  const a = appraise(answers, data, skippedCount(state));
+  const shown = shownAppraisal(state);
+  const answers = { ...(shown?.answers ?? state.diagnosis.answers), energy: state.hp };
+  const a = appraise(answers, data, shown ? skippedIn(shown) : skippedCount(state));
   return {
     answers,
     userSkills: a.userSkills,
@@ -93,7 +94,7 @@ function view(
 
 /** Null before the diagnosis: there is nothing to rank against yet. */
 export function buildCodex(state: AppState, data: CodexData): CodexModel | null {
-  if (!state.diagnosis.completedAt) return null;
+  if (!shownAppraisal(state)) return null;
   const ctx = recommendationContext(state, data);
   const ranked = rankCatalog(data.catalog, ctx);
   const top = libraryTopPicks(ranked, data.catalog);

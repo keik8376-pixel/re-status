@@ -14,6 +14,7 @@ const lived: AppState = {
     currentStep: 13,
     responses: { occupation: 'answered', energy: 'skipped' },
     completedAt: '2026-12-01',
+    previous: null,
   },
   chosenRouteId: 'cross',
   chapterHistory: [
@@ -47,7 +48,17 @@ describe('restartDiagnosis', () => {
       currentStep: 0,
       responses: {},
       completedAt: null,
+      previous: {
+        answers: mc.answers,
+        responses: { occupation: 'answered', energy: 'skipped' },
+        completedAt: '2026-12-01',
+      },
     });
+  });
+
+  it('restarting again mid-way keeps the last finished appraisal', () => {
+    const once = restartDiagnosis(lived);
+    expect(restartDiagnosis(once).diagnosis.previous).toEqual(once.diagnosis.previous);
   });
 
   it('keeps quest records, the chosen route, the chapter history and everything else', () => {

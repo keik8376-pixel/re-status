@@ -17,7 +17,7 @@ import type { IsoDate } from '../../domain/date.ts';
 import { average, roundHalfUp } from '../../domain/math.ts';
 import { daysLeft, emptyRecord, nextActions } from '../../domain/quests.ts';
 import type { AppState, ChapterEntry } from '../../lib/appState.ts';
-import { skippedCount } from '../diagnosis/diagnosisModel.ts';
+import { shownAppraisal, skippedCount, skippedIn } from '../diagnosis/diagnosisModel.ts';
 
 export interface MapData {
   taxonomy: Taxonomy;
@@ -59,7 +59,10 @@ const skillName = (taxonomy: Taxonomy, id: string) =>
   taxonomy.skills.find((s) => s.id === id)?.name ?? id;
 
 function appraisalOf(state: AppState, data: MapData) {
-  return appraise(state.diagnosis.answers, data, skippedCount(state));
+  const shown = shownAppraisal(state);
+  return shown
+    ? appraise(shown.answers, data, skippedIn(shown))
+    : appraise(state.diagnosis.answers, data, skippedCount(state));
 }
 
 export function buildMapModel(state: AppState, data: MapData, today: IsoDate): MapModel {
@@ -127,7 +130,7 @@ export function chooseRoute(
   note?: string,
 ): AppState {
   if (state.chosenRouteId === routeId) return state;
-  const { lifeStage, values, goal } = state.diagnosis.answers;
+  const { lifeStage, values, goal } = (shownAppraisal(state) ?? state.diagnosis).answers;
   const trimmed = note?.trim();
   const entry: ChapterEntry = {
     date: today,

@@ -11,9 +11,15 @@ import type { AppState } from '../../lib/appState.ts';
  * history are kept (docs/11 §3: 変更は失敗ではない、実績は引き継ぐ).
  */
 export function restartDiagnosis(state: AppState): AppState {
+  const d = state.diagnosis;
+  // Keep the finished appraisal for the other screens until the new one is finished.
+  const previous =
+    d.completedAt !== null
+      ? { answers: d.answers, responses: d.responses, completedAt: d.completedAt }
+      : d.previous;
   return {
     ...state,
-    diagnosis: { ...state.diagnosis, currentStep: 0, responses: {}, completedAt: null },
+    diagnosis: { ...d, currentStep: 0, responses: {}, completedAt: null, previous },
   };
 }
 
@@ -32,7 +38,7 @@ export interface DataSummary {
 export function summarize(state: AppState, routes: Routes): DataSummary {
   const records = Object.values(state.questRecords);
   return {
-    appraisedAt: state.diagnosis.completedAt,
+    appraisedAt: state.diagnosis.completedAt ?? state.diagnosis.previous?.completedAt ?? null,
     routeName: routes.items.find((r) => r.id === state.chosenRouteId)?.shortName ?? null,
     cleared: records.filter((r) => r.status === 'done').length,
     evidence: records.filter((r) => r.evidence.trim() !== '').length,

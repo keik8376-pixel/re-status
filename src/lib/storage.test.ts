@@ -61,9 +61,19 @@ describe('save and load', () => {
     const v1 = withRecords();
     const diagnosisV1: Partial<AppState['diagnosis']> = { ...v1.diagnosis };
     delete diagnosisV1.responses;
+    delete diagnosisV1.previous;
     const text = JSON.stringify({ schemaVersion: 1, state: { ...v1, diagnosis: diagnosisV1 } });
     const result = loadState(memoryStore({ [STORAGE_KEY]: text }), defaultState);
     expect(result).toEqual({ status: 'loaded', state: v1 });
+  });
+
+  it('migrates v2 data (before re-appraisal kept the previous result) without losing records', () => {
+    const v2 = withRecords();
+    const diagnosisV2: Partial<AppState['diagnosis']> = { ...v2.diagnosis };
+    delete diagnosisV2.previous;
+    const text = JSON.stringify({ schemaVersion: 2, state: { ...v2, diagnosis: diagnosisV2 } });
+    const result = loadState(memoryStore({ [STORAGE_KEY]: text }), defaultState);
+    expect(result).toEqual({ status: 'loaded', state: v2 });
   });
 
   it('stores a version and timestamp envelope', () => {

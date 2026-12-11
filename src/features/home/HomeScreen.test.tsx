@@ -19,6 +19,7 @@ function diagnosedState() {
       currentStep: 13,
       responses: {},
       completedAt: '2026-12-10',
+      previous: null,
     },
     hp: 60,
   };

@@ -15,7 +15,13 @@ const first = must(quests.chains.deepen[0]);
 function onDeepen() {
   return {
     ...defaultState(),
-    diagnosis: { answers: sales.answers, currentStep: 13, responses: {}, completedAt: today },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: today,
+      previous: null,
+    },
     chosenRouteId: 'deepen' as const,
   };
 }

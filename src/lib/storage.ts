@@ -9,7 +9,7 @@ import { appStateSchema, type AppState } from './appState.ts';
 
 export const STORAGE_KEY = 're-status:state';
 export const BACKUP_KEY = 're-status:state:unreadable-backup';
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 const EXPORT_KIND = 're-status-user-data';
 
 /** Minimal Storage interface, so tests and environments without localStorage can supply one. */
@@ -29,6 +29,14 @@ const MIGRATIONS: Record<number, Migration> = {
     const s = state as { diagnosis?: unknown };
     if (!s.diagnosis || typeof s.diagnosis !== 'object') return state;
     return { ...s, diagnosis: { ...s.diagnosis, responses: {} } };
+  },
+  // v3 (2026-12-11): diagnosis.previous (the last completed appraisal during a re-appraisal).
+  // No re-appraisal could be in progress before v3.
+  2: (state) => {
+    if (!state || typeof state !== 'object') return state;
+    const s = state as { diagnosis?: unknown };
+    if (!s.diagnosis || typeof s.diagnosis !== 'object') return state;
+    return { ...s, diagnosis: { ...s.diagnosis, previous: null } };
   },
 };
 

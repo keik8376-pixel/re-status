@@ -38,6 +38,17 @@ export const appStateSchema = z.strictObject({
      */
     responses: z.record(z.string(), z.enum(['answered', 'skipped'])),
     completedAt: isoDate.nullable(),
+    /**
+     * The last completed appraisal, kept while a re-appraisal is in progress so the other screens
+     * keep showing it until the new one is finished. Null otherwise.
+     */
+    previous: z
+      .strictObject({
+        answers: answersSchema,
+        responses: z.record(z.string(), z.enum(['answered', 'skipped'])),
+        completedAt: isoDate,
+      })
+      .nullable(),
   }),
   chosenRouteId: routeId.nullable(),
   chapterHistory: z.array(chapterEntrySchema),
@@ -71,6 +82,7 @@ export function initialState(defaults: StateDefaults): AppState {
       currentStep: 0,
       responses: {},
       completedAt: null,
+      previous: null,
     },
     chosenRouteId: null,
     chapterHistory: [],

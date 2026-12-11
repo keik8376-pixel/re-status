@@ -14,7 +14,13 @@ const sales = must(modelCases.cases.find((c) => c.id === 'sales'));
 function diagnosed() {
   return {
     ...defaultState(),
-    diagnosis: { answers: sales.answers, currentStep: 13, responses: {}, completedAt: today },
+    diagnosis: {
+      answers: sales.answers,
+      currentStep: 13,
+      responses: {},
+      completedAt: today,
+      previous: null,
+    },
   };
 }
 

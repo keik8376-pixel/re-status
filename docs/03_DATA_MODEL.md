@@ -115,4 +115,5 @@ investmentPriority =
 - 書き出し／読み込み: `kind: re-status-user-data` のJSON。読み込みは検証のみ行い、置き換えは画面で確認してから行う
 - 全削除: 上記2キーを削除する。削除後は初期状態で表示し、次に何か記録するまで保存しない（store.deleteAll）
 - 鑑定のやり直し（2026-12-11、作業9）: diagnosis の currentStep を0、responses を空、completedAt を null に戻し、answers は前回のまま残す（最初の選択として表示）。ほかの記録は変えない
+- やり直し中の表示（2026-12-11 笠井さん決定、保存形式v3）: やり直しを始めるときに、前回の鑑定（answers・responses・completedAt）を diagnosis.previous に残す。答え終わるまで、ホーム・マップ・ステータス・図鑑・章の記録は previous を使い、答え終わったら previous を消して新しい鑑定に切り替える。v2 のデータは previous: null として読み込む
 - 開発者向け（dev.businessSelectedIds / riskGateIds）: 収益の選択が空なら business.defaultSelectedIds を表示に使う

@@ -13,7 +13,7 @@ import type {
 } from '../../data/schemas.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { appraise } from '../../domain/appraisal.ts';
-import { isInProgress } from '../diagnosis/diagnosisModel.ts';
+import { isInProgress, shownAppraisal } from '../diagnosis/diagnosisModel.ts';
 import type { IsoDate } from '../../domain/date.ts';
 import {
   checkinExp,
@@ -91,8 +91,9 @@ export function totalExp(state: AppState, data: Pick<HomeData, 'quests' | 'gamif
 /** The route the home follows: the chosen one, else the best fit from the diagnosis. */
 export function activeRouteId(state: AppState, data: HomeData): RouteId | null {
   if (state.chosenRouteId) return state.chosenRouteId;
-  if (!state.diagnosis.completedAt) return null;
-  return appraise(state.diagnosis.answers, data).routeFits[0]?.routeId ?? null;
+  const shown = shownAppraisal(state);
+  if (!shown) return null;
+  return appraise(shown.answers, data).routeFits[0]?.routeId ?? null;
 }
 
 export function buildHomeModel(state: AppState, data: HomeData, today: IsoDate): HomeModel {
@@ -140,7 +141,7 @@ export function buildHomeModel(state: AppState, data: HomeData, today: IsoDate):
     routeId,
     today: todayQuest,
     tomorrowTitle,
-    needsDiagnosis: !state.diagnosis.completedAt,
+    needsDiagnosis: !shownAppraisal(state),
     diagnosisResumeAt: isInProgress(state) ? state.diagnosis.currentStep + 1 : null,
   };
 }
