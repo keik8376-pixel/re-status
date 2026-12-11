@@ -47,6 +47,11 @@
 }
 
 .tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   width: 100%;
   min-height: var(--nav-height);
   min-width: var(--tap-min);
@@ -62,4 +67,22 @@
 .tab[aria-current='page'] {
   color: var(--color-gold);
   box-shadow: inset 0 2px 0 var(--color-gold);
+}
+
+.notice {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-placeholder);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  color: var(--color-placeholder);
+}
+
+.back {
+  min-height: var(--tap-min);
+  padding: 0 var(--space-4);
+  border: var(--border-gold);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
 }
