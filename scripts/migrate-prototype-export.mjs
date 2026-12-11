@@ -450,35 +450,61 @@ export function migrate(x) {
 
   // ---------- world ----------
   const ws = x.worldUpdates.relevanceScoring;
-  // Source check done when migrating (data/README 移植時に分かった課題): none of the three is a
-  // primary source, so none is shown (2026-12-11 笠井さん決定). Replace an item with its primary
-  // source, set isPrimarySource true, and it appears on the screen.
-  const sourceKinds = {
-    'w-2026-12-10-wef': '二次解説記事（原典はWEF Future of Jobs 2025）',
-    'w-2026-12-10-1': '調査会社の販売ページ',
-    'w-2026-12-10-esco': '他プロジェクトの資料（GitHub）',
+  // The export's three items cite secondary sources (an explainer, a research firm's sales page,
+  // another project's notes). Each is replaced by the primary source checked in
+  // docs/20_WORLD_SOURCES.md (2026-12-11). Only items with isPrimarySource true are shown.
+  const checkedAt = '2026-12-11';
+  const primaryReplacements = {
+    'w-2026-12-10-wef': {
+      id: 'w-wef-future-of-jobs-2025',
+      title: 'AIとデータの需要が最も伸びる見通し',
+      relation: '伸ばすスキルにAI活用が入る人ほど、追い風が強い領域です',
+      summary:
+        '22業種・1,000社超（1,400万人超の雇用を代表）の雇用主調査では、2030年までに働く人のコアスキルの39%が変わる見通しです。AIとビッグデータは需要の伸びが最も大きいスキル群の筆頭で、分析的思考は雇用主の7割が不可欠と答えた最重要のコアスキルです。',
+      sourceName: '世界経済フォーラム「Future of Jobs Report 2025」第3章',
+      sourceUrl:
+        'https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook',
+      affectedSkillIds: ['ai', 'data', 'numbers'],
+      impact: 'positive',
+      note: '雇用主調査に基づく見通しであり、雇用を保証するものではありません。',
+      sourceKind: '発表元の報告書（WEF）',
+    },
+    // The research firm's item had no primary source; docs/20 puts O*NET in its place.
+    'w-2026-12-10-1': {
+      id: 'w-onet-database',
+      title: '職業ごとの必要スキルが公開データで確認できる',
+      relation: '目指す道に必要なスキルを、感覚ではなく公開データで確かめられます',
+      summary:
+        'O*NETは米国の職業情報データベースで、仕事と働く人の特性やスキル要件を収めています。四半期ごとに更新され、31.0版では208職業が更新されました。CC BY 4.0で公開されています。',
+      sourceName: 'O*NET Resource Center「O*NET Database」',
+      sourceUrl: 'https://www.onetcenter.org/database.html',
+      affectedSkillIds: ['expertise', 'learning'],
+      impact: 'neutral',
+      note: '米国の職業データです。日本の職種に当てはめるときは目安として見てください。',
+      sourceKind: '発表元の公式サイト（O*NET）',
+    },
+    'w-2026-12-10-esco': {
+      id: 'w-esco',
+      title: '職業とスキルの共通言語が整備されている',
+      relation: '自分のスキルを言葉で示せるほど、国や業界を越えて伝わりやすくなります',
+      summary:
+        'ESCOは欧州委員会（雇用・社会問題・包摂総局）が運営する分類で、3,039の職業と13,939のスキルを28言語で提供しています（公式表示）。労働市場と教育をつなぐ共通言語として作られています。',
+      sourceName: '欧州委員会 ESCO「What is ESCO?」',
+      sourceUrl: 'https://esco.ec.europa.eu/en/about-esco/what-esco',
+      affectedSkillIds: ['learning', 'expertise'],
+      impact: 'neutral',
+      note: '分類体系の参考情報で、需要予測そのものではありません。',
+      sourceKind: '発表元の公式サイト（欧州委員会）',
+    },
   };
   const world = {
     meta: { ...provenance, version: '0.4' },
     displayRule:
-      '一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。',
+      '一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。各項目に確認日を付け、四半期ごとにリンクと内容を再確認する（docs/20）。',
     items: x.worldUpdates.items.map((w) => {
-      const kind = sourceKinds[w.id];
-      if (!kind) throw new Error(`world item ${w.id}: source not checked`);
-      return {
-        ...pick(w, [
-          'id',
-          'date',
-          'title',
-          'summary',
-          'sourceUrl',
-          'affectedSkillIds',
-          'impact',
-          'note',
-        ]),
-        isPrimarySource: false,
-        sourceKind: kind,
-      };
+      const r = primaryReplacements[w.id];
+      if (!r) throw new Error(`world item ${w.id}: no primary source checked`);
+      return { ...r, date: checkedAt, checkedAt, isPrimarySource: true };
     }),
     impactLabels: Object.fromEntries(x.worldUpdates.items.map((w) => [w.impact, w.impactLabel])),
     relevance: {
@@ -538,10 +564,38 @@ export function migrate(x) {
   };
 
   // ---------- data source ledger ----------
+  // Fixed per docs/20: ESCO figures as officially stated, and one wording for how career data is
+  // collected (the export said "public profiles", which docs/14 does not allow).
+  const collectionPolicy =
+    '本人の同意を得て収集した経歴データと、利用規約で許可された統計データから推定する';
   const ledger = {
     meta: { ...provenance, version: '0.4' },
-    pipeline: x.diagnosis.algorithm.pipeline.map((p) => pick(p, ['title', 'body', 'status'])),
-    sources: x.diagnosis.algorithm.dataSourceLedger,
+    collectionPolicy,
+    pipeline: x.diagnosis.algorithm.pipeline.map((p) => {
+      const out = pick(p, ['title', 'body', 'status']);
+      if (!out.body.includes('公開プロフィール')) return out;
+      return {
+        ...out,
+        body: `「どのスキル構成の人が、次にどの役割へ移り、単価がどう変わったか」の遷移確率は、${collectionPolicy}方針です。似た経歴のコホートと比較し、個人が特定される形では扱いません。`,
+      };
+    }),
+    sources: x.diagnosis.algorithm.dataSourceLedger.map((s) => {
+      if (s.population === '公開経歴の集計') {
+        return {
+          ...s,
+          population: '本人の同意を得て収集した経歴データと、利用規約で許可された統計データ',
+        };
+      }
+      if (s.name.startsWith('スキル分類')) {
+        return {
+          ...s,
+          population: '3,039職業・13,939スキル（ESCO公式表示）',
+          updatedAt: '2026-12-11確認',
+          sourceUrl: 'https://esco.ec.europa.eu/en/about-esco/what-esco',
+        };
+      }
+      return s;
+    }),
     notes: x.diagnosis.algorithm.notes,
   };
 

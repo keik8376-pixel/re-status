@@ -28,7 +28,7 @@
 
 .filters button {
   flex: none;
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 0 var(--space-3);
   border: 1px solid var(--color-gold-soft);
   border-radius: 999px;
@@ -68,7 +68,9 @@
 
 .cardMeta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 2px var(--space-2);
   font-size: 0.75rem;
   color: #6b5a40;
 }
@@ -89,16 +91,37 @@
 .relation {
   margin: 0;
   font-size: 0.85rem;
-  font-weight: 700;
-  color: #2f6b62;
+  line-height: 1.6;
 }
 
 .fold summary {
   min-height: var(--tap-min);
   display: flex;
   align-items: center;
+  justify-content: space-between;
   font-size: 0.85rem;
+  list-style: none;
   cursor: pointer;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Open / closed cue drawn as a small chevron, as on the map (not colour alone). */
+.fold summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 150ms ease-out;
+}
+
+.fold[open] summary::after {
+  transform: rotate(-135deg);
 }
 
 .fold p {
@@ -114,10 +137,19 @@
 .source {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   min-height: var(--tap-min);
   font-size: 0.8rem;
+  line-height: 1.5;
   color: #2f6b62;
+}
+
+.source svg {
+  flex: none;
+}
+
+.checked {
+  color: #6b5a40;
 }
 
 .empty {

@@ -50,8 +50,8 @@
 - 注意: 市場データはレンジと出典・日付を付けて扱い、単一推計を断定に使わない。
 
 ### スキル分類の土台
-- ESCOは約3,000職種・13,500以上のスキルを持つ公開分類。O*NET、LinkedIn Skills Graph等も存在する。
-- 出典: https://github.com/ArjunFrancis/openhr-founder-ai/blob/HEAD/docs/research/skill-taxonomy.md
+- ESCOは3,039の職業と13,939のスキルを28言語で提供する公開分類（公式表示、2026-12-11確認）。O*NET、LinkedIn Skills Graph等も存在する。
+- 出典: https://esco.ec.europa.eu/en/about-esco/what-esco （旧メモの「約3,000職種・13,500以上」は二次資料の数字。詳細は docs/20）
 - 示唆: 初期は一職種に絞った自前タクソノミーで深く作り、将来ESCO等と対応付ける。
 
 ## Claude Code連携に関する確認事項

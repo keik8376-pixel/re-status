@@ -1,7 +1,6 @@
 // @vitest-environment node
 import { diagnosis, quests, routes, taxonomy } from '../../data/index.ts';
 import { modelCases } from '../../data/modelCases.ts';
-import type { World } from '../../data/schemas.ts';
 import { world } from '../../data/world.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
@@ -22,62 +21,76 @@ const diagnosed: AppState = {
   chosenRouteId: 'multiply',
 };
 
-/** A copy of the data where one item is marked as a primary source (for testing the display). */
-function withPrimary(id: string, impact?: World['items'][number]['impact']): WorldData {
+/** A copy of the data where some items are no longer confirmed as primary sources. */
+function withSecondary(...ids: string[]): WorldData {
   return {
     ...data,
     world: {
       ...world,
-      items: world.items.map((i) =>
-        i.id === id ? { ...i, isPrimarySource: true, ...(impact ? { impact } : {}) } : i,
-      ),
+      items: world.items.map((i) => (ids.includes(i.id) ? { ...i, isPrimarySource: false } : i)),
     },
   };
 }
 
 describe('world', () => {
-  it('shows no item whose source is not primary (all three today), and counts them', () => {
-    expect(world.items.every((i) => !i.isPrimarySource)).toBe(true);
-    for (const s of [defaultState(), diagnosed]) {
-      for (const f of ['relevant', 'all', 'buff'] as const) {
-        const m = buildWorld(s, data, f);
-        expect(m.cards).toEqual([]);
-        expect(m.shownCount).toBe(0);
-        expect(m.pendingCount).toBe(world.items.length);
-      }
+  it('every item today is a checked primary source with a check date, and all are shown', () => {
+    for (const i of world.items) {
+      expect(i.isPrimarySource).toBe(true);
+      expect(i.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(i.sourceName).not.toBe('');
+      expect(i.relation).not.toBe('');
     }
+    const m = buildWorld(defaultState(), data, 'all');
+    expect(m.cards).toHaveLength(world.items.length);
+    expect(m.pendingCount).toBe(0);
   });
 
-  it('a primary-source item is shown with how it relates to the user', () => {
+  it('an item whose source is not primary is never shown, only counted', () => {
+    const hidden = must(world.items[0]);
+    const d = withSecondary(hidden.id);
+    for (const s of [defaultState(), diagnosed]) {
+      for (const f of ['relevant', 'all', 'buff'] as const) {
+        const m = buildWorld(s, d, f);
+        expect(m.cards.map((c) => c.id)).not.toContain(hidden.id);
+        expect(m.pendingCount).toBe(1);
+      }
+    }
+    const none = buildWorld(diagnosed, withSecondary(...world.items.map((i) => i.id)), 'all');
+    expect(none.cards).toEqual([]);
+    expect(none.shownCount).toBe(0);
+    expect(none.pendingCount).toBe(world.items.length);
+  });
+
+  it('a card says how the item relates to the user, with its source and check date', () => {
     const item = must(world.items.find((i) => i.affectedSkillIds.includes('ai')));
-    const m = buildWorld(diagnosed, withPrimary(item.id), 'all');
-    expect(m.cards.map((c) => c.id)).toEqual([item.id]);
-    expect(m.pendingCount).toBe(world.items.length - 1);
-    const c = must(m.cards[0]);
+    const c = must(buildWorld(diagnosed, data, 'all').cards.find((x) => x.id === item.id));
     expect(c.sourceUrl).toBe(item.sourceUrl);
+    expect(c.sourceName).toBe(item.sourceName);
+    expect(c.checkedAt).toBe(item.checkedAt);
+    expect(c.relation).toBe(item.relation);
     expect(['深い', 'ある', '薄い']).toContain(c.relevance);
     for (const name of c.touches) {
       expect(taxonomy.skills.some((s) => s.shortName === name)).toBe(true);
     }
   });
 
-  it('before the diagnosis, "related" lists everything (nothing to relate to yet)', () => {
-    const item = must(world.items[0]);
-    const m = buildWorld(defaultState(), withPrimary(item.id), 'relevant');
+  it('before the diagnosis, "related" lists everything and shows no relevance label', () => {
+    const m = buildWorld(defaultState(), data, 'relevant');
     expect(m.personal).toBe(false);
     expect(m.filter).toBe('all');
-    expect(m.cards).toHaveLength(1);
+    expect(m.cards).toHaveLength(world.items.length);
+    for (const c of m.cards) expect(c.relevance).toBeNull();
   });
 
   it('the tailwind filter keeps positive items only', () => {
-    const item = must(world.items[0]);
-    expect(buildWorld(diagnosed, withPrimary(item.id, 'neutral'), 'buff').cards).toEqual([]);
-    expect(buildWorld(diagnosed, withPrimary(item.id, 'positive'), 'buff').cards).toHaveLength(1);
+    const cards = buildWorld(diagnosed, data, 'buff').cards;
+    expect(cards.length).toBeGreaterThan(0);
+    for (const c of cards) {
+      expect(world.items.find((i) => i.id === c.id)?.impact).toBe('positive');
+    }
   });
 
   it('during a re-appraisal, relevance follows the previous appraisal', () => {
-    const item = must(world.items.find((i) => i.affectedSkillIds.includes('ai')));
-    const d = withPrimary(item.id);
     const redoing: AppState = {
       ...diagnosed,
       diagnosis: {
@@ -88,6 +101,6 @@ describe('world', () => {
         previous: { answers: sales.answers, responses: {}, completedAt: '2026-12-11' },
       },
     };
-    expect(buildWorld(redoing, d, 'all')).toEqual(buildWorld(diagnosed, d, 'all'));
+    expect(buildWorld(redoing, data, 'all')).toEqual(buildWorld(diagnosed, data, 'all'));
   });
 });

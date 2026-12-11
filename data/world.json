@@ -6,54 +6,62 @@
     "migratedAt": "2026-12-11",
     "version": "0.4"
   },
-  "displayRule": "一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。",
+  "displayRule": "一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。各項目に確認日を付け、四半期ごとにリンクと内容を再確認する（docs/20）。",
   "items": [
     {
-      "id": "w-2026-12-10-wef",
-      "date": "2026-12-10",
-      "title": "AIとビッグデータが最も速く重要性を増すスキルという分析（WEF Future of Jobs 2025）",
-      "summary": "WEFのFuture of Jobs 2025を解説した記事によれば、AIとビッグデータが最も速く重要性を増すスキルで、分析的思考も引き続き最重要クラスとされています。どの職種でも「専門性×AI・データ」の掛け算が効くという示唆になります。",
-      "sourceUrl": "https://www.jetlearn.com/blog/wef-future-of-jobs-2025-what-the-report-actually-says-about-your-childs-career",
+      "id": "w-wef-future-of-jobs-2025",
+      "title": "AIとデータの需要が最も伸びる見通し",
+      "relation": "伸ばすスキルにAI活用が入る人ほど、追い風が強い領域です",
+      "summary": "22業種・1,000社超（1,400万人超の雇用を代表）の雇用主調査では、2030年までに働く人のコアスキルの39%が変わる見通しです。AIとビッグデータは需要の伸びが最も大きいスキル群の筆頭で、分析的思考は雇用主の7割が不可欠と答えた最重要のコアスキルです。",
+      "sourceName": "世界経済フォーラム「Future of Jobs Report 2025」第3章",
+      "sourceUrl": "https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook",
       "affectedSkillIds": [
         "ai",
         "data",
         "numbers"
       ],
       "impact": "positive",
-      "note": "二次解説記事のため、原典確認後に数値へ反映する想定です。",
-      "isPrimarySource": false,
-      "sourceKind": "二次解説記事（原典はWEF Future of Jobs 2025）"
+      "note": "雇用主調査に基づく見通しであり、雇用を保証するものではありません。",
+      "sourceKind": "発表元の報告書（WEF）",
+      "date": "2026-12-11",
+      "checkedAt": "2026-12-11",
+      "isPrimarySource": true
     },
     {
-      "id": "w-2026-12-10-1",
-      "date": "2026-12-10",
-      "title": "専門職の仕事の中心が、定型作業から保証・データ・実行支援へ移るという分析（サステナビリティ領域の事例）",
-      "summary": "サステナビリティ・コンサル市場では、初回報告の作成から、保証対応、サプライヤーデータ、脱炭素実行支援へ需要が移りつつあるという調査会社の分析。専門職一般でも「定型作業は自動化され、判断・信頼・実行支援の価値が上がる」構図の参考になります。",
-      "sourceUrl": "https://www.credenceresearch.com/report/sustainability-consulting-and-esg-advisory-services-market",
+      "id": "w-onet-database",
+      "title": "職業ごとの必要スキルが公開データで確認できる",
+      "relation": "目指す道に必要なスキルを、感覚ではなく公開データで確かめられます",
+      "summary": "O*NETは米国の職業情報データベースで、仕事と働く人の特性やスキル要件を収めています。四半期ごとに更新され、31.0版では208職業が更新されました。CC BY 4.0で公開されています。",
+      "sourceName": "O*NET Resource Center「O*NET Database」",
+      "sourceUrl": "https://www.onetcenter.org/database.html",
       "affectedSkillIds": [
         "expertise",
-        "data",
-        "ai"
+        "learning"
       ],
-      "impact": "positive",
-      "note": "特定領域の事例です。自分の職種への当てはまりは出典と日付を確認して判断してください。",
-      "isPrimarySource": false,
-      "sourceKind": "調査会社の販売ページ"
+      "impact": "neutral",
+      "note": "米国の職業データです。日本の職種に当てはめるときは目安として見てください。",
+      "sourceKind": "発表元の公式サイト（O*NET）",
+      "date": "2026-12-11",
+      "checkedAt": "2026-12-11",
+      "isPrimarySource": true
     },
     {
-      "id": "w-2026-12-10-esco",
-      "date": "2026-12-10",
-      "title": "スキル分類の土台としてESCO等の公開分類が利用できる",
-      "summary": "ESCOは約3,000職種・13,500以上のスキルを持つ公開分類とされます。本プロトタイプの汎用12スキルは、将来ESCO等と対応付けて職種ごとの詳細スキルへ展開する方針です。",
-      "sourceUrl": "https://github.com/ArjunFrancis/openhr-founder-ai/blob/HEAD/docs/research/skill-taxonomy.md",
+      "id": "w-esco",
+      "title": "職業とスキルの共通言語が整備されている",
+      "relation": "自分のスキルを言葉で示せるほど、国や業界を越えて伝わりやすくなります",
+      "summary": "ESCOは欧州委員会（雇用・社会問題・包摂総局）が運営する分類で、3,039の職業と13,939のスキルを28言語で提供しています（公式表示）。労働市場と教育をつなぐ共通言語として作られています。",
+      "sourceName": "欧州委員会 ESCO「What is ESCO?」",
+      "sourceUrl": "https://esco.ec.europa.eu/en/about-esco/what-esco",
       "affectedSkillIds": [
         "learning",
         "expertise"
       ],
       "impact": "neutral",
-      "note": "分類体系の参考情報。需要予測そのものではありません。",
-      "isPrimarySource": false,
-      "sourceKind": "他プロジェクトの資料（GitHub）"
+      "note": "分類体系の参考情報で、需要予測そのものではありません。",
+      "sourceKind": "発表元の公式サイト（欧州委員会）",
+      "date": "2026-12-11",
+      "checkedAt": "2026-12-11",
+      "isPrimarySource": true
     }
   ],
   "impactLabels": {

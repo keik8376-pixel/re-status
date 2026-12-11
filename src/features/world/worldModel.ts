@@ -29,10 +29,14 @@ export interface WorldCard {
   title: string;
   summary: string;
   impactLabel: string;
+  /** One line on why it matters to the reader. */
+  relation: string;
   sourceUrl: string;
+  sourceName: string;
+  checkedAt: string;
   note: string;
-  /** 深い / ある / 薄い */
-  relevance: string;
+  /** 深い / ある / 薄い; null before the diagnosis (nothing to relate to yet). */
+  relevance: string | null;
   /** Names of the user's skills this change touches (top skills first). */
   touches: string[];
 }
@@ -64,7 +68,7 @@ function context(state: AppState, data: WorldData) {
 const skillName = (taxonomy: Taxonomy, id: string) =>
   taxonomy.skills.find((s) => s.id === id)?.shortName ?? id;
 
-function card(r: RankedWorldItem, data: WorldData): WorldCard {
+function card(r: RankedWorldItem, data: WorldData, personal: boolean): WorldCard {
   const touched = [...new Set([...r.matchedTopSkillIds, ...r.matchedRouteSkillIds])];
   return {
     id: r.item.id,
@@ -72,9 +76,12 @@ function card(r: RankedWorldItem, data: WorldData): WorldCard {
     title: r.item.title,
     summary: r.item.summary,
     impactLabel: data.world.impactLabels[r.item.impact] ?? '',
+    relation: r.item.relation,
     sourceUrl: r.item.sourceUrl,
+    sourceName: r.item.sourceName,
+    checkedAt: r.item.checkedAt,
     note: r.item.note,
-    relevance: r.label,
+    relevance: personal ? r.label : null,
     touches: touched.map((id) => skillName(data.taxonomy, id)),
   };
 }
@@ -87,7 +94,7 @@ export function buildWorld(state: AppState, data: WorldData, filter: WorldFilter
   const ranked = rankWorld(visible, topSkillIds, routeSkillIds);
   const effective: WorldFilter = !personal && filter === 'relevant' ? 'all' : filter;
   return {
-    cards: filterWorld(ranked, effective).map((r) => card(r, data)),
+    cards: filterWorld(ranked, effective).map((r) => card(r, data, personal)),
     shownCount: visible.items.length,
     pendingCount: data.world.items.length - visible.items.length,
     filter: effective,

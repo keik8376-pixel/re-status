@@ -489,9 +489,15 @@ export const worldSchema = z.strictObject({
       affectedSkillIds: z.array(id),
       impact: z.enum(['positive', 'negative', 'neutral']),
       note: text,
+      /** One line on why it matters to the reader (docs/20 画面表示案). */
+      relation: text,
+      /** Publisher and document title, shown with the link. */
+      sourceName: text,
       /** Only primary sources are shown to users (world.displayRule). */
       isPrimarySource: z.boolean(),
       sourceKind: text,
+      /** When the link and content were last checked; recheck quarterly (docs/20). */
+      checkedAt: isoDate,
     }),
   ),
   impactLabels: z.partialRecord(z.enum(['positive', 'negative', 'neutral']), text),
@@ -597,6 +603,8 @@ export const modelCasesSchema = z.strictObject({
 // ---------- data source ledger ----------
 export const ledgerSchema = z.strictObject({
   meta: meta(),
+  /** The one wording for how career data is collected (docs/20). */
+  collectionPolicy: text,
   pipeline: z.array(z.strictObject({ title: text, body: text, status: text })),
   sources: z.array(
     z.strictObject({
@@ -605,6 +613,7 @@ export const ledgerSchema = z.strictObject({
       sampleSize: text,
       method: text,
       updatedAt: text,
+      sourceUrl: url.optional(),
     }),
   ),
   notes: z.array(text),

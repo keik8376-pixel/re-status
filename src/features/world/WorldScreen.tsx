@@ -14,13 +14,15 @@ function Card({ c }: { c: WorldCard }) {
     <li className={styles.card}>
       <div className={styles.cardMeta}>
         <span className={styles.impact}>{c.impactLabel}</span>
-        <span>{c.date}</span>
+        {c.relevance && (
+          <span>
+            関係: {c.relevance}
+            {c.touches.length > 0 && `（${c.touches.join('・')}）`}
+          </span>
+        )}
       </div>
       <p className={styles.title}>{c.title}</p>
-      <p className={styles.relation}>
-        あなたへの関係: {c.relevance}
-        {c.touches.length > 0 && `（${c.touches.join('・')}）`}
-      </p>
+      <p className={styles.relation}>{c.relation}</p>
       <details className={styles.fold}>
         <summary>くわしく</summary>
         <p>{c.summary}</p>
@@ -28,7 +30,10 @@ function Card({ c }: { c: WorldCard }) {
       </details>
       <a className={styles.source} href={c.sourceUrl} target="_blank" rel="noopener noreferrer">
         <Icon name="external" size={14} />
-        出典（{c.date}）
+        <span>
+          {c.sourceName}
+          <span className={styles.checked}>（{c.checkedAt} 確認）</span>
+        </span>
       </a>
     </li>
   );

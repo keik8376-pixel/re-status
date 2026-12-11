@@ -214,13 +214,35 @@ describe('principle guards', () => {
     }
   });
 
-  it('every URL in the migrated data appears in the prototype export', () => {
-    const exportedUrls = new Set(collectStrings(exported).filter((s) => s.startsWith('http')));
+  it('every URL in the data appears in the prototype export or in a source check (docs/20)', () => {
+    const checked = fs.readFileSync(path.join(root, 'docs/20_WORLD_SOURCES.md'), 'utf8');
+    const checkedUrls = [...checked.matchAll(/https?:\/\/\S+/g)].map((m) => m[0]);
+    const knownUrls = new Set([
+      ...collectStrings(exported).filter((s) => s.startsWith('http')),
+      ...checkedUrls,
+    ]);
     for (const file of ALL_FILES) {
       for (const s of collectStrings(readJson(`data/${file}`))) {
-        if (s.startsWith('http')) expect(exportedUrls, `${file}: ${s}`).toContain(s);
+        if (s.startsWith('http')) expect(knownUrls, `${file}: ${s}`).toContain(s);
       }
     }
+  });
+
+  it('world items shown to users are primary sources checked in docs/20', () => {
+    const checked = fs.readFileSync(path.join(root, 'docs/20_WORLD_SOURCES.md'), 'utf8');
+    for (const w of world.items.filter((i) => i.isPrimarySource)) {
+      expect(checked, w.id).toContain(w.sourceUrl);
+      expect(checked, w.id).toContain(w.title);
+    }
+  });
+
+  it('the ledger uses the official ESCO figures and one wording for how career data is collected', () => {
+    const text = JSON.stringify(ledger);
+    expect(text).toContain('3,039職業・13,939スキル');
+    expect(text).not.toMatch(/約3,000|13,500|公開経歴|公開プロフィール/);
+    expect(ledger.collectionPolicy).toBe(
+      '本人の同意を得て収集した経歴データと、利用規約で許可された統計データから推定する',
+    );
   });
 
   it('income ranges carry no numbers until real data is connected', () => {

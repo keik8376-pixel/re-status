@@ -168,6 +168,9 @@
 }
 
 .screen a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
   color: var(--color-teal);
   word-break: break-all;
 }

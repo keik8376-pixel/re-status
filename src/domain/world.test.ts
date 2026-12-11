@@ -5,16 +5,19 @@ import { filterWorld, rankWorld } from './world.ts';
 describe('world relevance', () => {
   it('scores top-skill matches ×2 and route-skill matches ×3', () => {
     const ranked = rankWorld(world, ['ai', 'data', 'english'], ['expertise', 'ai', 'data']);
-    const wef = ranked.find((r) => r.item.id === 'w-2026-12-10-wef');
+    const wef = ranked.find((r) => r.item.id === 'w-wef-future-of-jobs-2025');
     // affects ai, data, numbers → top: ai, data (2×2) + route: ai, data (2×3) = 10
     expect(wef?.score).toBe(10);
     expect(wef?.label).toBe('深い');
-    // affects expertise, data, ai → top: data, ai (2×2) + route: expertise, data, ai (3×3) = 13
-    expect(ranked.find((r) => r.item.id === 'w-2026-12-10-1')?.score).toBe(13);
+    // affects expertise, learning → route: expertise (1×3) = 3
+    const onet = ranked.find((r) => r.item.id === 'w-onet-database');
+    expect(onet?.score).toBe(3);
+    expect(onet?.label).toBe('ある');
+    // same score and date: the data order is kept
     expect(ranked.map((r) => r.item.id)).toEqual([
-      'w-2026-12-10-1',
-      'w-2026-12-10-wef',
-      'w-2026-12-10-esco',
+      'w-wef-future-of-jobs-2025',
+      'w-onet-database',
+      'w-esco',
     ]);
   });
 
