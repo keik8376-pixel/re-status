@@ -364,3 +364,29 @@
     transition: none;
   }
 }
+
+.picks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.picks li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pickName {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.pickReason {
+  font-size: 0.8rem;
+  color: var(--color-teal);
+}

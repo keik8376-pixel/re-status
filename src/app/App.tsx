@@ -16,6 +16,9 @@ const DiagnosisScreen = lazy(() =>
 const MapScreen = lazy(() =>
   import('../features/map/MapScreen.tsx').then((m) => ({ default: m.MapScreen })),
 );
+const CodexScreen = lazy(() =>
+  import('../features/codex/CodexScreen.tsx').then((m) => ({ default: m.CodexScreen })),
+);
 const QuestScreen = lazy(() =>
   import('../features/quest/QuestScreen.tsx').then((m) => ({ default: m.QuestScreen })),
 );
@@ -58,7 +61,14 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
         <StorageNotice />
         <Suspense fallback={<Loading />}>
           {overlay === 'diagnosis' ? (
-            <DiagnosisScreen today={today} onClose={() => setOverlay(null)} />
+            <DiagnosisScreen
+              today={today}
+              onClose={() => setOverlay(null)}
+              onOpenCodex={() => {
+                setOverlay(null);
+                setTab('codex');
+              }}
+            />
           ) : tab === 'home' ? (
             <HomeScreen
               today={today}
@@ -77,6 +87,8 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
               initialOpenId={openQuestId}
               onStartDiagnosis={() => setOverlay('diagnosis')}
             />
+          ) : tab === 'codex' ? (
+            <CodexScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
           ) : (
             <section aria-labelledby="tab-heading">
               <h2 id="tab-heading">{current.label}</h2>

@@ -28,6 +28,10 @@ export interface Reason {
   points: number;
   /** Skill the reason is about, for skill-based reasons. */
   skillId?: string;
+  /** Route the reason is about, for route reasons (targetRoute, nearRoute, goalRoute). */
+  routeId?: RouteId;
+  /** Value (価値観) the reason is about, for the values reason. */
+  valueId?: string;
 }
 
 export interface RankedItem {
@@ -37,6 +41,8 @@ export interface RankedItem {
   relativeScore: number;
   /** Positive reasons, highest points first, at most scoring.reasonsMax. Empty → use scoring.fallbackReason. */
   reasons: Reason[];
+  /** Every positive reason, highest points first (the wording picks one by type, docs/19 §4). */
+  allReasons: Reason[];
 }
 
 export interface RecommendationContext {
@@ -60,46 +66,46 @@ export function scoreItem(
   item: CatalogItem,
   ctx: RecommendationContext,
   catalog: Catalog,
-): { score: number; reasons: Reason[] } {
+): { score: number; reasons: Reason[]; allReasons: Reason[] } {
   const s = catalog.scoring;
   const a = ctx.answers;
   const target = targetRouteId(ctx);
   const reasons: Reason[] = [];
-  const add = (code: ReasonCode, points: number, skillId?: string) => {
-    if (points !== 0) reasons.push(skillId ? { code, points, skillId } : { code, points });
+  const add = (code: ReasonCode, points: number, about: Omit<Reason, 'code' | 'points'> = {}) => {
+    if (points !== 0) reasons.push({ code, points, ...about });
   };
 
   if (target && item.routeIds.includes(target)) {
-    add('targetRoute', s.targetRoute.inRoute);
+    add('targetRoute', s.targetRoute.inRoute, { routeId: target });
   } else {
-    const bestFit = Math.max(
-      0,
-      ...ctx.routeFits.filter((f) => item.routeIds.includes(f.routeId)).map((f) => f.score),
-    );
-    if (bestFit >= s.targetRoute.fallbackFitThreshold)
-      add('nearRoute', s.targetRoute.fallbackBonus);
+    // routeFits is ordered best first, so the first match is the item's best-fitting route.
+    const near = ctx.routeFits.find((f) => item.routeIds.includes(f.routeId));
+    if (near && near.score >= s.targetRoute.fallbackFitThreshold)
+      add('nearRoute', s.targetRoute.fallbackBonus, { routeId: near.routeId });
   }
 
-  if (a.goal && a.goal !== target && item.routeIds.some((r) => r === a.goal)) {
-    add('goalRoute', s.goalRoute.bonus);
+  const goal = ctx.routes.items.find((r) => r.id === a.goal)?.id;
+  if (goal && goal !== target && item.routeIds.includes(goal)) {
+    add('goalRoute', s.goalRoute.bonus, { routeId: goal });
   }
 
   const targetRoute = ctx.routes.items.find((r) => r.id === target);
   for (const skillId of item.skillIds) {
     const rank = ctx.topSkillIds.indexOf(skillId) + 1;
-    if (rank > 0) add('topSkill', s.perSkill.topRankBase - rank * s.perSkill.topRankStep, skillId);
+    if (rank > 0)
+      add('topSkill', s.perSkill.topRankBase - rank * s.perSkill.topRankStep, { skillId });
 
     const required = targetRoute?.requiredSkills.find((r) => r.skillId === skillId);
     const current = ctx.userSkills.find((u) => u.skillId === skillId)?.currentLevel ?? 0;
     const gap = required ? required.targetLevel - current : 0;
     if (gap >= s.perSkill.gapThreshold) {
-      add('skillGap', Math.min(s.perSkill.gapMax, gap * s.perSkill.gapMultiplier), skillId);
+      add('skillGap', Math.min(s.perSkill.gapMax, gap * s.perSkill.gapMultiplier), { skillId });
     }
 
     add(
       'skillPriority',
       roundHalfUp((ctx.priorities.get(skillId) ?? 0) * s.perSkill.priorityMultiplier),
-      skillId,
+      { skillId },
     );
   }
 
@@ -110,7 +116,7 @@ export function scoreItem(
     const matches =
       (pair.routeId !== undefined && item.routeIds.includes(pair.routeId)) ||
       (pair.kind !== undefined && item.kind === pair.kind);
-    if (matches) add('values', s.values.bonus);
+    if (matches) add('values', s.values.bonus, { valueId: pair.value });
   }
 
   if (item.skillIds.includes('english')) {
@@ -141,11 +147,8 @@ export function scoreItem(
 
   const raw = s.baseScore + reasons.reduce((sum, r) => sum + r.points, 0);
   const score = Math.max(s.finalScore.min, roundHalfUp(raw));
-  const positive = reasons
-    .filter((r) => r.points > 0)
-    .sort((x, y) => y.points - x.points)
-    .slice(0, s.reasonsMax);
-  return { score, reasons: positive };
+  const positive = reasons.filter((r) => r.points > 0).sort((x, y) => y.points - x.points);
+  return { score, reasons: positive.slice(0, s.reasonsMax), allReasons: positive };
 }
 
 /** Whole catalog ranked by score; ties in Japanese name order. */

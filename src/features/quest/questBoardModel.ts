@@ -87,7 +87,8 @@ export function buildBoard(state: AppState, data: QuestData, today: IsoDate): Bo
   const routeId = activeRouteId(state, data);
   if (!routeId) return null;
   const planStart = state.questPlanStart ?? today;
-  const own = state.customQuests.filter((q) => q.routeId === routeId || q.routeId === null);
+  // The user's own quests (e.g. from the 図鑑) show whatever route they were made for.
+  const own = state.customQuests;
   const quests = [...questsForRoute(routeId, data.quests), ...own];
   const cards = quests.map((q) => card(q, state, data, planStart, today));
   const byDue = (a: QuestCard, b: QuestCard) => (a.due < b.due ? -1 : a.due > b.due ? 1 : 0);

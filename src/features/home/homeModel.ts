@@ -106,7 +106,7 @@ export function buildHomeModel(state: AppState, data: HomeData, today: IsoDate):
   if (routeId) {
     const routeQuests = [
       ...questsForRoute(routeId, data.quests),
-      ...state.customQuests.filter((q) => q.routeId === routeId || q.routeId === null),
+      ...state.customQuests, // the user's own quests, whatever route they were made for
     ];
     const items = routeQuests.map((quest) => ({ quest, record: recordOf(state, quest.id) }));
     const ordered = nextActions(items, planStart, data.quests.rules);

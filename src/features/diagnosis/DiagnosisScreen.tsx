@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { diagnosis, gamification, routes, taxonomy } from '../../data/index.ts';
+import { catalog } from '../../data/catalog.ts';
+import { diagnosis, gamification, quests, routes, taxonomy } from '../../data/index.ts';
+import { resultPicks } from '../codex/codexModel.ts';
 import { Icon } from '../../components/Icon.tsx';
 import { useAppState, useAppStore } from '../../lib/appStoreContext.ts';
 import type { AppState } from '../../lib/appState.ts';
@@ -171,9 +173,18 @@ function QuestionView({
   );
 }
 
-function ResultView({ state, onClose }: { state: AppState; onClose: () => void }) {
+function ResultView({
+  state,
+  onClose,
+  onOpenCodex,
+}: {
+  state: AppState;
+  onClose: () => void;
+  onOpenCodex: () => void;
+}) {
   const store = useAppStore();
   const r = buildResult(state, data);
+  const picks = resultPicks(state, { ...data, quests, catalog });
   const [showRule, setShowRule] = useState(false);
   const c = diagnosis.scoring.confidence;
 
@@ -246,6 +257,23 @@ function ResultView({ state, onClose }: { state: AppState; onClose: () => void }
         </div>
       )}
 
+      {picks.length > 0 && (
+        <div className={styles.panel}>
+          <p className={styles.panelLabel}>最初の装備の候補</p>
+          <ul className={styles.picks}>
+            {picks.map((c) => (
+              <li key={c.item.id}>
+                <span className={styles.pickName}>{c.item.name}</span>
+                <span className={styles.pickReason}>{c.reason.text}</span>
+              </li>
+            ))}
+          </ul>
+          <button type="button" className={styles.textButton} onClick={onOpenCodex}>
+            図鑑でくわしく見る
+          </button>
+        </div>
+      )}
+
       <p className={styles.placeholder}>
         仮置きの係数による推定です。実統計にはまだつながっていません
       </p>
@@ -259,12 +287,20 @@ function ResultView({ state, onClose }: { state: AppState; onClose: () => void }
   );
 }
 
-export function DiagnosisScreen({ today, onClose }: { today: string; onClose: () => void }) {
+export function DiagnosisScreen({
+  today,
+  onClose,
+  onOpenCodex = onClose,
+}: {
+  today: string;
+  onClose: () => void;
+  onOpenCodex?: () => void;
+}) {
   const state = useAppState();
   const q = currentQuestion(state, diagnosis);
   return q ? (
     <QuestionView q={q} state={state} today={today} onClose={onClose} />
   ) : (
-    <ResultView state={state} onClose={onClose} />
+    <ResultView state={state} onClose={onClose} onOpenCodex={onOpenCodex} />
   );
 }
