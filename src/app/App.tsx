@@ -4,6 +4,7 @@ import { toIsoDate } from '../domain/date.ts';
 import { DiagnosisScreen } from '../features/diagnosis/DiagnosisScreen.tsx';
 import { HomeScreen } from '../features/home/HomeScreen.tsx';
 import { MapScreen } from '../features/map/MapScreen.tsx';
+import { QuestScreen } from '../features/quest/QuestScreen.tsx';
 import { useAppStore } from '../lib/appStoreContext.ts';
 import styles from './App.module.css';
 import { TABS, type TabId } from './tabs.ts';
@@ -27,6 +28,8 @@ function StorageNotice() {
 export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
   const [tab, setTab] = useState<TabId>('home');
   const [overlay, setOverlay] = useState<Overlay>(null);
+  /** Quest to open on the board when coming from the home card. */
+  const [openQuestId, setOpenQuestId] = useState<string | null>(null);
   const current = TABS.find((t) => t.id === tab) ?? TABS[0];
 
   return (
@@ -42,10 +45,20 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
           <HomeScreen
             today={today}
             onStartDiagnosis={() => setOverlay('diagnosis')}
-            onOpenQuest={() => setTab('quest')}
+            onOpenQuest={(questId) => {
+              setOpenQuestId(questId);
+              setTab('quest');
+            }}
           />
         ) : tab === 'map' ? (
           <MapScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
+        ) : tab === 'quest' ? (
+          <QuestScreen
+            key={openQuestId ?? 'board'}
+            today={today}
+            initialOpenId={openQuestId}
+            onStartDiagnosis={() => setOverlay('diagnosis')}
+          />
         ) : (
           <section aria-labelledby="tab-heading">
             <h2 id="tab-heading">{current.label}</h2>
@@ -63,6 +76,7 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
                 aria-current={t.id === tab && overlay === null ? 'page' : undefined}
                 onClick={() => {
                   setOverlay(null);
+                  setOpenQuestId(null);
                   setTab(t.id);
                 }}
               >

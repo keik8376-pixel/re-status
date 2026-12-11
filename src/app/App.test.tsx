@@ -15,11 +15,8 @@ describe('App shell', () => {
   it('opens on the home tab and switches tabs on tap', async () => {
     renderWithStore(<App today="2026-12-11" />);
     expect(screen.getByRole('button', { name: 'ホーム' })).toHaveAttribute('aria-current', 'page');
-    await userEvent.click(screen.getByRole('button', { name: 'クエスト' }));
-    expect(screen.getByRole('button', { name: 'クエスト' })).toHaveAttribute(
-      'aria-current',
-      'page',
-    );
-    expect(screen.getByRole('heading', { level: 2, name: 'クエスト' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: '世界' }));
+    expect(screen.getByRole('button', { name: '世界' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('heading', { level: 2, name: '世界' })).toBeInTheDocument();
   });
 });
