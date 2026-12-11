@@ -37,6 +37,8 @@ import {
   toggleStep,
   type QuestRecord,
 } from '../../domain/quests.ts';
+import type { EvolutionStatus } from '../../domain/evolution.ts';
+import { roadEvolution } from '../evolution/evolutionModel.ts';
 
 export interface HomeData {
   taxonomy: Taxonomy;
@@ -71,6 +73,19 @@ export interface HomeModel {
   needsDiagnosis: boolean;
   /** Question number to resume the diagnosis from, when it was started but not finished. */
   diagnosisResumeAt: number | null;
+  /** Where the user stands on the road the home follows (the flask's level). Null before the diagnosis. */
+  evolution: EvolutionStatus | null;
+  /** 火加減 (docs/23): HP as the heat under the flask. Low HP is a slow fire, never a penalty. */
+  heat: Heat;
+}
+
+export type Heat = 'high' | 'mid' | 'low';
+
+/** The top HP choice is a strong fire; the HP that offers rest first is a low one. */
+export function heatOf(hp: number, g: Gamification): Heat {
+  if (prefersRest(hp, g)) return 'low';
+  const top = Math.max(...g.hp.choices.map((c) => c.value));
+  return hp >= top ? 'high' : 'mid';
 }
 
 export function allQuests(state: AppState, quests: Quests): Quest[] {
@@ -143,6 +158,8 @@ export function buildHomeModel(state: AppState, data: HomeData, today: IsoDate):
     tomorrowTitle,
     needsDiagnosis: !shownAppraisal(state),
     diagnosisResumeAt: isInProgress(state) ? state.diagnosis.currentStep + 1 : null,
+    evolution: routeId ? roadEvolution(state, data, routeId) : null,
+    heat: heatOf(state.hp, g),
   };
 }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { diagnosis, quests, routes, taxonomy } from '../../data/index.ts';
 import type { RouteId } from '../../data/schemas.ts';
-import { Emblem } from '../../components/Emblem.tsx';
+import { Stone } from '../../components/alchemy/Alchemy.tsx';
 import { Icon } from '../../components/Icon.tsx';
 import { EvolutionTree } from '../evolution/EvolutionTree.tsx';
 import { useAppState, useAppStore } from '../../lib/appStoreContext.ts';
@@ -100,18 +100,11 @@ function RouteMap({
               {/* Generous invisible hit area (44px+). */}
               <circle cx={p.x} cy={p.y} r={26} className={styles.hit} />
               {isSelected && <circle cx={p.x} cy={p.y} r={23} className={styles.selectedRing} />}
-              {/* The far goal of the selected road, faint beyond its destination (docs/21 §4). */}
+              {/* The far goal of the selected road: the philosopher's stone beyond it (docs/21 §4, docs/23). */}
               {isSelected && v.evolution && (
                 <g className={styles.farGoal} aria-hidden="true">
                   <path d={`M${p.x} ${p.y - 36}V${p.y - 44}`} />
-                  <Emblem
-                    kind={v.evolution.emblem}
-                    tier={3}
-                    locked={v.evolution.reached < 3}
-                    size={30}
-                    x={p.x - 15}
-                    y={p.y - 75}
-                  />
+                  <Stone reached={v.evolution.reached === 3} size={30} x={p.x - 15} y={p.y - 75} />
                 </g>
               )}
               <circle

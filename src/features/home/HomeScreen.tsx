@@ -1,7 +1,20 @@
+/**
+ * ホーム「今日の冒険」 as the 錬金工房 (docs/23). Same content and order of use as before; only the
+ * look changes:
+ * - the flask's liquid is the progress to the next evolution stage (docs/21 §3 進化ゲージ), and
+ *   rises only with quests cleared with evidence;
+ * - the fire under it is HP (火加減) and is lit by today's check-in;
+ * - the philosopher's stone is 最終真価, shown as 目指す姿 and never promised;
+ * - Lv/EXP sit on the flask's label as the record of continuing, not a rating.
+ * 今週進んだこと and 冒険の記録 open from here with a back button.
+ */
 import { useState } from 'react';
 import { diagnosis, gamification, quests, routes, taxonomy } from '../../data/index.ts';
+import { Fire, Flask, Stone } from '../../components/alchemy/Alchemy.tsx';
 import { Icon } from '../../components/Icon.tsx';
 import { useAppState, useAppStore } from '../../lib/appStoreContext.ts';
+import { AdventureLogPanel, WeeklyReviewPanel } from '../log/LogPanels.tsx';
+import { evolution } from '../evolution/evolutionModel.ts';
 import { buildHomeModel, checkIn, completeStep, setHp, type HomeData } from './homeModel.ts';
 import styles from './Home.module.css';
 
@@ -27,36 +40,100 @@ export function HomeScreen({
   const store = useAppStore();
   const model = buildHomeModel(state, data, today);
   const [showLevelNote, setShowLevelNote] = useState(false);
+  const [view, setView] = useState<'home' | 'week' | 'log'>('home');
   const todayDow = new Date(`${today}T00:00:00`).getDay();
+
+  if (view === 'week') return <WeeklyReviewPanel today={today} onBack={() => setView('home')} />;
+  if (view === 'log') return <AdventureLogPanel onBack={() => setView('home')} />;
+
+  const evo = model.evolution;
+  const final = evo?.gates[2];
+  const next = evo?.next ?? null;
+  // The flask: full once the last stage is reached, else the progress toward the next stage.
+  const level = evo ? (next ? next.progress : 100) : 0;
+  const stage = evo?.reached ?? 0;
 
   return (
     <div className={styles.home}>
-      <section className={styles.status} aria-label="冒険の記録">
-        <div className={styles.levelRow}>
-          <div className={styles.emblem} aria-label={`レベル ${model.level.level}`}>
-            <span className={styles.emblemLabel}>Lv</span>
-            <span className={styles.emblemValue}>{model.level.level}</span>
+      <section className={styles.atelier} aria-label="工房">
+        <div className={styles.scene}>
+          <div className={styles.apparatus}>
+            <Flask level={level} stage={stage} heat={model.heat} size={150} />
+            <Fire heat={model.heat} lit={model.checkedInToday} className={styles.fire} />
           </div>
-          <div className={styles.levelText}>
-            <p className={styles.title}>{model.level.title}</p>
-            <div
-              className={styles.gauge}
-              role="progressbar"
-              aria-label="次のレベルまで"
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={model.level.percentToNext}
-            >
-              <span style={{ width: `${model.level.percentToNext}%` }} />
+
+          <div className={styles.side}>
+            <div className={styles.label} aria-label={`レベル ${model.level.level}`}>
+              <p className={styles.labelLv}>
+                Lv<span className={styles.num}>{model.level.level}</span>
+              </p>
+              <p className={styles.title}>{model.level.title}</p>
+              <div
+                className={styles.gauge}
+                role="progressbar"
+                aria-label="次のレベルまで"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={model.level.percentToNext}
+              >
+                <span style={{ width: `${model.level.percentToNext}%` }} />
+              </div>
+              <p className={styles.expLine}>
+                <span className={styles.num}>{model.level.exp}</span> EXP
+                {model.level.nextThreshold !== null && (
+                  <span className={styles.labelMuted}> / 次 {model.level.nextThreshold}</span>
+                )}
+              </p>
             </div>
-            <p className={styles.expLine}>
-              <span className={styles.num}>{model.level.exp}</span> EXP
-              {model.level.nextThreshold !== null && (
-                <span className={styles.muted}> / 次 {model.level.nextThreshold}</span>
-              )}
-            </p>
           </div>
         </div>
+
+        {final && (
+          <div className={styles.goal}>
+            <Stone reached={stage === 3} size={34} />
+            <p className={styles.goalText}>
+              <span className={styles.goalLabel}>{evolution.framing.finalLabel}</span>
+              <span className={styles.goalName}>{final.nameEn}</span>
+            </p>
+          </div>
+        )}
+
+        {evo ? (
+          <div className={styles.stageBox}>
+            <p className={styles.stageLine}>
+              {next ? (
+                <>
+                  <span>
+                    {next.label} <span className={styles.stageName}>{next.nameEn}</span> まで
+                  </span>
+                  <span className={styles.pct}>
+                    <span className={styles.num}>{next.progress}</span>%
+                  </span>
+                </>
+              ) : (
+                <span>
+                  {evo.gates[2].label}{' '}
+                  <span className={styles.stageName}>{evo.gates[2].nameEn}</span>
+                  に到達
+                </span>
+              )}
+            </p>
+            <div
+              className={styles.stageGauge}
+              role="progressbar"
+              aria-label={next ? `${next.label}への進み` : '進化'}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={level}
+            >
+              <span style={{ width: `${level}%` }} />
+            </div>
+            <p className={styles.stageNote}>液面は証拠つきのクリアでだけ上がります</p>
+          </div>
+        ) : (
+          <p className={styles.stageNote}>鑑定のあと、瓶に液が満ちはじめます</p>
+        )}
+
         <button
           type="button"
           className={styles.levelNote}
@@ -68,7 +145,9 @@ export function HomeScreen({
         {showLevelNote && <p className={styles.levelNoteDetail}>{gamification.levelNote}</p>}
 
         <fieldset className={styles.hp}>
-          <legend className={styles.hpLegend}>HP</legend>
+          <legend className={styles.hpLegend}>
+            火加減 <span className={styles.hpSub}>HP</span>
+          </legend>
           {gamification.hp.choices.map((c) => (
             <label key={c.value} className={styles.hpChoice}>
               <input
@@ -86,7 +165,7 @@ export function HomeScreen({
 
       <section className={styles.today} aria-labelledby="today-heading">
         <h2 id="today-heading" className={styles.eyebrow}>
-          今日やること
+          今日の調合
         </h2>
 
         {model.needsDiagnosis && !model.today ? (
@@ -187,9 +266,14 @@ export function HomeScreen({
             disabled={model.checkedInToday}
             onClick={() => store.update((s) => checkIn(s, today))}
           >
-            {model.checkedInToday
-              ? '今日は記録済み'
-              : `今日を記録 +${gamification.checkinExpPerDay}EXP`}
+            {model.checkedInToday ? (
+              '今日は記録済み'
+            ) : (
+              <>
+                <Icon name="flame" size={16} />
+                火を入れる・今日を記録 +{gamification.checkinExpPerDay}EXP
+              </>
+            )}
           </button>
         </div>
         <ol className={styles.stamps} aria-label="この7日間">
@@ -213,6 +297,15 @@ export function HomeScreen({
           <span className={styles.muted}>明日の予告</span> {model.tomorrowTitle}
         </p>
       )}
+
+      <nav className={styles.records} aria-label="振り返り">
+        <button type="button" className={styles.recordLink} onClick={() => setView('week')}>
+          今週進んだこと <Icon name="chevron" size={16} />
+        </button>
+        <button type="button" className={styles.recordLink} onClick={() => setView('log')}>
+          冒険の記録 <Icon name="chevron" size={16} />
+        </button>
+      </nav>
     </div>
   );
 }

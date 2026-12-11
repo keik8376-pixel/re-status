@@ -5,7 +5,7 @@
  * promise: the notice sits in the fold.
  */
 import type { Gate, EvolutionStatus } from '../../domain/evolution.ts';
-import { Emblem } from '../../components/Emblem.tsx';
+import { Flask, Stone } from '../../components/alchemy/Alchemy.tsx';
 import { Icon } from '../../components/Icon.tsx';
 import { evolution, remainingLine, veiledName } from './evolutionModel.ts';
 import styles from './Evolution.module.css';
@@ -30,13 +30,20 @@ function StageRow({ gate, status }: { gate: Gate; status: EvolutionStatus }) {
               : styles.stage
       }
     >
-      <Emblem
-        kind={status.emblem}
-        tier={gate.stage}
-        locked={!reached}
-        size={isFinal ? 48 : 40}
-        className={styles.emblem}
-      />
+      {/* 工程図 (docs/23): a full flask for a stage reached, the rising liquid for the next one,
+          a frosted flask beyond it, and the philosopher's stone for 最終真価. */}
+      <span className={styles.vessel} aria-hidden="true">
+        {isFinal ? (
+          <Stone reached={reached} size={44} />
+        ) : (
+          <Flask
+            level={reached ? 100 : isNext ? gate.progress : 0}
+            stage={reached ? (gate.stage as 1 | 2) : (status.reached as 0 | 1 | 2)}
+            clouded={!reached && !isNext}
+            size={52}
+          />
+        )}
+      </span>
       <div className={styles.stageText}>
         <p className={styles.stageLabel}>
           {isFinal ? `${gate.label} ・ ${evolution.framing.finalLabel}` : gate.label}
