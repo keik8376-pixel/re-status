@@ -26,7 +26,7 @@ import {
 } from '../../domain/recommendations.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { skippedCount } from '../diagnosis/diagnosisModel.ts';
-import { reasonLine, type ReasonLine } from './reasonCopy.ts';
+import { reasonLine, spreadLines, type ReasonLine } from './reasonCopy.ts';
 
 export interface CodexData {
   taxonomy: Taxonomy;
@@ -71,6 +71,8 @@ export function recommendationContext(state: AppState, data: CodexData): Recomme
   };
 }
 
+const toLineInput = (r: RankedItem) => ({ item: r.item, reasons: r.allReasons });
+
 export const questIdFor = (item: CatalogItem) => `rec-${item.id}`;
 
 function view(
@@ -78,11 +80,12 @@ function view(
   state: AppState,
   ctx: RecommendationContext,
   data: CodexData,
+  reason: ReasonLine = reasonLine(r.item, r.allReasons, ctx.answers, data),
 ): CodexItem {
   return {
     item: r.item,
     kindLabel: data.catalog.kinds.find((k) => k.id === r.item.kind)?.label ?? '',
-    reason: reasonLine(r.item, r.allReasons, ctx.answers, data),
+    reason,
     saved: state.savedRecommendationIds.includes(r.item.id),
     inQuests: state.customQuests.some((q) => q.id === questIdFor(r.item)),
   };
@@ -93,16 +96,22 @@ export function buildCodex(state: AppState, data: CodexData): CodexModel | null 
   if (!state.diagnosis.completedAt) return null;
   const ctx = recommendationContext(state, data);
   const ranked = rankCatalog(data.catalog, ctx);
+  const top = libraryTopPicks(ranked, data.catalog);
+  const lines = spreadLines(top.map(toLineInput), ctx.answers, data);
+  // The list repeats a top item with the same line as its card.
+  const lineOf = new Map(top.map((r, i) => [r.item.id, lines[i]]));
   return {
-    topPicks: libraryTopPicks(ranked, data.catalog).map((r) => view(r, state, ctx, data)),
-    all: ranked.map((r) => view(r, state, ctx, data)),
+    topPicks: top.map((r, i) => view(r, state, ctx, data, lines[i])),
+    all: ranked.map((r) => view(r, state, ctx, data, lineOf.get(r.item.id))),
   };
 }
 
 /** The three shown on the diagnosis result (best book, credential, community). */
 export function resultPicks(state: AppState, data: CodexData): CodexItem[] {
   const ctx = recommendationContext(state, data);
-  return diagnosisPicks(rankCatalog(data.catalog, ctx)).map((r) => view(r, state, ctx, data));
+  const picks = diagnosisPicks(rankCatalog(data.catalog, ctx));
+  const lines = spreadLines(picks.map(toLineInput), ctx.answers, data);
+  return picks.map((r, i) => view(r, state, ctx, data, lines[i]));
 }
 
 // ---------- actions ----------

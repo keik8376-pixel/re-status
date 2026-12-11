@@ -67,6 +67,8 @@ export interface CopyData {
 export interface ReasonLine {
   type: ReasonType;
   text: string;
+  /** Points of the strongest reason behind this line; 0 for lines derived here (time, hp, fallback). */
+  points: number;
 }
 
 const optionLabel = (diagnosis: Diagnosis, questionId: string, value: string) =>
@@ -81,9 +83,9 @@ const routeWord = (routes: Routes, id: string | undefined) =>
 const skillWord = (taxonomy: Taxonomy, id: string | undefined) =>
   taxonomy.skills.find((s) => s.id === id)?.shortName;
 
-function fill(type: ReasonType, values: Record<string, string>): ReasonLine {
+function fill(type: ReasonType, values: Record<string, string>, points: number): ReasonLine {
   const text = TEMPLATES[type].replace(/\{(\w+)\}/g, (_, k: string) => values[k] ?? '');
-  return { type, text };
+  return { type, text, points };
 }
 
 /** Every type that applies to this item, each with its text (no duplicates, first wins). */
@@ -94,34 +96,42 @@ export function reasonCandidates(
   data: CopyData,
 ): ReasonLine[] {
   const out = new Map<ReasonType, ReasonLine>();
-  const put = (type: ReasonType, values: Record<string, string | undefined>) => {
+  // Reasons come highest points first, so the first reason of a type is its strongest.
+  const put = (type: ReasonType, values: Record<string, string | undefined>, points = 0) => {
     if (out.has(type) || Object.values(values).some((v) => !v)) return;
-    out.set(type, fill(type, values as Record<string, string>));
+    out.set(type, fill(type, values as Record<string, string>, points));
   };
+  const sorted = [...reasons].sort((x, y) => y.points - x.points);
 
-  for (const r of reasons) {
+  for (const r of sorted) {
     switch (r.code) {
       case 'topSkill':
-        put('skill', { skill: skillWord(data.taxonomy, r.skillId) });
+        put('skill', { skill: skillWord(data.taxonomy, r.skillId) }, r.points);
         break;
       case 'targetRoute':
       case 'nearRoute':
       case 'goalRoute':
-        put('route', { route: routeWord(data.routes, r.routeId) });
+        put('route', { route: routeWord(data.routes, r.routeId) }, r.points);
         break;
       case 'occupation':
-        put('adjacent', {
-          strength: optionLabel(data.diagnosis, 'occupation', answers.occupation),
-        });
+        put(
+          'adjacent',
+          { strength: optionLabel(data.diagnosis, 'occupation', answers.occupation) },
+          r.points,
+        );
         break;
       case 'skillGap':
-        put('evidence', { skill: skillWord(data.taxonomy, r.skillId) });
+        put('evidence', { skill: skillWord(data.taxonomy, r.skillId) }, r.points);
         break;
       case 'values':
-        put('values', { value: r.valueId ? data.diagnosis.labels.values[r.valueId] : undefined });
+        put(
+          'values',
+          { value: r.valueId ? data.diagnosis.labels.values[r.valueId] : undefined },
+          r.points,
+        );
         break;
       case 'lifeStage':
-        put('transition', {});
+        put('transition', {}, r.points);
         break;
       default:
         // english, tech, riskStyle, skillPriority, lowTime, energy: no wording of their own.
@@ -145,9 +155,50 @@ export function reasonLine(
   answers: Answers,
   data: CopyData,
 ): ReasonLine {
-  const candidates = reasonCandidates(item, reasons, answers, data);
-  return (
-    candidates.find((c) => c.type === 'hp') ??
-    candidates[0] ?? { type: 'fallback', text: TEMPLATES.fallback }
-  );
+  return pickLine(reasonCandidates(item, reasons, answers, data));
+}
+
+const FALLBACK: ReasonLine = { type: 'fallback', text: TEMPLATES.fallback, points: 0 };
+
+/** HP first when it applies (docs/19 §4), else by type order, else the fixed line. */
+function pickLine(candidates: readonly ReasonLine[]): ReasonLine {
+  return candidates.find((c) => c.type === 'hp') ?? candidates[0] ?? FALLBACK;
+}
+
+/**
+ * docs/19 §4-2: an alternative counts as "close" when its points are at most this far below the
+ * line it replaces. Wording rule, not a statistic.
+ */
+export const SPREAD_CLOSE_POINTS = 10;
+
+export interface LineInput {
+  item: CatalogItem;
+  reasons: readonly Reason[];
+}
+
+/**
+ * Lines for a short list shown together (図鑑の上位5件, 鑑定結果の3件), so the same type does not
+ * repeat down the list (docs/19 §4-2). The first item keeps its normal line. A later item whose
+ * type is already shown takes another type of its own that is not shown yet and is close in
+ * points (the strongest of those). With none, it keeps its line. The HP line is never replaced.
+ */
+export function spreadLines(
+  list: readonly LineInput[],
+  answers: Answers,
+  data: CopyData,
+): ReasonLine[] {
+  const shown = new Set<ReasonType>();
+  return list.map(({ item, reasons }, i) => {
+    const candidates = reasonCandidates(item, reasons, answers, data);
+    let line = pickLine(candidates);
+    if (i > 0 && shown.has(line.type) && line.type !== 'hp' && line.type !== 'fallback') {
+      const base = line.points;
+      const alt = candidates
+        .filter((c) => !shown.has(c.type) && c.points > 0 && c.points >= base - SPREAD_CLOSE_POINTS)
+        .sort((x, y) => y.points - x.points)[0];
+      if (alt) line = alt;
+    }
+    shown.add(line.type);
+    return line;
+  });
 }

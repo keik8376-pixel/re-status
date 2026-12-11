@@ -109,3 +109,45 @@ describe('titles', () => {
     expect(buildBadges(defaultState(), data, today).every((b) => !b.earned)).toBe(true);
   });
 });
+
+describe('top picks spread their reason types', () => {
+  it('every model case: card 1 keeps its own line, and a repeated type has no close unused alternative', async () => {
+    const { reasonCandidates, reasonLine, SPREAD_CLOSE_POINTS } = await import('./reasonCopy.ts');
+    for (const mc of modelCases.cases) {
+      const s = diagnosed({
+        diagnosis: { answers: mc.answers, currentStep: 13, responses: {}, completedAt: today },
+      });
+      const ctx = recommendationContext(s, data);
+      const m = must(buildCodex(s, data));
+      const ranked = new Map(
+        (await import('../../domain/recommendations.ts'))
+          .rankCatalog(catalog, ctx)
+          .map((r) => [r.item.id, r]),
+      );
+      const first = must(m.topPicks[0]);
+      expect(first.reason).toEqual(
+        reasonLine(first.item, must(ranked.get(first.item.id)).allReasons, ctx.answers, data),
+      );
+      const shown = new Set([first.reason.type]);
+      for (const c of m.topPicks.slice(1)) {
+        if (shown.has(c.reason.type) && c.reason.type !== 'hp') {
+          const alts = reasonCandidates(
+            c.item,
+            must(ranked.get(c.item.id)).allReasons,
+            ctx.answers,
+            data,
+          ).filter(
+            (a) =>
+              !shown.has(a.type) &&
+              a.points > 0 &&
+              a.points >= c.reason.points - SPREAD_CLOSE_POINTS,
+          );
+          expect(alts).toEqual([]);
+        }
+        shown.add(c.reason.type);
+        // The list shows the same line as the card.
+        expect(m.all.find((x) => x.item.id === c.item.id)?.reason).toEqual(c.reason);
+      }
+    }
+  });
+});

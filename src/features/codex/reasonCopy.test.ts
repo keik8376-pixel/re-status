@@ -5,7 +5,13 @@ import { modelCases } from '../../data/modelCases.ts';
 import type { Answers, CatalogItem } from '../../data/schemas.ts';
 import type { Reason } from '../../domain/recommendations.ts';
 import { must } from '../../test/must.ts';
-import { reasonCandidates, reasonLine, type CopyData } from './reasonCopy.ts';
+import {
+  reasonCandidates,
+  reasonLine,
+  spreadLines,
+  SPREAD_CLOSE_POINTS,
+  type CopyData,
+} from './reasonCopy.ts';
 
 const data: CopyData = { taxonomy, routes, diagnosis, catalog };
 const light = must(catalog.items.find((i) => !i.heavy));
@@ -120,5 +126,69 @@ describe('choosing one line (docs/19 §4)', () => {
       expect(c.text).not.toMatch(/\{|\}/);
       expect(c.text.length).toBeLessThanOrEqual(40);
     }
+  });
+});
+
+describe('spreading the lines of a short list (docs/19 §4-2)', () => {
+  const items = catalog.items.filter((i) => !i.heavy).slice(0, 4);
+  const at = (n: number) => must(items[n]);
+  const skill = (p: number, id = 'ai'): Reason => ({ code: 'topSkill', points: p, skillId: id });
+  const route = (p: number): Reason => ({ code: 'targetRoute', points: p, routeId: 'multiply' });
+  const gap = (p: number): Reason => ({ code: 'skillGap', points: p, skillId: 'english' });
+
+  it('the first item keeps its normal line', () => {
+    const reasons = [route(30), skill(21)];
+    const [first] = spreadLines([{ item: at(0), reasons }], answers, data);
+    expect(first).toEqual(reasonLine(at(0), reasons, answers, data));
+  });
+
+  it('a repeated type moves to an unused type close in points', () => {
+    const lines = spreadLines(
+      [
+        { item: at(0), reasons: [skill(21), route(30)] },
+        { item: at(1), reasons: [skill(21), route(30)] },
+        { item: at(2), reasons: [skill(21), route(30), gap(14)] },
+      ],
+      answers,
+      data,
+    );
+    expect(lines.map((l) => l.type)).toEqual(['skill', 'route', 'evidence']);
+  });
+
+  it('keeps the repeated line when the other reasons are far below it', () => {
+    const lines = spreadLines(
+      [
+        { item: at(0), reasons: [skill(21)] },
+        { item: at(1), reasons: [skill(21), { code: 'values', points: 6, valueId: 'peace' }] },
+      ],
+      answers,
+      data,
+    );
+    expect(lines.map((l) => l.type)).toEqual(['skill', 'skill']);
+  });
+
+  it('a gap of exactly the closeness limit still counts as close', () => {
+    const lines = spreadLines(
+      [
+        { item: at(0), reasons: [skill(21)] },
+        { item: at(1), reasons: [skill(21), gap(21 - SPREAD_CLOSE_POINTS)] },
+      ],
+      answers,
+      data,
+    );
+    expect(lines[1]?.type).toBe('evidence');
+  });
+
+  it('the HP line is never replaced', () => {
+    const tired = { ...answers, energy: 30 };
+    const lines = spreadLines(
+      [
+        { item: at(0), reasons: [skill(21)] },
+        { item: at(1), reasons: [skill(21), route(30)] },
+      ],
+      tired,
+      data,
+    );
+    expect(lines.map((l) => l.type)).toEqual(['hp', 'hp']);
   });
 });
