@@ -7,7 +7,7 @@ import styles from './App.module.css';
 import { TABS, type TabId } from './tabs.ts';
 import type { DevView } from '../features/notebook/NotebookScreen.tsx';
 
-type Overlay = 'diagnosis' | 'notebook' | { dev: DevView } | null;
+type Overlay = 'diagnosis' | 'notebook' | 'promises' | { dev: DevView } | null;
 
 // Home loads with the app; every other screen loads the first time it is opened (keeps the
 // first download small). Named exports are mapped to the default export React.lazy expects.
@@ -19,6 +19,12 @@ const MapScreen = lazy(() =>
 );
 const CodexScreen = lazy(() =>
   import('../features/codex/CodexScreen.tsx').then((m) => ({ default: m.CodexScreen })),
+);
+const WorldScreen = lazy(() =>
+  import('../features/world/WorldScreen.tsx').then((m) => ({ default: m.WorldScreen })),
+);
+const PromisesScreen = lazy(() =>
+  import('../features/promises/PromisesScreen.tsx').then((m) => ({ default: m.PromisesScreen })),
 );
 const NotebookScreen = lazy(() =>
   import('../features/notebook/NotebookScreen.tsx').then((m) => ({ default: m.NotebookScreen })),
@@ -61,7 +67,6 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
   const [overlay, setOverlay] = useState<Overlay>(null);
   /** Quest to open on the board when coming from the home card. */
   const [openQuestId, setOpenQuestId] = useState<string | null>(null);
-  const current = TABS.find((t) => t.id === tab) ?? TABS[0];
 
   return (
     <div className={styles.shell}>
@@ -82,11 +87,14 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
         <Suspense fallback={<Loading />}>
           {overlay !== null && typeof overlay === 'object' && DevScreen ? (
             <DevScreen view={overlay.dev} onBack={() => setOverlay('notebook')} />
+          ) : overlay === 'promises' ? (
+            <PromisesScreen onBack={() => setOverlay('notebook')} />
           ) : overlay === 'notebook' ? (
             <NotebookScreen
               today={today}
               onClose={() => setOverlay(null)}
               onStartDiagnosis={() => setOverlay('diagnosis')}
+              onOpenPromises={() => setOverlay('promises')}
               onOpenDev={DevScreen ? (view) => setOverlay({ dev: view }) : undefined}
             />
           ) : overlay === 'diagnosis' ? (
@@ -119,10 +127,7 @@ export function App({ today = toIsoDate(new Date()) }: { today?: string }) {
           ) : tab === 'codex' ? (
             <CodexScreen today={today} onStartDiagnosis={() => setOverlay('diagnosis')} />
           ) : (
-            <section aria-labelledby="tab-heading">
-              <h2 id="tab-heading">{current.label}</h2>
-              <p>準備中</p>
-            </section>
+            <WorldScreen />
           )}
         </Suspense>
       </main>

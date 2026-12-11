@@ -6,6 +6,7 @@
     "migratedAt": "2026-12-11",
     "version": "0.4"
   },
+  "displayRule": "一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。",
   "items": [
     {
       "id": "w-2026-12-10-wef",
@@ -19,7 +20,9 @@
         "numbers"
       ],
       "impact": "positive",
-      "note": "二次解説記事のため、原典確認後に数値へ反映する想定です。"
+      "note": "二次解説記事のため、原典確認後に数値へ反映する想定です。",
+      "isPrimarySource": false,
+      "sourceKind": "二次解説記事（原典はWEF Future of Jobs 2025）"
     },
     {
       "id": "w-2026-12-10-1",
@@ -33,7 +36,9 @@
         "ai"
       ],
       "impact": "positive",
-      "note": "特定領域の事例です。自分の職種への当てはまりは出典と日付を確認して判断してください。"
+      "note": "特定領域の事例です。自分の職種への当てはまりは出典と日付を確認して判断してください。",
+      "isPrimarySource": false,
+      "sourceKind": "調査会社の販売ページ"
     },
     {
       "id": "w-2026-12-10-esco",
@@ -46,7 +51,9 @@
         "expertise"
       ],
       "impact": "neutral",
-      "note": "分類体系の参考情報。需要予測そのものではありません。"
+      "note": "分類体系の参考情報。需要予測そのものではありません。",
+      "isPrimarySource": false,
+      "sourceKind": "他プロジェクトの資料（GitHub）"
     }
   ],
   "impactLabels": {

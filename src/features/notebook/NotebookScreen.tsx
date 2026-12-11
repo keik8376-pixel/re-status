@@ -83,11 +83,13 @@ export function NotebookScreen({
   today,
   onClose,
   onStartDiagnosis,
+  onOpenPromises,
   onOpenDev,
 }: {
   today: string;
   onClose: () => void;
   onStartDiagnosis: () => void;
+  onOpenPromises?: () => void;
   onOpenDev?: (view: DevView) => void;
 }) {
   const state = useAppState();
@@ -254,6 +256,13 @@ export function NotebookScreen({
           </div>
         )}
       </section>
+
+      {onOpenPromises && (
+        <button type="button" className={styles.linkRow} onClick={onOpenPromises}>
+          安心と約束
+          <span className={styles.muted}>この冒険が約束すること・しないこと</span>
+        </button>
+      )}
 
       {onOpenDev && (
         <section className={styles.panel} aria-labelledby="nb-dev">

@@ -11,6 +11,11 @@ export interface RankedWorldItem {
   matchedRouteSkillIds: string[];
 }
 
+/** Items users may see: primary sources only (world.displayRule). */
+export function shownWorldItems(world: World): World {
+  return { ...world, items: world.items.filter((i) => i.isPrimarySource) };
+}
+
 export function rankWorld(
   world: World,
   topSkillIds: readonly string[],

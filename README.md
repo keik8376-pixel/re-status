@@ -62,34 +62,68 @@
 | `docs/16_HANDOFF_SUMMARY.md` | Claude Code引き継ぎサマリー（最初に読む統合版） |
 | `data/README.md` | データ一覧（鑑定・スキル・ルート・クエスト・カタログ等。v0.4、仮置き係数を含む） |
 
-## 開発（起動手順）
+## 起動手順
 
-前提: Node.js 22以上（動作確認は v26）
+### 必要なもの
+
+- Node.js 22以上（動作確認は v26）。`node --version` で確認する
+- Git
+
+### はじめて動かす
 
 ```bash
-npm install        # 依存関係のインストール
-npm run dev        # 開発サーバー（表示されたURLをブラウザで開く）
-npm run check      # 型チェック → lint → フォーマット確認 → テスト
-npm run build      # 本番ビルド（dist/）
+git clone <このリポジトリのURL>
+cd re-status
+npm install        # 依存関係のインストール（初回と package.json が変わったとき）
+npm run dev        # 開発サーバーを起動
 ```
 
-個別コマンド: `npm run typecheck` / `npm run lint` / `npm run test` / `npm run format`
+ターミナルに表示される URL（通常は http://localhost:5173 ）をブラウザで開く。止めるときは Ctrl+C。
+5173番が使用中のときは、Vite が別の番号（5174 など）で起動するので、表示された URL を使う。
+スマートフォン幅の見た目は、ブラウザの開発者ツールで幅375〜390pxにして確かめる。
 
-技術構成（2026-12-11承認）: Vite + React + TypeScript（strict）、CSS Modules＋デザイントークン（`src/styles/tokens.css`）、
-Zod、Vitest＋Testing Library、ESLint、Prettier。ダークテーマのみ。データは `data/` のJSONと端末内保存（localStorage）のみで、
-認証・DB・課金・外部送信・AI連携はない。
+### 本番と同じ形で確かめる
+
+```bash
+npm run build      # 型チェックのうえ dist/ に書き出す
+npm run preview    # dist/ を http://localhost:4173 で表示
+```
+
+### 確認コマンド
+
+```bash
+npm run check      # 型チェック → lint → フォーマット確認 → テスト（変更のたびに通す）
+```
+
+個別コマンド: `npm run typecheck` / `npm run lint` / `npm run test` / `npm run format`（整形を直す）
+
+### 知っておくこと
+
+- 記録（鑑定の答え・クエスト・証拠など）はブラウザの中（localStorage の `re-status:state`）だけに保存され、外へは送られない。
+  書き出し・読み込み・全削除は、画面右上の「手帳」から行う
+- 開発者向けの「収益設計」「リスク」は `npm run dev` のときだけ手帳に出る。`npm run build` の成果物には含まれない
+- データを変えるときは `data/README.md` を先に読む（`data/*.json` は `scripts/migrate-prototype-export.mjs` で作る）
+
+### 技術構成
+
+Vite + React + TypeScript（strict）、CSS Modules＋デザイントークン（`src/styles/tokens.css`）、
+Zod、Vitest＋Testing Library、ESLint、Prettier（2026-12-11承認）。ダークテーマのみ。
+データは `data/` のJSONと端末内保存（localStorage）のみで、認証・DB・課金・外部送信・AI連携はない。
 
 ```text
 src/
-  app/         画面の骨組み（下部タブ: ホーム/マップ/クエスト/図鑑/世界）
-  components/  UIコンポーネント
+  app/         画面の骨組み（下部タブ: ホーム/マップ/クエスト/図鑑/世界、ヘッダーの手帳）
+  features/    画面ごとのフォルダ（画面モデルの純粋関数＋画面＋CSS＋テスト）
+               home / diagnosis / map / quest / codex / world / notebook / promises / dev（開発者向け）
+  components/  共通UI（線画アイコンなど）
   domain/      スコアリング等の純粋関数＋ユニットテスト
-  lib/         データ読み込み・保存
+  data/        data/*.json の読み込みとZodスキーマ
+  lib/         端末内保存（形式の移行・書き出し・読み込み・削除）
   styles/      デザイントークンと共通CSS
 ```
 
 ## 現在のステータス
 
-- フェーズ: Phase 1 実装中（作業0: 土台、作業1: データ移植 完了）
-- 実装: Muse側でPhase 1プロトタイプ（space: re-status-phase-1purototaipu）を作成・改修済み。市場係数・価格は仮置きで、実統計データは未接続
-- 次のアクション: 笠井さんが最新プロトタイプを通しで確認 → 10人検証の募集判断（docs/18_VALIDATION_KIT.md）。Claude Code側は作業2（src/domain のスコアリング）へ
+- フェーズ: Phase 1 実装中。ホーム、鑑定、マップ／ステータス、クエスト、図鑑、世界、冒険の手帳、安心と約束まで実装（2026-12-11）
+- 市場係数・価格は仮置きで、実統計データは未接続。世界情勢は一次情報の出典が確認できた知らせだけを表示する（現時点で0件）
+- 進捗と次の一手は `docs/SESSION_LOG.md` と `docs/06_ROADMAP_TASKS.md` を参照

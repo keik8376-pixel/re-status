@@ -478,6 +478,7 @@ export const catalogSchema = z.strictObject({
 // ---------- world ----------
 export const worldSchema = z.strictObject({
   meta: meta(),
+  displayRule: text,
   items: z.array(
     z.strictObject({
       id,
@@ -488,6 +489,9 @@ export const worldSchema = z.strictObject({
       affectedSkillIds: z.array(id),
       impact: z.enum(['positive', 'negative', 'neutral']),
       note: text,
+      /** Only primary sources are shown to users (world.displayRule). */
+      isPrimarySource: z.boolean(),
+      sourceKind: text,
     }),
   ),
   impactLabels: z.partialRecord(z.enum(['positive', 'negative', 'neutral']), text),
@@ -495,7 +499,9 @@ export const worldSchema = z.strictObject({
     topSkillWeight: z.number(),
     routeSkillWeight: z.number(),
     labels: z.array(z.strictObject({ min: z.number(), label: text })),
-    filters: z.array(z.strictObject({ key: id, label: text, rule: text })),
+    filters: z.array(
+      z.strictObject({ key: z.enum(['relevant', 'all', 'buff']), label: text, rule: text }),
+    ),
     rule: text,
     sortRule: text,
     labelRule: text,

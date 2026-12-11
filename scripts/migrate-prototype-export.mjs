@@ -450,20 +450,36 @@ export function migrate(x) {
 
   // ---------- world ----------
   const ws = x.worldUpdates.relevanceScoring;
+  // Source check done when migrating (data/README 移植時に分かった課題): none of the three is a
+  // primary source, so none is shown (2026-12-11 笠井さん決定). Replace an item with its primary
+  // source, set isPrimarySource true, and it appears on the screen.
+  const sourceKinds = {
+    'w-2026-12-10-wef': '二次解説記事（原典はWEF Future of Jobs 2025）',
+    'w-2026-12-10-1': '調査会社の販売ページ',
+    'w-2026-12-10-esco': '他プロジェクトの資料（GitHub）',
+  };
   const world = {
     meta: { ...provenance, version: '0.4' },
-    items: x.worldUpdates.items.map((w) =>
-      pick(w, [
-        'id',
-        'date',
-        'title',
-        'summary',
-        'sourceUrl',
-        'affectedSkillIds',
-        'impact',
-        'note',
-      ]),
-    ),
+    displayRule:
+      '一次情報（発表元の公式資料）と確認できた項目（isPrimarySource: true）だけを利用者に表示する。',
+    items: x.worldUpdates.items.map((w) => {
+      const kind = sourceKinds[w.id];
+      if (!kind) throw new Error(`world item ${w.id}: source not checked`);
+      return {
+        ...pick(w, [
+          'id',
+          'date',
+          'title',
+          'summary',
+          'sourceUrl',
+          'affectedSkillIds',
+          'impact',
+          'note',
+        ]),
+        isPrimarySource: false,
+        sourceKind: kind,
+      };
+    }),
     impactLabels: Object.fromEntries(x.worldUpdates.items.map((w) => [w.impact, w.impactLabel])),
     relevance: {
       topSkillWeight: 2,
