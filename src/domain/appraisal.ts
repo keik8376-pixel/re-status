@@ -251,14 +251,28 @@ export function topSkillIds(userSkills: readonly UserSkill[], data: AppraisalDat
     .map((s) => s.skillId);
 }
 
-/** 到達度: average of min(1, current ÷ target) over the route's required skills, as 0-100. */
+/**
+ * 到達度: average over the route's required skills of clamp((current − baseline) ÷ (target −
+ * baseline), 0, 1), as 0-100 (diagnosis.scoring.routeProgress).
+ * - On screen: displayBaseline (30), so routes do not all look 70-90% reached right after the
+ *   diagnosis (2026-12-11).
+ * - Inside the route fit: fitBaseline (0 = the prototype's min(1, current ÷ target)). Using 30
+ *   there would change the best route of a model case, so the two are kept apart.
+ */
 export function routeProgress(
   route: Routes['items'][number],
   userSkills: readonly UserSkill[],
+  baseline: number,
 ): number {
   const level = (id: string) => userSkills.find((s) => s.skillId === id)?.currentLevel ?? 0;
+  const share = (current: number, target: number) =>
+    target <= baseline
+      ? current >= target
+        ? 1
+        : 0
+      : clamp((current - baseline) / (target - baseline), 0, 1);
   return roundHalfUp(
-    average(route.requiredSkills.map((r) => Math.min(1, level(r.skillId) / r.targetLevel))) * 100,
+    average(route.requiredSkills.map((r) => share(level(r.skillId), r.targetLevel))) * 100,
   );
 }
 
@@ -273,7 +287,7 @@ export function routeFits(
   const riskBonus = lookup(rf.riskBonus.byAnswer, answers.risk, rf.riskBonus.default);
 
   const fits = routes.items.map((route): RouteFit => {
-    const proximity = routeProgress(route, userSkills);
+    const proximity = routeProgress(route, userSkills, diagnosis.scoring.routeProgress.fitBaseline);
     const valueAlign =
       answers.values.length === 0
         ? rf.valueAlignDefault

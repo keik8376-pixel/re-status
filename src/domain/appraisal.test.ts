@@ -2,11 +2,13 @@
 import { diagnosis, routes, taxonomy } from '../data/index.ts';
 import { modelCases } from '../data/modelCases.ts';
 import type { Answers } from '../data/schemas.ts';
+import { must } from '../test/must.ts';
 import {
   appraise,
   confidenceOf,
   investmentPriority,
   routeFits,
+  routeProgress,
   appraiseSkills,
   type AppraisalData,
 } from './appraisal.ts';
@@ -86,6 +88,34 @@ describe('principles', () => {
       diagnosis.scoring.confidence.cap,
     );
     expect(confidenceOf(maxed, diagnosis).value).toBe(74);
+  });
+
+  it('到達度 is measured from a baseline: at or below it 0%, at the target 100%', () => {
+    const route = must(routes.items[0]);
+    const skills = appraiseSkills(base, data).map((s) => ({ ...s, currentLevel: 30 }));
+    expect(routeProgress(route, skills, 30)).toBe(0);
+    const atTarget = skills.map((s) => ({
+      ...s,
+      currentLevel: route.requiredSkills.find((r) => r.skillId === s.skillId)?.targetLevel ?? 0,
+    }));
+    expect(routeProgress(route, atTarget, 30)).toBe(100);
+    // Baseline 0 is the prototype's min(1, current ÷ target).
+    const halfway = skills.map((s) => ({ ...s, currentLevel: 40 }));
+    const expected = Math.round(
+      (route.requiredSkills.reduce((sum, r) => sum + Math.min(1, 40 / r.targetLevel), 0) /
+        route.requiredSkills.length) *
+        100,
+    );
+    expect(routeProgress(route, halfway, 0)).toBe(expected);
+  });
+
+  it('the route fit keeps the prototype baseline, so the best route of every model case stays', () => {
+    expect(diagnosis.scoring.routeProgress.fitBaseline).toBe(0);
+    for (const c of modelCases.cases) {
+      expect(appraise(c.answers, data).routeFits[0]?.routeId).toBe(
+        c.expected.routeFits[0]?.routeId,
+      );
+    }
   });
 
   it('each skipped question lowers the confidence, never below the floor', () => {

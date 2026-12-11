@@ -6,7 +6,13 @@
  * is appended to chapterHistory with an optional reason, and quest records are kept as they are.
  */
 import type { Diagnosis, Quests, RouteId, Routes, Taxonomy } from '../../data/schemas.ts';
-import { appraise, priorities, type RouteFit, type UserSkill } from '../../domain/appraisal.ts';
+import {
+  appraise,
+  priorities,
+  routeProgress,
+  type RouteFit,
+  type UserSkill,
+} from '../../domain/appraisal.ts';
 import type { IsoDate } from '../../domain/date.ts';
 import { average, roundHalfUp } from '../../domain/math.ts';
 import { daysLeft, emptyRecord, nextActions } from '../../domain/quests.ts';
@@ -33,7 +39,7 @@ export interface RequiredSkillView {
 export interface RouteView {
   route: Route;
   fit: RouteFit;
-  /** 到達度 0-100 (skills vs the route's targets). */
+  /** 到達度 0-100 shown on screen (display baseline; differs from fit.proximity). */
   progress: number;
   isBestFit: boolean;
   isChosen: boolean;
@@ -75,7 +81,11 @@ export function buildMapModel(state: AppState, data: MapData, today: IsoDate): M
       {
         route,
         fit,
-        progress: fit.proximity,
+        progress: routeProgress(
+          route,
+          a.userSkills,
+          data.diagnosis.scoring.routeProgress.displayBaseline,
+        ),
         isBestFit: route.id === bestId,
         isChosen: route.id === state.chosenRouteId,
         requiredSkills: route.requiredSkills.map((r) => ({

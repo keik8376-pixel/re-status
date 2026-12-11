@@ -207,7 +207,15 @@ export const diagnosisSchema = z.strictObject({
       note: text,
     }),
     topSkills: z.strictObject({ count: z.int().positive(), rule: text }),
-    routeProgress: z.strictObject({ rule: text }),
+    routeProgress: z.strictObject({
+      /** Baseline of the 到達度 shown on screen: levels at or below it count as 0%. */
+      displayBaseline: z.number().min(0).max(99),
+      displayRule: text,
+      /** Baseline used inside the route fit (0 = the prototype's min(1, current ÷ target)). */
+      fitBaseline: z.number().min(0).max(99),
+      fitRule: text,
+      note: text,
+    }),
     routeFit: z.strictObject({
       weights: z.strictObject({
         progress: z.number(),

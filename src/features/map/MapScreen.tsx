@@ -216,7 +216,7 @@ function RouteCard({ view, today }: { view: RouteView; today: string }) {
       <details className={styles.fold}>
         <summary>合う理由の内訳</summary>
         <dl className={styles.breakdown}>
-          <dt>到達度</dt>
+          <dt>スキルの近さ</dt>
           <dd>
             {fit.proximity} <span className={styles.muted}>×{w.progress}</span>
           </dd>

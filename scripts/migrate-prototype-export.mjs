@@ -196,7 +196,16 @@ export function migrate(x) {
         note: 'prototype_export.json の modelCases[].derived の出力文言から複写（2026-12-11）。配点ルールの文章には文言そのものが含まれていなかったため。',
       },
       topSkills: { count: 3, rule: sc.topSkills },
-      routeProgress: { rule: sc.routeProgress },
+      // Changed 2026-12-11 (笠井さん決定): progress is measured from a baseline of 30, because the
+      // export's min(1, current ÷ target) put most routes at 70-90% right after the diagnosis.
+      routeProgress: {
+        displayBaseline: 30,
+        displayRule:
+          '画面の到達度: 必要スキルごとの clamp((現在値−30) ÷ (目標値−30), 0, 1) の平均 × 100（四捨五入）',
+        fitBaseline: 0,
+        fitRule: sc.routeProgress,
+        note: '鑑定直後に多くの道が70〜90%台になり差が見えにくかったため、画面の到達度は起点30を引く式に変更（2026-12-11 笠井さん決定）。ルート適合度に使うと service のモデルケースで最適ルートが変わる（deepen→sustain）ため、適合度の計算は従来の式（起点0）のまま分けている。仮置き。',
+      },
       routeFit: {
         weights: { progress: 0.4, valueAlign: 0.3, goal: 0.2, feasibility: 0.1 },
         valueAlignDefault: 50,

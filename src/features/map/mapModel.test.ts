@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { diagnosis, quests, routes, taxonomy } from '../../data/index.ts';
 import { modelCases } from '../../data/modelCases.ts';
-import { appraise } from '../../domain/appraisal.ts';
+import { appraise, routeProgress } from '../../domain/appraisal.ts';
 import type { AppState } from '../../lib/appState.ts';
 import { defaultState } from '../../lib/defaultStore.ts';
 import { must } from '../../test/must.ts';
@@ -26,12 +26,13 @@ function diagnosed(overrides: Partial<AppState> = {}): AppState {
 }
 
 describe('map', () => {
-  it('draws all five routes in data order, with progress = 到達度 from the appraisal', () => {
+  it('draws all five routes in data order, with 到達度 measured from the display baseline', () => {
     const m = buildMapModel(diagnosed(), data, today);
     const a = appraise(sales.answers, data);
+    const baseline = diagnosis.scoring.routeProgress.displayBaseline;
     expect(m.routes.map((r) => r.route.id)).toEqual(routes.items.map((r) => r.id));
     for (const r of m.routes) {
-      expect(r.progress).toBe(a.routeFits.find((f) => f.routeId === r.route.id)?.proximity);
+      expect(r.progress).toBe(routeProgress(r.route, a.userSkills, baseline));
     }
   });
 
